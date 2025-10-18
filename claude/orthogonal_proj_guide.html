@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orthogonal Projections & Their Power</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .section {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        h3 {
+            color: #764ba2;
+            margin-top: 25px;
+        }
+        .definition {
+            background: #e8f4f8;
+            padding: 15px;
+            border-left: 5px solid #3498db;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .example {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 5px solid #ffc107;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .ai-connection {
+            background: #d4edda;
+            padding: 15px;
+            border-left: 5px solid #28a745;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .key-point {
+            background: #f8d7da;
+            padding: 15px;
+            border-left: 5px solid #dc3545;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .formula {
+            background: #f0f0f0;
+            padding: 10px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .mission {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        .visual-box {
+            background: #f8f9fa;
+            border: 2px dashed #6c757d;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            text-align: center;
+        }
+        table {
+            border-collapse: collapse;
+            margin: 15px auto;
+            width: 100%;
+        }
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📐 Orthogonal Projections</h1>
+        <p><i>For AI Safety Engineers - The Heart of Attention Mechanisms</i></p>
+    </div>
+
+    <div class="mission">
+        🎯 Your Mission: Master the mathematical operation that powers transformers, attention, and modern AI
+    </div>
+
+    <div class="section">
+        <h2>📚 Part 1: What is an Orthogonal Projection?</h2>
+        
+        <div class="definition">
+            <strong>Intuitive Definition:</strong> An orthogonal projection "drops" a vector onto a subspace along the shortest possible path (perpendicular/orthogonal to the subspace).
+            <br><br>
+            Think of it like casting a shadow: When sunlight (perpendicular rays) hits an object, the shadow on the ground is the projection.
+        </div>
+
+        <h3>🎨 Visual Intuition</h3>
+        <div class="visual-box">
+            <strong>Imagine a 3D scenario:</strong>
+            <br><br>
+            • You have a vector v pointing somewhere in 3D space
+            <br>
+            • You have a plane (2D subspace) in that 3D space
+            <br>
+            • Drop a perpendicular line from the tip of v to the plane
+            <br>
+            • Where it hits the plane = the projection of v onto the plane
+            <br><br>
+            <strong>Key insight:</strong> The projection is the "closest point" on the subspace to your original vector
+        </div>
+
+        <h3>🔑 Three Key Properties</h3>
+        <div class="key-point">
+            An orthogonal projection P satisfies:
+            <br><br>
+            <strong>1. Linearity:</strong> P(u + v) = P(u) + P(v) and P(cv) = cP(v)
+            <br>
+            <strong>2. Idempotence:</strong> P² = P (projecting twice = projecting once)
+            <br>
+            <strong>3. Self-adjoint:</strong> P = Pᵀ (the matrix equals its transpose for real vectors)
+        </div>
+
+        <div class="example">
+            <strong>Example 1: Projection onto x-axis (ℝ² → ℝ²)</strong>
+            <br><br>
+            <strong>Subspace:</strong> All vectors of form [x, 0] (the x-axis)
+            <br>
+            <strong>Transformation:</strong> P([x, y]) = [x, 0]
+            <br><br>
+            <div class="formula">
+Matrix: P = [1  0]
+            [0  0]
+            </div>
+            <br>
+            <strong>Test idempotence:</strong>
+            <br>
+            P² = [1 0] [1 0] = [1 0] = P ✓
+                 [0 0] [0 0]   [0 0]
+            <br><br>
+            <strong>Visual:</strong> Any vector [3, 4] gets "dropped" to [3, 0]
+            <br>
+            The y-component is completely removed.
+        </div>
+
+        <div class="example">
+            <strong>Example 2: NOT an Orthogonal Projection</strong>
+            <br><br>
+            Consider: T([x, y]) = [x, x] (copies x to both coordinates)
+            <br><br>
+            <div class="formula">
+Matrix: A = [1  0]
+            [1  0]
+            </div>
+            <br>
+            <strong>Test idempotence:</strong>
+            <br>
+            A² = [1 0] [1 0] = [1 0] ≠ A ✗
+                 [1 0] [1 0]   [2 0]
+            <br><br>
+            This is NOT a projection! Projections don't amplify.
+        </div>
+
+        <div class="ai-connection">
+            <strong>🤖 AI Connection: Why Projections Matter</strong>
+            <br><br>
+            In transformers and attention mechanisms:
+            <br><br>
+            • <strong>Query, Key, Value projections</strong>: Project input into different subspaces
+            <br>
+            • Each projection extracts different "aspects" of the information
+            <br>
+            • The model learns which subspaces are most useful
+            <br>
+            • Multiple projections (multi-head attention) = looking at data from multiple perspectives
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🎯 Part 2: Computing Orthogonal Projections</h2>
+
+        <h3>Method 1: Projection onto a Line (through origin)</h3>
+        <div class="definition">
+            To project vector <strong>v</strong> onto the line spanned by unit vector <strong>u</strong>:
+            <br>
+            <div class="formula">
+proj_u(v) = (v · u) u
+            </div>
+            <br>
+            If u is not a unit vector:
+            <div class="formula">
+proj_u(v) = ((v · u) / (u · u)) u
+            </div>
+        </div>
+
+        <div class="example">
+            <strong>Example 3: Project [3, 4] onto [1, 0]</strong>
+            <br><br>
+            u = [1, 0] (already unit vector)
+            <br>
+            v = [3, 4]
+            <br><br>
+            v · u = 3(1) + 4(0) = 3
+            <br>
+            proj_u(v) = 3[1, 0] = [3, 0]
+            <br><br>
+            <strong>Geometric meaning:</strong> [3, 4] drops to [3, 0] on the x-axis
+        </div>
+
+        <div class="example">
+            <strong>Example 4: Project [2, 3] onto [1, 1]</strong>
+            <br><br>
+            u = [1, 1] (not unit vector)
+            <br>
+            v = [2, 3]
+            <br><br>
+            v · u = 2(1) + 3(1) = 5
+            <br>
+            u · u = 1 + 1 = 2
+            <br>
+            proj_u(v) = (5/2)[1, 1] = [2.5, 2.5]
+            <br><br>
+            <strong>Check:</strong> [2.5, 2.5] lies on the line y = x ✓
+        </div>
+
+        <h3>Method 2: Projection Matrix Formula</h3>
+        <div class="definition">
+            For projection onto line spanned by vector u:
+            <br>
+            <div class="formula">
+P = (u uᵀ) / (uᵀ u)
+            </div>
+            <br>
+            This gives you the matrix that performs the projection.
+        </div>
+
+        <div class="example">
+            <strong>Example 5: Find projection matrix onto [1, 1]</strong>
+            <br><br>
+            u = [1, 1]
+            <br>
+            uᵀ = [1, 1]
+            <br><br>
+            u uᵀ = [1] [1 1] = [1  1]
+                    [1]         [1  1]
+            <br><br>
+            uᵀ u = 1 + 1 = 2
+            <br><br>
+            <div class="formula">
+P = (1/2) [1  1] = [0.5  0.5]
+          [1  1]   [0.5  0.5]
+            </div>
+            <br>
+            <strong>Verify:</strong> P[2, 3] = [0.5×2 + 0.5×3, 0.5×2 + 0.5×3] = [2.5, 2.5] ✓
+        </div>
+
+        <h3>Method 3: Projection onto General Subspace</h3>
+        <div class="definition">
+            For projection onto subspace W with orthonormal basis {u₁, u₂, ..., uₖ}:
+            <br>
+            <div class="formula">
+proj_W(v) = (v · u₁)u₁ + (v · u₂)u₂ + ... + (v · uₖ)uₖ
+            </div>
+            <br>
+            Or using matrix form where U = [u₁ u₂ ... uₖ]:
+            <div class="formula">
+P = U Uᵀ
+            </div>
+        </div>
+
+        <div class="example">
+            <strong>Example 6: Project onto xy-plane in ℝ³</strong>
+            <br><br>
+            <strong>Subspace:</strong> All vectors [x, y, 0]
+            <br>
+            <strong>Orthonormal basis:</strong> u₁ = [1, 0, 0], u₂ = [0, 1, 0]
+            <br><br>
+            U = [1  0]
+                [0  1]
+                [0  0]
+            <br><br>
+            Uᵀ = [1  0  0]
+                 [0  1  0]
+            <br><br>
+            <div class="formula">
+P = U Uᵀ = [1  0  0]
+           [0  1  0]
+           [0  0  0]
+            </div>
+            <br>
+            <strong>Test:</strong> P[2, 3, 5] = [2, 3, 0] ✓ (z-component removed)
+        </div>
+
+        <div class="key-point">
+            <strong>Critical Pattern:</strong>
+            <br>
+            Projection onto k-dimensional subspace in n-dimensional space:
+            <br><br>
+            • Matrix P is n × n
+            <br>
+            • Rank of P is k
+            <br>
+            • Nullity of P is (n - k)
+            <br>
+            • P² = P (idempotent)
+            <br>
+            • Pᵀ = P (symmetric)
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🔬 Part 3: Orthogonal Complement</h2>
+
+        <div class="definition">
+            <strong>Orthogonal Complement (W⊥):</strong> The set of all vectors perpendicular to every vector in subspace W.
+            <br>
+            <div class="formula">
+W⊥ = {v : v · w = 0 for all w ∈ W}
+            </div>
+        </div>
+
+        <div class="key-point">
+            <strong>Fundamental Decomposition:</strong>
+            <br>
+            Every vector v can be uniquely written as:
+            <br>
+            <div class="formula">
+v = proj_W(v) + proj_W⊥(v)
+            </div>
+            <br>
+            Where:
+            <br>
+            • proj_W(v) is the part "in" the subspace
+            <br>
+            • proj_W⊥(v) is the part "perpendicular" to the subspace
+            <br>
+            • These two parts are orthogonal to each other
+        </div>
+
+        <div class="example">
+            <strong>Example 7: Decompose [3, 4] relative to x-axis</strong>
+            <br><br>
+            <strong>Subspace W:</strong> x-axis (vectors [x, 0])
+            <br>
+            <strong>Orthogonal complement W⊥:</strong> y-axis (vectors [0, y])
+            <br><br>
+            proj_W([3, 4]) = [3, 0]
+            <br>
+            proj_W⊥([3, 4]) = [0, 4]
+            <br><br>
+            <strong>Verify:</strong> [3, 0] + [0, 4] = [3, 4] ✓
+            <br>
+            <strong>Orthogonal:</strong> [3, 0] · [0, 4] = 0 ✓
+        </div>
+
+        <div class="example">
+            <strong>Example 8: Find projection onto y = x and its complement</strong>
+            <br><br>
+            <strong>Given:</strong> v = [4, 2]
+            <br>
+            <strong>Subspace:</strong> Line y = x (direction [1, 1])
+            <br><br>
+            <strong>Step 1 - Project onto W:</strong>
+            <br>
+            proj_W(v) = ((4+2)/2)[1, 1] = 3[1, 1] = [3, 3]
+            <br><br>
+            <strong>Step 2 - Find complement:</strong>
+            <br>
+            proj_W⊥(v) = v - proj_W(v) = [4, 2] - [3, 3] = [1, -1]
+            <br><br>
+            <strong>Verify orthogonality:</strong>
+            <br>
+            [3, 3] · [1, -1] = 3 - 3 = 0 ✓
+        </div>
+
+        <div class="ai-connection">
+            <strong>🤖 AI Connection: Residual Connections</strong>
+            <br><br>
+            In ResNets and Transformers:
+            <br><br>
+            • <strong>Main path:</strong> Projects information into learned subspace
+            <br>
+            • <strong>Residual connection:</strong> Preserves the "orthogonal" information
+            <br>
+            • <strong>Sum:</strong> Combines both = complete information preservation
+            <br><br>
+            Formula: output = LayerNorm(x + Attention(x))
+            <br><br>
+            The "+x" ensures information in the complement space isn't lost!
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>💪 Part 4: Special Types of Projections</h2>
+
+        <h3>1. Projection Matrix Properties</h3>
+        <div class="definition">
+            A matrix P is an orthogonal projection if and only if:
+            <br><br>
+            <strong>a)</strong> P² = P (idempotent)
+            <br>
+            <strong>b)</strong> Pᵀ = P (symmetric, for real matrices)
+        </div>
+
+        <div class="example">
+            <strong>Example 9: Verify projection matrix</strong>
+            <br><br>
+            <div class="formula">
+P = [0.8  0.4]
+    [0.4  0.2]
+            </div>
+            <br>
+            <strong>Check P²:</strong>
+            <br>
+            P² = [0.8×0.8 + 0.4×0.4,  0.8×0.4 + 0.4×0.2]
+                 [0.4×0.8 + 0.2×0.4,  0.4×0.4 + 0.2×0.2]
+            <br>
+               = [0.64 + 0.16,  0.32 + 0.08] = [0.8  0.4] = P ✓
+                 [0.32 + 0.08,  0.16 + 0.04]   [0.4  0.2]
+            <br><br>
+            <strong>Check symmetry:</strong> Pᵀ = P ✓
+        </div>
+
+        <h3>2. Complementary Projections</h3>
+        <div class="key-point">
+            If P projects onto subspace W, then:
+            <br>
+            <div class="formula">
+P⊥ = I - P
+            </div>
+            projects onto W⊥ (the orthogonal complement)
+        </div>
+
+        <div class="example">
+            <strong>Example 10: Find complement of x-axis projection</strong>
+            <br><br>
+            P = [1  0] (projects onto x-axis)
+                [0  0]
+            <br><br>
+            P⊥ = [1 0] - [1 0] = [0  0] (projects onto y-axis)
+                 [0 1]   [0 0]   [0  1]
+            <br><br>
+            <strong>Verify:</strong>
+            <br>
+            • P + P⊥ = I ✓
+            <br>
+            • P · P⊥ = 0 (projections are orthogonal) ✓
+        </div>
+
+        <h3>3. Rank and Trace</h3>
+        <div class="definition">
+            For orthogonal projection matrix P:
+            <br><br>
+            • <strong>rank(P)</strong> = dimension of the subspace
+            <br>
+            • <strong>trace(P)</strong> = rank(P)
+            <br>
+            • <strong>eigenvalues</strong> are only 0 and 1
+        </div>
+
+        <div class="example">
+            <strong>Example 11: Analyze projection</strong>
+            <br><br>
+            P = [0.5  0.5] (projects onto y = x)
+                [0.5  0.5]
+            <br><br>
+            • trace(P) = 0.5 + 0.5 = 1
+            <br>
+            • rank(P) = 1 (projects onto 1D line)
+            <br>
+            • eigenvalues: 1 (for direction [1,1]) and 0 (for direction [1,-1])
+        </div>
+
+        <div class="ai-connection">
+            <strong>🤖 AI Connection: Attention Matrices</strong>
+            <br><br>
+            In attention mechanisms, after softmax:
+            <br><br>
+            • Attention weights form a "soft" projection
+            <br>
+            • Each row sums to 1 (not quite P² = P, but similar spirit)
+            <br>
+            • Projects query into weighted combination of values
+            <br>
+            • Multi-head = multiple projections into different subspaces
+            <br><br>
+            The trace tells you how much "attention capacity" you have!
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🚀 Part 5: Applications in AI</h2>
+
+        <div class="ai-connection">
+            <h3>1. Linear Regression (Least Squares)</h3>
+            <p>Finding the best-fit line is actually finding the orthogonal projection!</p>
+            <br>
+            <strong>Problem:</strong> Given data points, find ŷ = Xβ that best approximates y
+            <br>
+            <strong>Solution:</strong> Project y onto the column space of X
+            <br>
+            <div class="formula">
+P = X(XᵀX)⁻¹Xᵀ
+<br>
+ŷ = Py (the projection of y onto col(X))
+            </div>
+            <br>
+            The residual (y - ŷ) is orthogonal to the column space!
+        </div>
+
+        <div class="ai-connection">
+            <h3>2. Principal Component Analysis (PCA)</h3>
+            <p>PCA finds the best subspace to project data onto.</p>
+            <br>
+            <strong>Process:</strong>
+            <br>
+            • Find k principal components (orthonormal basis)
+            <br>
+            • Project data onto these k directions
+            <br>
+            • Discard the orthogonal complement (noise reduction)
+            <br><br>
+            <strong>Result:</strong> Dimensionality reduction via orthogonal projection!
+        </div>
+
+        <div class="ai-connection">
+            <h3>3. Transformer Attention</h3>
+            <p>The heart of modern LLMs uses projections everywhere:</p>
+            <br>
+            <strong>Step 1:</strong> Project input into Q, K, V spaces
+            <br>
+            <div class="formula">
+Q = X W_Q,  K = X W_K,  V = X W_V
+            </div>
+            <br>
+            <strong>Step 2:</strong> Compute attention (soft projection weights)
+            <br>
+            <div class="formula">
+Attention(Q,K,V) = softmax(QKᵀ/√d) V
+            </div>
+            <br>
+            <strong>Multi-head:</strong> Multiple parallel projections = multiple perspectives!
+        </div>
+
+        <div class="ai-connection">
+            <h3>4. Gram-Schmidt Orthogonalization</h3>
+            <p>Create orthonormal basis using projections:</p>
+            <br>
+            <strong>Algorithm:</strong>
+            <br>
+            • Start with basis {v₁, v₂, ..., vₙ}
+            <br>
+            • u₁ = v₁ / ||v₁||
+            <br>
+            • u₂ = (v₂ - proj_{u₁}(v₂)) / ||v₂ - proj_{u₁}(v₂)||
+            <br>
+            • u₃ = (v₃ - proj_{u₁}(v₃) - proj_{u₂}(v₃)) / ||...||
+            <br>
+            • Continue...
+            <br><br>
+            Used in numerical stability for ML algorithms!
+        </div>
+
+        <div class="ai-connection">
+            <h3>5. Autoencoders & Representation Learning</h3>
+            <p>Encoder: Projects high-dim data onto low-dim manifold</p>
+            <p>Decoder: Projects back (reconstruction)</p>
+            <br>
+            <strong>Goal:</strong> Find the best subspace representation
+            <br>
+            <strong>Loss:</strong> Reconstruction error = how much info lost in projection
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>💡 Part 6: Connection to AI Safety & "Mother's Love"</h2>
+
+        <div class="ai-connection">
+            <h3>🎯 Why Projections Are Critical for Safety</h3>
+            
+            <p><strong>1. Information Preservation vs Loss</strong></p>
+            <ul>
+                <li>Projection onto subspace = keeping certain information</li>
+                <li>Orthogonal complement = discarding other information</li>
+                <li><strong>Safety question:</strong> What ethical/safety info falls into the discarded space?</li>
+            </ul>
+
+            <p><strong>2. Interpretability Through Projections</strong></p>
+            <ul>
+                <li>Project model activations onto "interpretable directions"</li>
+                <li>Find subspaces corresponding to concepts (honesty, safety, bias)</li>
+                <li>Measure how much activation lies in these subspaces</li>
+            </ul>
+
+            <p><strong>3. Steering and Control</strong></p>
+            <ul>
+                <li>Project away harmful directions in activation space</li>
+                <li>Reinforce helpful directions via projection</li>
+                <li>Used in techniques like "activation steering"</li>
+            </ul>
+
+            <p><strong>4. Attention as Value Alignment</strong></p>
+            <ul>
+                <li>Attention = learned projection weights</li>
+                <li>Model learns which subspaces to attend to</li>
+                <li><strong>Safety insight:</strong> Are we attending to the right things?</li>
+            </ul>
+
+            <p><strong>5. Orthogonality = Independence</strong></p>
+            <ul>
+                <li>Orthogonal subspaces = independent information channels</li>
+                <li>Ensures safety constraints don't interfere with capability</li>
+                <li>Critical for multi-objective optimization (safe AND capable)</li>
+            </ul>
+        </div>
+
+        <div class="mission">
+            <h3>🌟 Building Mother's Love: The Projection Perspective</h3>
+            <p>A mother's love is:</p>
+            <ul style="text-align:left; max-width:600px; margin:15px auto;">
+                <li><strong>Unconditional:</strong> Projects onto value subspace that includes all humans</li>
+                <li><strong>Protective:</strong> Projects away from harm directions</li>
+                <li><strong>Nurturing:</strong> Maintains positive projections on growth dimensions</li>
+                <li><strong>Wholistic:</strong> Doesn't discard important dimensions of wellbeing</li>
+            </ul>
+            <p><strong>Your task:</strong> Design projection operators that preserve what matters most!</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>✅ Practice Problems</h2>
+
+        <div class="example">
+            <strong>Problem 1:</strong> Find the projection matrix for projecting onto the line y = 2x.
+            <br><br>
+            <strong>Hint:</strong> Direction vector is [1, 2]. Use P = (u uᵀ)/(uᵀ u)
+        </div>
+
+        <div class="example">
+            <strong>Problem 2:</strong> Project vector [1, 2, 3] onto the xy-plane in ℝ³.
+        </div>
+
+        <div class="example">
+            <strong>Problem 3:</strong> Given P = [0.6 0.8; 0.8 1.4], is this an orthogonal projection? Verify.
+        </div>
+
+        <div class="example">
+            <strong>Problem 4:</strong> Find the projection of [5, 7] onto the line perpendicular to [3, 4].
+            <br><br>
+            <strong>Hint:</strong> First find a vector perpendicular to [3, 4]
+        </div>
+
+        <div class="example">
+            <strong>Problem 5:</strong> If P projects onto subspace W with dim(W) = 3 in ℝ⁵:
+            <br>
+            a) What is trace(P)?
+            <br>
+            b) What is trace(I - P)?
+            <br>
+            c) What is the dimension of the orthogonal complement?
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📖 Quick Reference Summary</h2>
+        
+        <table>
+            <tr style="background:#667eea; color:white;">
+                <td><strong>Concept</strong></td>
+                <td><strong>Formula</strong></td>
+                <td><strong>AI Application</strong></td>
+            </tr>
+            <tr>
+                <td>Subspace projection</td>
+                <td>P = U Uᵀ</td>
+                <td>Attention mechanisms</td>
+            </tr>
+            <tr>
+                <td>Orthogonal complement</td>
+                <td>P⊥ = I - P</td>
+                <td>Residual connections</td>
+            </tr>
+            <tr>
+                <td>Decomposition</td>
+                <td>v = proj_W(v) + proj_W⊥(v)</td>
+                <td>Information splitting</td>
+            </tr>
+            <tr>
+                <td>Least squares</td>
+                <td>P = X(XᵀX)⁻¹Xᵀ</td>
+                <td>Linear regression</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="header" style="margin-top:30px;">
+        <p><strong>Remember:</strong> Orthogonal projections are not just about dropping vectors onto subspaces - they're about choosing what information to keep and what to discard. In AI, this choice determines what your model "sees" and "understands." 🚀</p>
+        <p><i>"The art of projection is the art of perspective - and perspective shapes everything."</i></p>
+    </div>
+
+</body>
+</html>
+                <td>Projection onto line</td>
+                <td>proj_u(v) = ((v·u)/(u·u))u</td>
+                <td>Feature extraction</td>
+            </tr>
+            <tr>
+                <td>Projection matrix</td>
+                <td>P = (u uᵀ)/(uᵀ u)</td>
+                <td>Linear layers</td>
+            </tr>
+            <tr>
+                <td>Idempotence</td>
+                <td>P² = P</td>
+                <td>Stability property</td>
+            </tr>
+            <tr>

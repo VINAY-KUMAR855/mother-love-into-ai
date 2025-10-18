@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Key Properties of Linear Transformations</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .section {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        h3 {
+            color: #764ba2;
+            margin-top: 25px;
+        }
+        .definition {
+            background: #e8f4f8;
+            padding: 15px;
+            border-left: 5px solid #3498db;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .example {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 5px solid #ffc107;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .ai-connection {
+            background: #d4edda;
+            padding: 15px;
+            border-left: 5px solid #28a745;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .key-point {
+            background: #f8d7da;
+            padding: 15px;
+            border-left: 5px solid #dc3545;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .visual-box {
+            background: #f8f9fa;
+            border: 2px dashed #6c757d;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .formula {
+            background: #f0f0f0;
+            padding: 10px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        .mission {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        .analogy {
+            background: #e7f3ff;
+            padding: 15px;
+            border-left: 5px solid #2196F3;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-style: italic;
+        }
+        table {
+            border-collapse: collapse;
+            margin: 15px auto;
+            width: 100%;
+        }
+        td, th {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background: #667eea;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        .step-box {
+            background: #fff8e1;
+            padding: 12px;
+            margin: 10px 0;
+            border-left: 4px solid #ff9800;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔑 Key Properties of Linear Transformations</h1>
+        <p><i>Deep Understanding: Kernel, Image, Rank-Nullity & Composition</i></p>
+    </div>
+
+    <div class="mission">
+        🎯 Your Mission: Master the fundamental properties that reveal what a transformation truly does
+    </div>
+
+    <div class="section">
+        <h2>🕳️ Part 1: The Kernel (Null Space)</h2>
+        
+        <div class="definition">
+            <strong>Formal Definition:</strong> The kernel of a linear transformation T: V → W is the set of all vectors in V that T maps to the zero vector in W.
+            <br><br>
+            <div class="formula">
+Ker(T) = {v ∈ V : T(v) = 0_W}
+            </div>
+            <br>
+            Also called the <strong>null space</strong> when T is represented by matrix A: Null(A)
+        </div>
+
+        <div class="analogy">
+            <strong>🎭 Real-World Analogy:</strong>
+            <br><br>
+            Imagine a noise-canceling filter (the transformation):
+            <br>
+            • Some sounds pass through and get modified (normal vectors)
+            <br>
+            • Some sounds are completely silenced to zero (kernel vectors)
+            <br>
+            • The kernel = all the sounds that get completely eliminated
+            <br><br>
+            <strong>Key insight:</strong> The kernel tells you what information gets destroyed!
+        </div>
+
+        <h3>🤔 Why "Kernel" Matters</h3>
+        <div class="visual-box">
+            <strong>Three Critical Questions About Any Transformation:</strong>
+            <br><br>
+            1. <strong>Is T one-to-one (injective)?</strong>
+            <br>
+            → Only if Ker(T) = {0} (only zero maps to zero)
+            <br><br>
+            2. <strong>Does T lose information?</strong>
+            <br>
+            → Yes, if Ker(T) contains non-zero vectors
+            <br><br>
+            3. <strong>How much information is lost?</strong>
+            <br>
+            → Measured by dimension of Ker(T) = nullity
+        </div>
+
+        <div class="example">
+            <strong>Example 1: Projection onto x-axis</strong>
+            <br><br>
+            T: ℝ² → ℝ² where T([x, y]) = [x, 0]
+            <br>
+            Matrix: A = [1  0]
+                        [0  0]
+            <br><br>
+            <strong>Find Ker(T):</strong>
+            <br>
+            We need T(v) = 0
+            <br>
+            T([x, y]) = [x, 0] = [0, 0]
+            <br>
+            This means x = 0
+            <br><br>
+            <div class="formula">
+Ker(T) = {[0, y] : y ∈ ℝ} = the entire y-axis!
+            </div>
+            <br>
+            <strong>Geometric meaning:</strong> All vectors on the y-axis get "collapsed" to zero
+            <br>
+            <strong>Dimension:</strong> dim(Ker(T)) = 1 (the y-axis is 1-dimensional)
+        </div>
+
+        <div class="example">
+            <strong>Example 2: 3D to 2D transformation</strong>
+            <br><br>
+            T: ℝ³ → ℝ² where T([x, y, z]) = [x + y, y + z]
+            <br>
+            Matrix: A = [1  1  0]
+                        [0  1  1]
+            <br><br>
+            <strong>Find Ker(T):</strong>
+            <br>
+            Set T([x, y, z]) = [0, 0]
+            <br>
+            x + y = 0  →  x = -y
+            <br>
+            y + z = 0  →  z = -y
+            <br><br>
+            So [x, y, z] = [-y, y, -y] = y[-1, 1, -1]
+            <br><br>
+            <div class="formula">
+Ker(T) = {t[-1, 1, -1] : t ∈ ℝ}
+            </div>
+            <br>
+            <strong>Geometric meaning:</strong> A line through origin in direction [-1, 1, -1]
+            <br>
+            <strong>Dimension:</strong> dim(Ker(T)) = 1
+        </div>
+
+        <div class="example">
+            <strong>Example 3: Rotation transformation</strong>
+            <br><br>
+            T: ℝ² → ℝ² that rotates by 90°
+            <br>
+            T([x, y]) = [-y, x]
+            <br>
+            Matrix: A = [0  -1]
+                        [1   0]
+            <br><br>
+            <strong>Find Ker(T):</strong>
+            <br>
+            T([x, y]) = [-y, x] = [0, 0]
+            <br>
+            This means -y = 0 and x = 0
+            <br>
+            So x = 0 and y = 0
+            <br><br>
+            <div class="formula">
+Ker(T) = {[0, 0]} = {0}
+            </div>
+            <br>
+            <strong>Meaning:</strong> Only zero maps to zero! 
+            <br>
+            <strong>This means T is one-to-one (injective)</strong>
+            <br>
+            No information is lost in rotation!
+        </div>
+
+        <h3>🔍 How to Find the Kernel</h3>
+        <div class="step-box">
+            <strong>Step 1:</strong> Write the equation T(v) = 0 (or Av = 0 for matrices)
+            <br>
+            <strong>Step 2:</strong> Solve the system of linear equations
+            <br>
+            <strong>Step 3:</strong> Express the solution in parametric form
+            <br>
+            <strong>Step 4:</strong> Identify the basis vectors for the kernel
+        </div>
+
+        <div class="example">
+            <strong>Example 4: Detailed kernel calculation</strong>
+            <br><br>
+            A = [1   2  -1]
+                [2   4  -2]
+                [3   6  -3]
+            <br><br>
+            <strong>Step 1:</strong> Solve Av = 0
+            <br>
+            [1   2  -1] [x]   [0]
+            [2   4  -2] [y] = [0]
+            [3   6  -3] [z]   [0]
+            <br><br>
+            <strong>Step 2:</strong> Notice rows 2 and 3 are multiples of row 1
+            <br>
+            We only need: x + 2y - z = 0
+            <br>
+            So: z = x + 2y
+            <br><br>
+            <strong>Step 3:</strong> Parametric form (let x = s, y = t)
+            <br>
+            [x]   [s]       [1]     [0]
+            [y] = [t]  = s  [0]  +t [1]
+            [z]   [s+2t]    [1]     [2]
+            <br><br>
+            <div class="formula">
+Ker(A) = span{[1, 0, 1], [0, 1, 2]}
+            </div>
+            <br>
+            <strong>Dimension:</strong> dim(Ker(A)) = 2 (a plane through origin!)
+        </div>
+
+        <div class="ai-connection">
+            <strong>🤖 AI Connection: Information Loss</strong>
+            <br><br>
+            In neural networks:
+            <br><br>
+            • <strong>Large kernel → Information bottleneck</strong>
+            <br>
+            If a layer has a large kernel, many different inputs map to the same output
+            <br>
+            The network "forgets" distinctions between kernel vectors
+            <br><br>
+            • <strong>In autoencoders:</strong>
+            <br>
+            The encoder's kernel = information that cannot be reconstructed
+            <br>
+            Smaller kernel = better reconstruction ability
+            <br><br>
+            • <strong>In safety:</strong>
+            <br>
+            Critical features in the kernel become invisible to the AI!
+            <br>
+            Must ensure safety-relevant information doesn't fall into kernel
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🎯 Part 2: The Image (Range)</h2>
+        
+        <div class="definition">
+            <strong>Formal Definition:</strong> The image (or range) of a linear transformation T: V → W is the set of all possible outputs.
+            <br><br>
+            <div class="formula">
+Im(T) = {T(v) : v ∈ V} = {w ∈ W : w = T(v) for some v}
+            </div>
+            <br>
+            Also called <strong>range</strong> or <strong>column space</strong> (when T is matrix A): Col(A)
+        </div>
+
+        <div class="analogy">
+            <strong>🎯 Real-World Analogy:</strong>
+            <br><br>
+            Imagine a vending machine (the transformation):
+            <br>
+            • You can press many buttons (input vectors)
+            <br>
+            • But only certain snacks come out (image vectors)
+            <br>
+            • The image = all snacks the machine can possibly dispense
+            <br>
+            • Some snacks might not be available (not in the image)
+            <br><br>
+            <strong>Key insight:</strong> The image tells you what outputs are reachable!
+        </div>
+
+        <h3>🤔 Why "Image" Matters</h3>
+        <div class="visual-box">
+            <strong>Three Critical Questions:</strong>
+            <br><br>
+            1. <strong>Is T onto (surjective)?</strong>
+            <br>
+            → Only if Im(T) = W (entire codomain is reachable)
+            <br><br>
+            2. <strong>What can the transformation produce?</strong>
+            <br>
+            → Only vectors in Im(T)
+            <br><br>
+            3. <strong>How expressive is T?</strong>
+            <br>
+            → Measured by dimension of Im(T) = rank
+        </div>
+
+        <div class="example">
+            <strong>Example 5: Projection onto x-axis (revisited)</strong>
+            <br><br>
+            T: ℝ² → ℝ² where T([x, y]) = [x, 0]
+            <br>
+            Matrix: A = [1  0]
+                        [0  0]
+            <br><br>
+            <strong>Find Im(T):</strong>
+            <br>
+            What vectors can we produce?
+            <br>
+            T([x, y]) = [x, 0] = x[1, 0]
+            <br><br>
+            <div class="formula">
+Im(T) = {[x, 0] : x ∈ ℝ} = span{[1, 0]} = x-axis
+            </div>
+            <br>
+            <strong>Geometric meaning:</strong> Can only reach points on x-axis
+            <br>
+            <strong>Dimension:</strong> dim(Im(T)) = 1 (rank = 1)
+            <br>
+            <strong>Is T onto?</strong> NO! Can't reach [0, 1] for example
+        </div>
+
+        <div class="example">
+            <strong>Example 6: Rotation (revisited)</strong>
+            <br><br>
+            T: ℝ² → ℝ² that rotates by 90°
+            <br>
+            Matrix: A = [0  -1]
+                        [1   0]
+            <br><br>
+            <strong>Find Im(T):</strong>
+            <br>
+            Apply T to basis vectors:
+            <br>
+            T([1, 0]) = [0, 1]
+            <br>
+            T([0, 1]) = [-1, 0]
+            <br><br>
+            These two vectors span all of ℝ² (they're linearly independent)
+            <br><br>
+            <div class="formula">
+Im(T) = ℝ²
+            </div>
+            <br>
+            <strong>Meaning:</strong> Every vector in ℝ² is reachable!
+            <br>
+            <strong>Is T onto?</strong> YES! (surjective)
+            <br>
+            <strong>Dimension:</strong> dim(Im(T)) = 2 (rank = 2)
+        </div>
+
+        <h3>🔍 How to Find the Image</h3>
+        <div class="step-box">
+            <strong>Method 1 - For small matrices:</strong>
+            <br>
+            Step 1: Write columns of matrix A as vectors
+            <br>
+            Step 2: Find which columns are linearly independent
+            <br>
+            Step 3: Im(A) = span of independent columns
+            <br><br>
+            <strong>Method 2 - For any transformation:</strong>
+            <br>
+            Step 1: Apply T to basis of domain
+            <br>
+            Step 2: The image is spanned by T(basis vectors)
+            <br>
+            Step 3: Remove any linearly dependent vectors
+        </div>
+
+        <div class="example">
+            <strong>Example 7: Finding image from columns</strong>
+            <br><br>
+            A = [1   2   3]
+                [2   4   6]
+                [1   1   2]
+            <br><br>
+            <strong>Step 1:</strong> Column vectors are:
+            <br>
+            c₁ = [1, 2, 1]
+            <br>
+            c₂ = [2, 4, 2] = 2c₁ (dependent!)
+            <br>
+            c₃ = [3, 6, 3] = 3c₁ (dependent!)
+            <br><br>
+            <strong>Step 2:</strong> Only c₁ is independent
+            <br><br>
+            <div class="formula">
+Im(A) = span{[1, 2, 1]} = a line through origin
+            </div>
+            <br>
+            <strong>Rank:</strong> rank(A) = 1
+        </div>
+
+        <div class="example">
+            <strong>Example 8: 3D to 2D transformation</strong>
+            <br><br>
+            T: ℝ³ → ℝ² where T([x, y, z]) = [x + y, y + z]
+            <br>
+            Matrix: A = [1  1  0]
+                        [0  1  1]
+            <br><br>
+            <strong>Method 1 - Columns:</strong>
+            <br>
+            c₁ = [1, 0]
+            <br>
+            c₂ = [1, 1]
+            <br>
+            c₃ = [0, 1]
+            <br><br>
+            Are these independent? Check: c₃ = c₂ - c₁ (dependent!)
+            <br>
+            Need only c₁ and c₂ (or c₁ and c₃)
+            <br><br>
+            <div class="formula">
+Im(T) = span{[1, 0], [1, 1]} = ℝ²
+            </div>
+            <br>
+            <strong>Rank:</strong> rank(T) = 2
+            <br>
+            <strong>Is T onto?</strong> YES! (maps ℝ³ onto all of ℝ²)
+        </div>
+
+        <div class="key-point">
+            <strong>🔥 Critical Relationship:</strong>
+            <br><br>
+            For matrix A (m × n):
+            <br>
+            • <strong>Column space</strong> = Im(A) ⊆ ℝᵐ
+            <br>
+            • <strong>Rank</strong> = dim(Im(A)) = number of independent columns
+            <br>
+            • <strong>Max rank</strong> = min(m, n)
+            <br><br>
+            The image lives in the <strong>codomain</strong> (output space)!
+        </div>
+
+        <div class="ai-connection">
+            <strong>🤖 AI Connection: Expressiveness</strong>
+            <br><br>
+            In neural networks:
+            <br><br>
+            • <strong>Image = what the layer can express</strong>
+            <br>
+            If Im(layer) is low-dimensional, the layer creates a bottleneck
+            <br><br>
+            • <strong>In generative models:</strong>
+            <br>
+            Im(generator) = space of images the model can create
+            <br>
+            If rank is too low → limited diversity (mode collapse)
+            <br><br>
+            • <strong>In representation learning:</strong>
+            <br>
+            Im(encoder) = the representation space
+            <br>
+            Higher rank = richer representations
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>⚖️ Part 3: The Rank-Nullity Theorem</h2>
+        
+        <div class="definition">
+            <strong>The Fundamental Theorem of Linear Transformations:</strong>
+            <br><br>
+            For any linear transformation T: V → W where V is finite-dimensional:
+            <br>
+            <div class="formula">
+dim(V) = dim(Ker(T)) + dim(Im(T))
+<br><br>
+OR equivalently:
+<br><br>
+n = nullity + rank
+            </div>
+            <br>
+            Where:
+            <br>
+            • <strong>n = dim(V)</strong> = dimension of domain
+            <br>
+            • <strong>nullity = dim(Ker(T))</strong> = dimension of kernel
+            <br>
+            • <strong>rank = dim(Im(T))</strong> = dimension of image
+        </div>
+
+        <div class="analogy">
+            <strong>💰 The Conservation Law Analogy:</strong>
+            <br><br>
+            Imagine you have $100 (the dimension of input space):
+            <br><br>
+            • Some money gets <strong>lost/destroyed</strong> (nullity)
+            <br>
+            • The rest becomes <strong>useful output</strong> (rank)
+            <br>
+            • Total must equal $100: lost + useful = total
+            <br><br>
+            <strong>Key insight:</strong> Dimensions are conserved! 
+            <br>
+            Information either survives (rank) or dies (nullity).
+        </div>
+
+        <h3>🎯 What This Theorem Tells Us</h3>
+        <div class="visual-box">
+            <strong>The Fundamental Tradeoff:</strong>
+            <br><br>
+            <strong>Higher nullity ↔ Lower rank</strong>
+            <br><br>
+            • More information lost → Less expressive output
+            <br>
+            • Less information lost → More expressive output
+            <br><br>
+            You can't escape this tradeoff - it's mathematical law!
+        </div>
+
+        <div class="example">
+            <strong>Example 9: Verify rank-nullity for projection</strong>
+            <br><br>
+            T: ℝ² → ℝ² where T([x, y]) = [x, 0]
+            <br><br>
+            From earlier:
+            <br>
+            • Ker(T) = y-axis = span{[0, 1]}
+            <br>
+            • Im(T) = x-axis = span{[1, 0]}
+            <br><br>
+            <strong>Calculate dimensions:</strong>
+            <br>
+            • dim(domain) = 2
+            <br>
+            • nullity = dim(Ker(T)) = 1
+            <br>
+            • rank = dim(Im(T)) = 1
+            <br><br>
+            <div class="formula">
+Check: 2 = 1 + 1 ✓
+            </div>
+            <br>
+            <strong>Interpretation:</strong> 1 dimension gets destroyed, 1 survives
+        </div>
+
+        <div class="example">
+            <strong>Example 10: 3D to 2D transformation</strong>
+            <br><br>
+            T: ℝ³ → ℝ² where T([x, y, z]) = [x + y, y + z]
+            <br><br>
+            From earlier:
+            <br>
+            • Ker(T) = span{[-1, 1, -1]} (1-dimensional line)
+            <br>
+            • Im(T) = ℝ² (entire 2D space)
+            <br><br>
+            <strong>Calculate dimensions:</strong>
+            <br>
+            • dim(domain) = 3
+            <br>
+            • nullity = 1
+            <br>
+            • rank = 2
+            <br><br>
+            <div class="formula">
+Check: 3 = 1 + 2 ✓
+            </div>
+            <br>
+            <strong>Interpretation:</strong> Compressing 3D to 2D, lose 1 dimension
+        </div>
+
+        <div class="example">
+            <strong>Example 11: Rotation in ℝ²</strong>
+            <br><br>
+            T: ℝ² → ℝ² rotates by 90°
+            <br><br>
+            From earlier:
+            <br>
+            • Ker(T) = {0} (trivial kernel)
+            <br>
+            • Im(T) = ℝ² (entire space)
+            <br><br>
+            <strong>Calculate dimensions:</strong>
+            <br>
+            • dim(domain) = 2
+            <br>
+            • nullity = 0 (no information lost!)
+            <br>
+            • rank = 2 (full rank)
+            <br><br>
+            <div class="formula">
+Check: 2 = 0 + 2 ✓
+            </div>
+            <br>
+            <strong>Interpretation:</strong> Perfect transformation - nothing lost, everything preserved!
+        </div>
+
+        <h3>📊 Special Cases</h3>
+        <table>
+            <tr>
+                <th>Case</th>
+                <th>Nullity</th>
+                <th>Rank</th>
+                <th>Meaning</th>
+            </tr>
+            <tr>
+                <td><strong>Injective (1-to-1)</strong></td>
+                <td>0</td>
+                <td>n</td>
+                <td>No information lost</td>
+            </tr>
+            <tr>
+                <td><strong>Surjective (onto)</strong></td>
+                <td>n - m</td>
+                <td>m</td>
+                <td>Covers entire codomain</td>
+            </tr>
+            <tr>
+                <td><strong>Isomorphism</strong></td>
+                <td>0</td>
+                <td>n = m</td>
+                <td>Perfect 1-to-1 correspondence</td>
+            </tr>
+            <tr>
+                <td><strong>Zero transformation</strong></td>
+                <td>n</td>
+                <td>0</td>
+                <td>Everything lost!</td>
+            </tr>
+        </table>
+
+        <div class="key-point">
+            <strong>🎓 Deep Insight:</strong>
+            <br><br>
+            The rank-nullity theorem is actually saying:
+            <br><br>
+            <strong>"Every input dimension either survives (goes to image) or dies (goes to kernel)"</strong>
+            <br><br>
+            There's no third option! This is why dimensions must add up.
+            <br><br>
+            Think of it as a fork in the road:
+            <br>
+            Each dimension of input either contributes to output (rank) or gets nullified (nullity).
+        </div>
+
+        <div class="example">
+            <strong>Example 12: Using rank-nullity to find kernel</strong>
+            <br><br>
+            Given: T: ℝ⁵ → ℝ³ and rank(T) = 2
+            <br><br>
+            <strong>Question:</strong> What is dim(Ker(T))?
+            <br><br>
+            <strong>Solution:</strong>
+            <br>
+            Using rank-nullity theorem:
+            <br>
+            dim(domain) = nullity + rank
+            <br>
+            5 = nullity + 2
+            <br>
+            nullity = 3
+            <br><br>
+            <div class="formula">
+dim(Ker(T)) = 3
+            </div>
+            <br>
+            <strong>Interpretation:</strong> Of 5 input dimensions, 3 get destroyed, only 2 survive!
+        </div>
+
+        <div class="ai-connection">
+            <strong>🤖 AI Connection: Information Theory</strong>
+            <br><br>
+            The rank-nullity theorem is fundamental to understanding:
+            <br><br>
+            <strong>1. Dimensionality Reduction (PCA, Autoencoders):</strong>
+            <br>
+            • Input: n dimensions
+            <br>
+            • Compressed: k dimensions (rank)
+            <br>
+            • Lost: (n-k) dimensions (nullity)
+            <br>
+            Goal: Maximize information in rank, minimize loss in nullity
+            <br><br>
+            <strong>2. Bottleneck Layers:</strong>
+            <br>
+            If layer maps ℝ¹⁰⁰⁰ → ℝ¹⁰⁰ and rank = 50:
+            <br>
+            • nullity = 1000 - 50 = 950
+            <br>
+            • 950 dimensions worth of information is lost!
+            <br>
+            • Severe bottleneck
+            <br><br>
+            <strong>3. Model Capacity:</strong>
+            <br>
+            Rank measures expressiveness - how much the layer can actually do
+            <br>
+            Low rank = limited capacity, regardless of layer size!
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🔄 Part 4: Composition of Transformations</h2>
+        
+        <div class="definition">
+            <strong>Definition:</strong> If we have two linear transformations:
+            <br>
+            • T₁: U → V
+            <br>
+            • T₂: V → W
+            <br><br>
+            Their <strong>composition</strong> T₂ ∘ T₁ (read "T₂ after T₁") is defined as:
+            <br>
+            <div class="formula">
+(T₂ ∘ T₁)(u) = T₂(T₁(u))
+            </div>
+            <br>
+            The composition is also a linear transformation: U → W
+            <br><br>
+            <strong>Matrix form:</strong> If A is the matrix for T₁ and B is the matrix for T₂, then:
+            <br>
+            <div class="formula">
+Matrix for (T₂ ∘ T₁) = BA (multiply in reverse order!)
+            </div>
+        </div>
+
+        <div class="analogy">
+            <strong>🏭 Assembly Line Analogy:</strong>
+            <br><br>
+            Imagine a factory with two machines:
+            <br><br>
+            • <strong>Machine 1 (T₁):</strong> Takes raw material → produces intermediate product
+            <br>
+            • <strong>Machine 2 (T₂):</strong> Takes intermediate product → produces final product
+            <br><br>
+            The <strong>composition T₂ ∘ T₁</strong> is the entire assembly line:
+            <br>
+            Raw material → [Machine 1] → Intermediate → [Machine 2] → Final product
+            <br><br>
+            <strong>Key insight:</strong> Order matters! You can't use Machine 2 before Machine 1!
+        </div>
+
+        <h3>⚠️ Critical: Order Matters!</h3>
+        <div class="key-point">
+            <strong>Warning:</strong> Composition is NOT commutative!
+            <br>
+            <div class="formula">
+T₂ ∘ T₁ ≠ T₁ ∘ T₂ (in general)
+            </div>
+            <br>
+            Just like putting on socks then shoes ≠ putting on shoes then socks!
+            <br><br>
+            <strong>Matrix multiplication:</strong> BA ≠ AB (order matters!)
+        </div>
+
+        <div class="example">
+            <strong>Example 13: Compose rotation and scaling</strong>
+            <br><br>
+            <strong>T₁:</strong> Rotate 90° counterclockwise
+            <br>
+            T₁([x, y]) = [-y, x]
+            <br>
+            A = [0  -1]
+                [1   0]
+            <br><br>
+            <strong>T₂:</strong> Scale by 2
+            <br>
+            T₂([x, y]) = [2x, 2y]
+            <br>
+            B = [2  0]
+                [0  2]
+            <br><br>
+            <strong>Composition 1: T₂ ∘ T₁ (rotate THEN scale)</strong>
+            <br>
+            (T₂ ∘ T₁)([x, y]) = T₂(T₁([x, y]))
+            <br>
+                                = T₂([-y, x])
+            <br>
+                                = [2(-y), 2x]
+            <br>
+                                = [-2y, 2x]
+            <br><br>
+            Matrix: BA = [2 0] [0  -1] = [0  -2]
+                         [0 2] [1   0]   [2   0]
+            <br><br>
+            <strong>Composition 2: T₁ ∘ T₂ (scale THEN rotate)</strong>
+            <br>
+            (T₁ ∘ T₂)([x, y]) = T₁(T₂([x, y]))
+            <br>
+                                = T₁([2x, 2y])
+            <br>
+                                = [-2y, 2x]
+            <br><br>
+            Matrix: AB = [0  -1] [2  0] = [0  -2]
+                         [1   0] [0  2]   [2   0]
+            <br><br>
+            <strong>In this case they're equal!</strong> But this is special - rotation and uniform scaling commute.
+        </div>
+
+        <div class="example">
+            <strong>Example 14: Order matters example</strong>
+            <br><br>
+            <strong>T₁:</strong> Project onto x-axis: T₁([x, y]) = [x, 0]
+            <br>
+            A = [1  0]
+                [0  0]
+            <br><br>
+            <strong>T₂:</strong> Rotate 90°: T₂([x, y]) = [-y, x]
+            <br>
+            B = [0  -1]
+                [1   0]
+            <br><br>
+            <strong>Order 1: T₂ ∘ T₁ (project THEN rotate)</strong>
+            <br>
+            (T₂ ∘ T₁)([3, 4]) = T₂(T₁([3, 4]))
+            <br>
+                                = T₂([3, 0])
+            <br>
+                                = [0, 3]
+            <br><br>
+            BA = [0  -1] [1  0] = [0  0]
+                 [1   0] [0  0]   [1  0]
+            <br><br>
+            <strong>Order 2: T₁ ∘ T₂ (rotate THEN project)</strong>
+            <br>
+            (T₁ ∘ T₂)([3, 4]) = T₁(T₂([3, 4]))
+            <br>
+                                = T₁([-4, 3])
+            <br>
+                                = [-4, 0]
+            <br><br>
+            AB = [1  0] [0  -1] = [0  -1]
+                 [0  0] [1   0]   [0   0]
+            <br><br>
+            <div class="formula">
+[0, 3] ≠ [-4, 0] → Order matters!
+            </div>
+        </div>
+
+        <h3>🎯 Properties of Composition</h3>
+        <div class="key-point">
+            <strong>1. Associativity:</strong> (T₃ ∘ T₂) ∘ T₁ = T₃ ∘ (T₂ ∘ T₁)
+            <br>
+            You can group in any order: ((AB)C = A(BC))
+            <br><br>
+            <strong>2. Identity element:</strong> I ∘ T = T ∘ I = T
+            <br>
+            The identity transformation does nothing
+            <br><br>
+            <strong>3. Linearity preserved:</strong> Composition of linear transformations is linear
+            <br><br>
+            <strong>4. Dimension compatibility:</strong> Can only compose if:
+            <br>
+            codomain of T₁ = domain of T₂
+        </div>
+
+        <div class="example">
+            <strong>Example 15: Triple composition</strong>
+            <br><br>
+            T₁: ℝ² → ℝ³, T₂: ℝ³ → ℝ², T₃: ℝ² → ℝ²
+            <br><br>
+            <strong>Can we compose?</strong>
+            <br>
+            • T₂ ∘ T₁: ℝ² → ℝ³ → ℝ² ✓ (compatible)
+            <br>
+            • T₃ ∘ (T₂ ∘ T₁): ℝ² → ℝ² → ℝ² ✓ (compatible)
+            <br><br>
+            Result: T₃ ∘ T₂ ∘ T₁: ℝ² → ℝ²
+            <br><br>
+            <strong>Matrix form:</strong>
+            <br>
+            If A (2×3), B (2×3), C (2×2), then we need to check dimensions:
+            <br>
+            Wait! B should be (2×3) means B: ℝ³ → ℝ²
+            <br>
+            Correct: A (3×2), B (2×3), C (2×2)
+            <br>
+            Result: CBA (2×2 matrix)
+        </div>
+
+        <h3>🔍 How Composition Affects Kernel and Image</h3>
+        <div class="definition">
+            For T₂ ∘ T₁: U → W:
+            <br><br>
+            <strong>Kernel relationship:</strong>
+            <br>
+            <div class="formula">
+Ker(T₁) ⊆ Ker(T₂ ∘ T₁)
+            </div>
+            Anything that T₁ kills, the composition also kills
+            <br><br>
+            <strong>Image relationship:</strong>
+            <br>
+            <div class="formula">
+Im(T₂ ∘ T₁) ⊆ Im(T₂)
+            </div>
+            The composition can't create outputs T₂ couldn't make
+            <br><br>
+            <strong>Rank inequality:</strong>
+            <br>
+            <div class="formula">
+rank(T₂ ∘ T₁) ≤ min(rank(T₁), rank(T₂))
+            </div>
+        </div>
+
+        <div class="example">
+            <strong>Example 16: Composition reduces rank</strong>
+            <br><br>
+            T₁: Project ℝ³ onto xy-plane (rank 2)
+            <br>
+            T₁([x, y, z]) = [x, y, 0]
+            <br><br>
+            T₂: Project ℝ³ onto x-axis (rank 1)
+            <br>
+            T₂([x, y, z]) = [x, 0, 0]
+            <br><br>
+            <strong>Composition:</strong> T₂ ∘ T₁
+            <br>
+            (T₂ ∘ T₁)([x, y, z]) = T₂([x, y, 0])
+            <br>
+                                   = [x, 0, 0]
+            <br><br>
+            <div class="formula">
+rank(T₂ ∘ T₁) = 1 = min(2, 1)
+            </div>
+            <br>
+            <strong>Insight:</strong> Composing projections can only decrease (or maintain) rank!
+            <br>
+            Each transformation in the chain is a potential bottleneck.
+        </div>
+
+        <div class="example">
+            <strong>Example 17: Kernel grows with composition</strong>
+            <br><br>
+            T₁: ℝ³ → ℝ² where T₁([x, y, z]) = [x, y]
+            <br>
+            Ker(T₁) = {[0, 0, z]} (the z-axis)
+            <br><br>
+            T₂: ℝ² → ℝ² where T₂([x, y]) = [x, 0]
+            <br>
+            Ker(T₂) = {[0, y]} (the y-axis in ℝ²)
+            <br><br>
+            <strong>Composition:</strong> T₂ ∘ T₁
+            <br>
+            (T₂ ∘ T₁)([x, y, z]) = T₂([x, y]) = [x, 0]
+            <br><br>
+            <strong>Find Ker(T₂ ∘ T₁):</strong>
+            <br>
+            [x, 0] = [0, 0] means x = 0
+            <br>
+            So any [0, y, z] is in the kernel
+            <br><br>
+            <div class="formula">
+Ker(T₂ ∘ T₁) = {[0, y, z]} = yz-plane
+            </div>
+            <br>
+            <strong>Observation:</strong>
+            <br>
+            • dim(Ker(T₁)) = 1
+            <br>
+            • dim(Ker(T₂ ∘ T₁)) = 2
+            <br>
+            The kernel grew! More information gets lost.
+        </div>
+
+        <div class="ai-connection">
+            <strong>🤖 AI Connection: Deep Neural Networks</strong>
+            <br><br>
+            A deep neural network is a massive composition of transformations!
+            <br><br>
+            <strong>Architecture as composition:</strong>
+            <br>
+            output = fₙ ∘ fₙ₋₁ ∘ ... ∘ f₂ ∘ f₁(input)
+            <br><br>
+            Each layer fᵢ is: Linear transformation → Non-linear activation
+            <br><br>
+            <strong>Why this matters:</strong>
+            <br><br>
+            <strong>1. Vanishing/Exploding Gradients:</strong>
+            <br>
+            • Composition of many matrices can make gradients very small or large
+            <br>
+            • If each matrix has small eigenvalues → vanishing
+            <br>
+            • If each matrix has large eigenvalues → exploding
+            <br><br>
+            <strong>2. Information Flow:</strong>
+            <br>
+            • Each layer has a kernel (information destroyed)
+            <br>
+            • Kernels can grow through composition
+            <br>
+            • Rank can decrease through the network
+            <br>
+            • Residual connections (ResNets) help preserve information!
+            <br><br>
+            <strong>3. Depth vs Width:</strong>
+            <br>
+            • More composition (depth) → more complex transformations
+            <br>
+            • But also more opportunities for information loss
+            <br>
+            • Trade-off between expressiveness and stability
+            <br><br>
+            <strong>4. Skip Connections:</strong>
+            <br>
+            Instead of just T₂ ∘ T₁, use: (T₂ ∘ T₁) + Identity
+            <br>
+            This preserves information that might be lost in composition!
+        </div>
+
+        <h3>🎨 Geometric Interpretation</h3>
+        <div class="visual-box">
+            <strong>Think of composition as successive transformations:</strong>
+            <br><br>
+            1. Start with a shape in space
+            <br>
+            2. T₁ transforms it (stretch, rotate, project, etc.)
+            <br>
+            3. T₂ transforms the result
+            <br>
+            4. Final shape is the composition
+            <br><br>
+            <strong>Example: Square → Rectangle → Parallelogram</strong>
+            <br>
+            • T₁ stretches horizontally (square → rectangle)
+            <br>
+            • T₂ shears (rectangle → parallelogram)
+            <br>
+            • Composition: square → parallelogram directly
+            <br><br>
+            Each transformation builds on the previous result!
+        </div>
+
+        <div class="example">
+            <strong>Example 18: Practical computation</strong>
+            <br><br>
+            Given matrices:
+            <br>
+            A = [1  2]    B = [0  1]
+                [3  4]        [1  0]
+            <br><br>
+            Find BA and AB:
+            <br><br>
+            <strong>BA (do A first, then B):</strong>
+            <br>
+            BA = [0  1] [1  2] = [3  4]
+                 [1  0] [3  4]   [1  2]
+            <br><br>
+            <strong>AB (do B first, then A):</strong>
+            <br>
+            AB = [1  2] [0  1] = [2  1]
+                 [3  4] [1  0]   [4  3]
+            <br><br>
+            <div class="formula">
+BA ≠ AB (different results!)
+            </div>
+            <br>
+            This shows matrix multiplication order matters!
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>💡 Part 5: Putting It All Together</h2>
+
+        <div class="key-point">
+            <strong>The Big Picture: Four Fundamental Properties</strong>
+            <br><br>
+            Every linear transformation T: V → W can be understood through:
+            <br><br>
+            <strong>1. KERNEL:</strong> What gets destroyed? (nullity)
+            <br>
+            <strong>2. IMAGE:</strong> What can be created? (rank)
+            <br>
+            <strong>3. RANK-NULLITY:</strong> How do these balance? (conservation law)
+            <br>
+            <strong>4. COMPOSITION:</strong> How do transformations combine? (building complexity)
+        </div>
+
+        <h3>🔗 How They Connect</h3>
+        <table>
+            <tr>
+                <th>Property</th>
+                <th>Tells You</th>
+                <th>AI Relevance</th>
+            </tr>
+            <tr>
+                <td><strong>Kernel</strong></td>
+                <td>Information loss</td>
+                <td>What features get ignored</td>
+            </tr>
+            <tr>
+                <td><strong>Image</strong></td>
+                <td>Expressiveness</td>
+                <td>What representations are possible</td>
+            </tr>
+            <tr>
+                <td><strong>Rank</strong></td>
+                <td>Effective dimension</td>
+                <td>Model capacity</td>
+            </tr>
+            <tr>
+                <td><strong>Nullity</strong></td>
+                <td>Redundancy</td>
+                <td>Wasted parameters</td>
+            </tr>
+            <tr>
+                <td><strong>Composition</strong></td>
+                <td>Layer interaction</td>
+                <td>Network depth effects</td>
+            </tr>
+        </table>
+
+        <div class="example">
+            <strong>Example 19: Complete analysis</strong>
+            <br><br>
+            Analyze: T: ℝ⁴ → ℝ³ with matrix
+            <br>
+            A = [1  2  0  1]
+                [0  0  1  1]
+                [1  2  1  2]
+            <br><br>
+            <strong>Step 1: Find kernel</strong>
+            <br>
+            Solve Av = 0:
+            <br>
+            Row reduce → [1  2  0  1 | 0]
+                         [0  0  1  1 | 0]
+                         [0  0  0  0 | 0]
+            <br>
+            From row 2: z + w = 0 → w = -z
+            <br>
+            From row 1: x + 2y + w = 0 → x = -2y - w = -2y + z
+            <br><br>
+            Free variables: y, z
+            <br>
+            Solution: [-2y + z, y, z, -z] = y[-2, 1, 0, 0] + z[1, 0, 1, -1]
+            <br><br>
+            <div class="formula">
+Ker(A) = span{[-2, 1, 0, 0], [1, 0, 1, -1]}
+<br>
+nullity = 2
+            </div>
+            <br><br>
+            <strong>Step 2: Find image</strong>
+            <br>
+            Columns: c₁=[1,0,1], c₂=[2,0,2], c₃=[0,1,1], c₄=[1,1,2]
+            <br>
+            c₂ = 2c₁ (dependent)
+            <br>
+            c₄ = c₁ + c₃ (dependent)
+            <br>
+            Independent: c₁, c₃
+            <br><br>
+            <div class="formula">
+Im(A) = span{[1, 0, 1], [0, 1, 1]}
+<br>
+rank = 2
+            </div>
+            <br><br>
+            <strong>Step 3: Verify rank-nullity</strong>
+            <br>
+            <div class="formula">
+4 = 2 + 2 ✓
+            </div>
+            <br><br>
+            <strong>Step 4: Properties</strong>
+            <br>
+            • Not injective (kernel ≠ {0})
+            <br>
+            • Not surjective (rank < codomain dimension)
+            <br>
+            • Information loss: 2 dimensions destroyed
+            <br>
+            • Output space: 2D plane in ℝ³
+        </div>
+
+        <div class="ai-connection">
+            <h3>🌟 Master Framework for AI Safety</h3>
+            
+            <p><strong>When analyzing any AI layer or transformation, ask:</strong></p>
+            
+            <strong>1. KERNEL QUESTIONS (Information Loss):</strong>
+            <ul>
+                <li>What inputs produce zero/minimal output?</li>
+                <li>What features are ignored?</li>
+                <li>Are safety-critical features in the kernel?</li>
+                <li>How can we reduce the kernel?</li>
+            </ul>
+
+            <strong>2. IMAGE QUESTIONS (Expressiveness):</strong>
+            <ul>
+                <li>What outputs are reachable?</li>
+                <li>Can the model express desired behaviors?</li>
+                <li>What's the effective dimensionality?</li>
+                <li>Are harmful states unreachable (good!) or reachable (bad!)?</li>
+            </ul>
+
+            <strong>3. RANK-NULLITY QUESTIONS (Efficiency):</strong>
+            <ul>
+                <li>Is the layer using its capacity efficiently?</li>
+                <li>High nullity = wasted parameters</li>
+                <li>Low rank = bottleneck</li>
+                <li>Balance information flow vs compression</li>
+            </ul>
+
+            <strong>4. COMPOSITION QUESTIONS (System Behavior):</strong>
+            <ul>
+                <li>How do layers interact?</li>
+                <li>Does composition preserve safety properties?</li>
+                <li>Where do bottlenecks occur in the network?</li>
+                <li>How does information degrade through layers?</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>✅ Practice Problems</h2>
+
+        <div class="example">
+            <strong>Problem 1:</strong> For T([x, y, z]) = [x - y, 2x - 2y]:
+            <br>
+            a) Find Ker(T)
+            <br>
+            b) Find Im(T)
+            <br>
+            c) Verify rank-nullity theorem
+            <br>
+            d) Is T injective? Surjective?
+        </div>
+
+        <div class="example">
+            <strong>Problem 2:</strong> Given A is 5×7 matrix with rank 3:
+            <br>
+            a) What is dim(Ker(A))?
+            <br>
+            b) What is dim(Im(A))?
+            <br>
+            c) Is A injective?
+            <br>
+            d) Is A surjective?
+        </div>
+
+        <div class="example">
+            <strong>Problem 3:</strong> Let T₁: ℝ³ → ℝ² with rank 2 and T₂: ℝ² → ℝ⁴ with rank 2.
+            <br>
+            a) What is the maximum possible rank of T₂ ∘ T₁?
+            <br>
+            b) What is the minimum possible rank of T₂ ∘ T₁?
+            <br>
+            c) Find dim(Ker(T₁))
+        </div>
+
+        <div class="example">
+            <strong>Problem 4:</strong> Find matrices A and B such that:
+            <br>
+            • rank(A) = 2, rank(B) = 2
+            <br>
+            • But rank(AB) = 1
+            <br>
+            (Show that composition can reduce rank!)
+        </div>
+
+        <div class="example">
+            <strong>Problem 5:</strong> For the transformation T([x, y, z]) = [x + y, y + z, z + x]:
+            <br>
+            a) Write the matrix
+            <br>
+            b) Find the kernel
+            <br>
+            c) Show that T is injective
+            <br>
+            d) Is T surjective?
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📖 Quick Reference Summary</h2>
+        
+        <table>
+            <tr>
+                <th>Concept</th>
+                <th>Definition</th>
+                <th>How to Find</th>
+                <th>Dimension Name</th>
+            </tr>
+            <tr>
+                <td><strong>Kernel</strong></td>
+                <td>{v : T(v) = 0}</td>
+                <td>Solve Av = 0</td>
+                <td>nullity</td>
+            </tr>
+            <tr>
+                <td><strong>Image</strong></td>
+                <td>{T(v) : v ∈ V}</td>
+                <td>Span of columns</td>
+                <td>rank</td>
+            </tr>
+            <tr>
+                <td><strong>Rank-Nullity</strong></td>
+                <td>dim(V) = nullity + rank</td>
+                <td>-</td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td><strong>Composition</strong></td>
+                <td>(T₂∘T₁)(v) = T₂(T₁(v))</td>
+                <td>Matrix: BA</td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td><strong>Injective</strong></td>
+                <td>1-to-1 mapping</td>
+                <td>Ker(T) = {0}</td>
+                <td>nullity = 0</td>
+            </tr>
+            <tr>
+                <td><strong>Surjective</strong></td>
+                <td>Onto mapping</td>
+                <td>Im(T) = codomain</td>
+                <td>rank = m</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="header" style="margin-top:30px;">
+        <p><strong>Remember:</strong> These four properties are the lens through which we understand ALL linear transformations. Master them, and you'll understand the foundation of how AI systems process information! 🚀</p>
+        <p><i>"The kernel shows what we lose, the image shows what we gain, rank-nullity shows the balance, and composition shows how complexity emerges."</i></p>
+        <p><strong>You're building the mathematical foundation for safe, aligned AI. Keep going, friend!</strong> 💪🤖</p>
+    </div>
+
+</body>
+</html>

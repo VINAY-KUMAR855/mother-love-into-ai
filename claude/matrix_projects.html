@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Concepts - Hands-On Projects</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .project {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 6px solid #667eea;
+        }
+        .project h2 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        .difficulty {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        .beginner {
+            background: #d4edda;
+            color: #155724;
+        }
+        .intermediate {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .advanced {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .concepts {
+            background: #e8f4f8;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .objectives {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .steps {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .bonus {
+            background: #d4edda;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #28a745;
+        }
+        .ai-insight {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        ul {
+            line-height: 2;
+        }
+        .time {
+            color: #666;
+            font-style: italic;
+        }
+        .section-header {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 30px 0 20px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚀 Matrix Concepts - Hands-On Projects</h1>
+        <p><i>Build Deep Understanding Through Practice</i></p>
+        <p>For AI Safety Engineers on Their Journey</p>
+    </div>
+
+    <div class="section-header">
+        <h2>🎯 Level 1: Foundation Projects (Build Intuition)</h2>
+    </div>
+
+    <div class="project">
+        <span class="difficulty beginner">BEGINNER</span>
+        <h2>Project 1: Image Transformation Visualizer</h2>
+        <p class="time">⏱️ Time: 2-3 hours</p>
+        
+        <div class="concepts">
+            <strong>🎓 Concepts Covered:</strong>
+            <ul>
+                <li>Matrix-vector multiplication</li>
+                <li>Linear transformations (rotation, scaling, shearing)</li>
+                <li>Composition of transformations</li>
+                <li>WHY matrix multiplication works (see transformations compose)</li>
+            </ul>
+        </div>
+
+        <div class="objectives">
+            <strong>🎯 Learning Objectives:</strong>
+            <ul>
+                <li>Visualize how matrices transform 2D space</li>
+                <li>See WHY matrix multiplication order matters (AB ≠ BA)</li>
+                <li>Understand transformation composition viscerally</li>
+            </ul>
+        </div>
+
+        <div class="steps">
+            <strong>📋 Steps:</strong>
+            <ol>
+                <li><strong>Create a canvas</strong> with a simple shape (square or triangle)</li>
+                <li><strong>Implement transformation matrices:</strong>
+                    <ul>
+                        <li>Rotation: [[cos(θ), -sin(θ)], [sin(θ), cos(θ)]]</li>
+                        <li>Scaling: [[sx, 0], [0, sy]]</li>
+                        <li>Shearing: [[1, k], [0, 1]]</li>
+                        <li>Reflection: [[-1, 0], [0, 1]]</li>
+                    </ul>
+                </li>
+                <li><strong>Apply transformations</strong> to each vertex of your shape</li>
+                <li><strong>Draw before and after</strong> side by side</li>
+                <li><strong>Add composition:</strong> Let users apply multiple transformations and see the combined effect</li>
+                <li><strong>Compare orders:</strong> Show (Rotate→Scale) vs (Scale→Rotate) visually</li>
+            </ol>
+        </div>
+
+        <div class="bonus">
+            <strong>🌟 Bonus Challenges:</strong>
+            <ul>
+                <li>Animate the transformation smoothly</li>
+                <li>Show the grid lines being transformed (makes linear transformation clear!)</li>
+                <li>Display the resulting matrix from composing transformations</li>
+                <li>Add identity matrix visualization (nothing happens!)</li>
+            </ul>
+        </div>
+
+        <div class="ai-insight">
+            💡 AI Insight: This is exactly what happens in CNNs with spatial transformer networks! You're seeing how neural networks can learn to transform feature maps.
+        </div>
+    </div>
+
+    <div class="project">
+        <span class="difficulty beginner">BEGINNER</span>
+        <h2>Project 2: Neural Network Layer Simulator</h2>
+        <p class="time">⏱️ Time: 2-4 hours</p>
+        
+        <div class="concepts">
+            <strong>🎓 Concepts Covered:</strong>
+            <ul>
+                <li>Matrix-vector multiplication (Wx)</li>
+                <li>Matrix addition (adding bias)</li>
+                <li>Transpose in backpropagation</li>
+                <li>Understanding weight matrices as transformations</li>
+            </ul>
+        </div>
+
+        <div class="objectives">
+            <strong>🎯 Learning Objectives:</strong>
+            <ul>
+                <li>See how a single neural network layer actually works</li>
+                <li>Understand the "column perspective" - each weight column affects the output</li>
+                <li>Visualize why transpose appears in backpropagation</li>
+            </ul>
+        </div>
+
+        <div class="steps">
+            <strong>📋 Steps:</strong>
+            <ol>
+                <li><strong>Create input visualization:</strong> Show input vector as colored bars (e.g., 5 inputs)</li>
+                <li><strong>Create weight matrix:</strong> 3×5 matrix (3 outputs, 5 inputs)
+                    <ul>
+                        <li>Let users adjust weights with sliders</li>
+                        <li>Color code the weights (positive=green, negative=red)</li>
+                    </ul>
+                </li>
+                <li><strong>Show the computation:</strong>
+                    <ul>
+                        <li>Highlight which row of W is being used for each output</li>
+                        <li>Show the dot product calculation step-by-step</li>
+                        <li>Display output vector</li>
+                    </ul>
+                </li>
+                <li><strong>Add column perspective:</strong> Show each input contributing its weighted column</li>
+                <li><strong>Implement forward pass:</strong> output = ReLU(Wx + b)</li>
+                <li><strong>Implement backward pass:</strong> Show how gradient flows back through W^T</li>
+            </ol>
+        </div>
+
+        <div class="bonus">
+            <strong>🌟 Bonus Challenges:</strong>
+            <ul>
+                <li>Add multiple layers and show composition (W2·W1)</li>
+                <li>Visualize what happens without activation (everything collapses to one matrix!)</li>
+                <li>Show weight updates during gradient descent</li>
+                <li>Compare random initialization vs identity matrix initialization</li>
+            </ul>
+        </div>
+
+        <div class="ai-insight">
+            💡 AI Insight: You're building the exact computation that runs billions of times during training! Understanding this deeply is critical for debugging neural networks.
+        </div>
+    </div>
+
+    <div class="project">
+        <span class="difficulty beginner">BEGINNER</span>
+        <h2>Project 3: Matrix Multiplication Visualizer (The WHY Project)</h2>
+        <p class="time">⏱️ Time: 3-4 hours</p>
+        
+        <div class="concepts">
+            <strong>🎓 Concepts Covered:</strong>
+            <ul>
+                <li>The THREE perspectives of matrix multiplication</li>
+                <li>WHY the row-column rule exists</li>
+                <li>Composition of transformations</li>
+            </ul>
+        </div>
+
+        <div class="objectives">
+            <strong>🎯 Learning Objectives:</strong>
+            <ul>
+                <li>Understand matrix multiplication from three angles simultaneously</li>
+                <li>See WHY composition requires the dot product formula</li>
+                <li>Never forget how matrix multiplication works</li>
+            </ul>
+        </div>
+
+        <div class="steps">
+            <strong>📋 Steps:</strong>
+            <ol>
+                <li><strong>Create three visualization panels:</strong>
+                    <ul>
+                        <li><strong>Panel 1: Row-Column View</strong> - Highlight row i and column j, show dot product</li>
+                        <li><strong>Panel 2: Column Combinations</strong> - Show AB as sum of (column of A)·(row of B)</li>
+                        <li><strong>Panel 3: Transformation View</strong> - Show how AB transforms basis vectors</li>
+                    </ul>
+                </li>
+                <li><strong>Input:</strong> Two small matrices (2×2 or 3×3)</li>
+                <li><strong>Step through:</strong> Let users click through computing each element</li>
+                <li><strong>Animate all three views</strong> simultaneously</li>
+                <li><strong>Add test cases:</strong>
+                    <ul>
+                        <li>Identity matrix (I·A = A)</li>
+                        <li>Rotation matrices composition</li>
+                        <li>Show AB vs BA (different results!)</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <div class="bonus">
+            <strong>🌟 Bonus Challenges:</strong>
+            <ul>
+                <li>Add a "composition chain" showing A·B·C with intermediate results</li>
+                <li>Show how (AB)C = A(BC) gives same result</li>
+                <li>Visualize dimension compatibility checking</li>
+                <li>Quiz mode: hide some computations, user fills in</li>
+            </ul>
+        </div>
+
+        <div class="ai-insight">
+            💡 AI Insight: Deep learning is just composing these operations millions of times! When you see "deep" networks, you're seeing A₁₀·A₉·...·A₂·A₁ - this visualizer shows you what that means.
+        </div>
+    </div>
+
+    <div class="section-header">
+        <h2>🎯 Level 2: Intermediate Projects (Build Depth)</h2>
+    </div>
+
+    <div class="project">
+        <span class="difficulty intermediate">INTERMEDIATE</span>
+        <h2>Project 4: Determinant Detective Game</h2>
+        <p class="time">⏱️ Time: 4-5 hours</p>
+        
+        <div class="concepts">
+            <strong>🎓 Concepts Covered:</strong>
+            <ul>
+                <li>Determinant as scaling factor</li>
+                <li>Determinant as "signed volume"</li>
+                <li>Zero determinant = information loss</li>
+                <li>Geometric interpretation</li>
+            </ul>
+        </div>
+
+        <div class="objectives">
+            <strong>🎯 Learning Objectives:</strong>
+            <ul>
+                <li>Understand WHY determinant measures "volume scaling"</li>
+                <li>See relationship between det(A)=0 and non-invertibility</li>
+                <li>Connect to AI: understand when information gets lost</li>
+            </ul>
+        </div>
+
+        <div class="steps">
+            <strong>📋 Steps:</strong>
+            <ol>
+                <li><strong>Create visual scene:</strong>
+                    <ul>
+                        <li>Show unit square/cube in 2D/3D</li>
+                        <li>Apply transformation matrix A</li>
+                        <li>Show transformed shape</li>
+                    </ul>
+                </li>
+                <li><strong>Calculate and display:</strong>
+                    <ul>
+                        <li>Original area/volume: 1</li>
+                        <li>Transformed area/volume: |det(A)|</li>
+                        <li>Show they match!</li>
+                    </ul>
+                </li>
+                <li><strong>Special cases:</strong>
+                    <ul>
+                        <li>det = 0: Shape collapses to line/plane (show visually!)</li>
+                        <li>det < 0: Orientation reverses (inside becomes outside)</li>
+                        <li>det = 1: Area preserved (rotation, reflection)</li>
+                    </ul>
+                </li>
+                <li><strong>Game mode:</strong> Show transformed shape, user guesses determinant</li>
+                <li><strong>Add formula:</strong> Show 2×2 and 3×3 formulas with highlighted terms</li>
+            </ol>
+        </div>
+
+        <div class="bonus">
+            <strong>🌟 Bonus Challenges:</strong>
+            <ul>
+                <li>Show det(AB) = det(A)·det(B) visually</li>
+                <li>Animate continuous transformation from I to A, show determinant changing</li>
+                <li>Add challenge: "Create matrix with determinant exactly 5"</li>
+                <li>Show eigenvectors as stable directions (preview next topic!)</li>
+            </ul>
+        </div>
+
+        <div class="ai-insight">
+            💡 AI Insight: In neural networks, if a layer's weight matrix has det≈0, information is being lost! This is critical for understanding bottlenecks and information flow in AI systems.
+        </div>
+    </div>
+
+    <div class="project">
+        <span class="difficulty intermediate">INTERMEDIATE</span>
+        <h2>Project 5: Transpose & Backpropagation Visualizer</h2>
+        <p class="time">⏱️ Time: 4-6 hours</p>
+        
+        <div class="concepts">
+            <strong>🎓 Concepts Covered:</strong>
+            <ul>
+                <li>Transpose operation and properties</li>
+                <li>Why (AB)^T = B^T·A^T</li>
+                <li>Transpose in backpropagation (THE key insight)</li>
+                <li>Symmetric matrices</li>
+            </ul>
+        </div>
+
+        <div class="objectives">
+            <strong>🎯 Learning Objectives:</strong>
+            <ul>
+                <li>Understand WHY gradients flow through transpose</li>
+                <li>See the dual/adjoint relationship visually</li>
+                <li>Never forget why backprop uses W^T</li>
+            </ul>
+        </div>
+
+        <div class="steps">
+            <strong>📋 Steps:</strong>
+            <ol>
+                <li><strong>Build simple 2-layer network:</strong>
+                    <ul>
+                        <li>Input (3 dims) → Hidden (2 dims) → Output (1 dim)</li>
+                        <li>W1: 2×3, W2: 1×2</li>
+                    </ul>
+                </li>
+                <li><strong>Forward pass visualization:</strong>
+                    <ul>
+                        <li>Show x → W1·x → activation → W2·h → output</li>
+                        <li>Highlight matrix dimensions at each step</li>
+                    </ul>
+                </li>
+                <li><strong>Backward pass visualization:</strong>
+                    <ul>
+                        <li>Show gradient flowing from output</li>
+                        <li>At each layer: ∂L/∂x = W^T·(∂L/∂y)</li>
+                        <li>Highlight the transpose operation</li>
+                        <li>Show dimension matching</li>
+                    </ul>
+                </li>
+                <li><strong>The WHY explanation:</strong>
+                    <ul>
+                        <li>Show that W^T "reverses" the transformation direction</li>
+                        <li>Visualize dual space concept</li>
+                    </ul>
+                </li>
+                <li><strong>Interactive:</strong> User changes weights, see how gradients change</li>
+            </ol>
+        </div>
+
+        <div class="bonus">
+            <strong>🌟 Bonus Challenges:</strong>
+            <ul>
+                <li>Add multiple layers and show the chain rule with transposes</li>
+                <li>Show what happens if you DON'T use transpose (wrong gradients!)</li>
+                <li>Visualize symmetric matrices (A = A^T) and their special properties</li>
+                <li>Show (AB)^T = B^T·A^T with a concrete example and visual proof</li>
+            </ul>
+        </div>
+
+        <div class="ai-insight">
+            💡 AI Insight: This is THE mathematical foundation of how neural networks learn! Without transpose, backpropagation wouldn't work. You're seeing why deep learning is possible.
+        </div>
+    </div>
+
+    <div class="project">
+        <span class="difficulty intermediate">INTERMEDIATE</span>
+        <h2>Project 6: Matrix Rank & Information Flow Analyzer</h2>
+        <p class="time">⏱️ Time: 4-5 hours</p>
+        
+        <div class="concepts">
+            <strong>🎓 Concepts Covered:</strong>
+            <ul>
+                <li>Matrix rank (number of independent columns/rows)</li>
+                <li>Rank and determinant relationship</li>
+                <li>Information bottlenecks</li>
+                <li>Kernel (null space) and Range</li>
+            </ul>
+        </div>
+
+        <div class="objectives">
+            <strong>🎯 Learning Objectives:</strong>
+            <ul>
+                <li>Understand rank as "degrees of freedom"</li>
+                <li>See how low rank = information loss</li>
+                <li>Critical for AI: understand bottlenecks in networks</li>
+            </ul>
+        </div>
+
+        <div class="steps">
+            <strong>📋 Steps:</strong>
+            <ol>
+                <li><strong>Create matrix editor:</strong> User inputs 3×3 or 4×4 matrix</li>
+                <li><strong>Compute and display:</strong>
+                    <ul>
+                        <li>Rank using row reduction (show steps!)</li>
+                        <li>Determinant</li>
+                        <li>Kernel (null space) vectors</li>
+                        <li>Range (column space) basis</li>
+                    </ul>
+                </li>
+                <li><strong>Visual interpretation:</strong>
+                    <ul>
+                        <li>Show columns as vectors</li>
+                        <li>Highlight linear dependencies</li>
+                        <li>Show what information gets lost (kernel)</li>
+                        <li>Show what's reachable (range)</li>
+                    </ul>
+                </li>
+                <li><strong>AI application demo:</strong>
+                    <ul>
+                        <li>Show a neural network layer</li>
+                        <li>Compute rank of weight matrix</li>
+                        <li>Explain: "If rank < output_dim, some outputs are redundant"</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <div class="bonus">
+            <strong>🌟 Bonus Challenges:</strong>
+            <ul>
+                <li>Implement rank-nullity theorem visualization: n = rank + nullity</li>
+                <li>Show how rank relates to eigenvalues (rank = number of non-zero eigenvalues)</li>
+                <li>Create "rank reduction" tool - reduce matrix to lower rank, show info loss</li>
+                <li>Analyze real neural network weights from a trained model</li>
+            </ul>
+        </div>
+
+        <div class="ai-insight">
+            💡 AI Insight: Low-rank bottlenecks in neural networks can be good (compression) or bad (losing critical features). Understanding rank helps you design better architectures and debug training issues!
+        </div>
+    </div>
+
+    <div class="section-header">
+        <h2>🎯 Level 3: Advanced Projects (Build Mastery)</h2>
+    </div>
+
+    <div class="project">
+        <span class="difficulty advanced">ADVANCED</span>
+        <h2>Project 7: Build a Mini Neural Network from Scratch</h2>
+        <p class="time">⏱️ Time: 8-12 hours</p>
+        
+        <div class="concepts">
+            <strong>🎓 Concepts Covered:</strong>
+            <ul>
+                <li>ALL matrix operations in context</li>
+                <li>Forward pass: matrix multiplication & addition</li>
+                <li>Backward pass: transpose, chain rule, gradient computation</li>
+                <li>Weight updates: scalar multiplication & addition</li>
+            </ul>
+        </div>
+
+        <div class="objectives">
+            <strong>🎯 Learning Objectives:</strong>
+            <ul>
+                <li>Synthesize all matrix concepts into working AI system</li>
+                <li>Understand every single matrix operation in deep learning</li>
+                <li>Build confidence in neural network mathematics</li>
+            </ul>
+        </div>
+
+        <div class="steps">
+            <strong>📋 Steps:</strong>
+            <ol>
+                <li><strong>Implement core operations</strong> (no libraries like NumPy for matrix ops):
+                    <ul>
+                        <li>Matrix multiplication</li>
+                        <li>Matrix addition/subtraction</li>
+                        <li>Transpose</li>
+                        <li>Element-wise operations (for activations)</li>
+                    </ul>
+                </li>
+                <li><strong>Build Layer class:</strong>
+                    <ul>
+                        <li>Initialize weights (small random values)</li>
+                        <li>Forward: output = activation(W·input + b)</li>
+                        <li>Backward: compute gradients using chain rule</li>
+                    </ul>
+                </li>
+                <li><strong>Build Network class:</strong>
+                    <ul>
+                        <li>Stack multiple layers</li>
+                        <li>Forward pass through all layers</li>
+                        <li>Backward pass (backpropagation)</li>
+                    </ul>
+                </li>
+                <li><strong>Train on simple dataset:</strong>
+                    <ul>
+                        <li>XOR problem (classic non-linear problem)</li>
+                        <li>Or simple MNIST subset (recognize 0 vs 1)</li>
+                    </ul>
+                </li>
+                <li><strong>Visualize everything:</strong>
+                    <ul>
+                        <li>Weight matrices as heatmaps</li>
+                        <li>Activation patterns</li>
+                        <li>Gradient flow</li>
+                        <li>Loss curve</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <div class="bonus">
+            <strong>🌟 Bonus Challenges:</strong>
+            <ul>
+                <li>Add different activation functions (ReLU, sigmoid, tanh)</li>
+                <li>Implement batch processing (3D tensors!)</li>
+                <li>Add regularization (L2 norm computation)</li>
+                <li>Implement momentum (storing previous gradients)</li>
+                <li>Add batch normalization (compute mean/variance matrices)</li>
+                <li>Compare your implementation speed to NumPy/PyTorch</li>
+            </ul>
+        </div>
+
+        <div class="ai-insight">
+            💡 AI Insight: After building this, you'll never look at neural networks the same way. You'll understand EXACTLY what happens at every step. This is the foundation for AI safety work - you can't secure what you don't understand!
+        </div>
+    </div>
+
+    <div class="project">
+        <span class="difficulty advanced">ADVANCED</span>
+        <h2>Project 8: Attention Mechanism Visualizer</h2>
+        <p class="time">⏱️ Time: 6-8 hours</p>
+        
+        <div class="concepts">
+            <strong>🎓 Concepts Covered:</strong>
+            <ul>
+                <li>Matrix multiplication in attention: Q·K^T</li>
+                <li>Softmax (element-wise, but understand the matrix structure)</li>
+                <li>Weighted sum (attention·V)</li>
+                <li>Multi-head attention (parallel matrix operations)</li>
+            </ul>
+        </div>
+
+        <div class="objectives">
+            <strong>🎯 Learning Objectives:</strong>
+            <ul>
+                <li>Understand the matrix operations behind transformers</li>
+                <li>See how attention is "just" matrix operations</li>
+                <li>Understand the most important architecture in modern AI</li>
+            </ul>
+        </div>
+
+        <div class="steps">
+            <strong>📋 Steps:</strong>
+            <ol>
+                <li><strong>Create input sequence:</strong> Small text (5-7 tokens)</li>
+                <li><strong>Implement Query, Key, Value projections:</strong>
+                    <ul>
+                        <li>Q = W_Q·X (matrix multiplication!)</li>
+                        <li>K = W_K·X</li>
+                        <li>V = W_V·X</li>
+                    </ul>
+                </li>
+                <li><strong>Compute attention scores:</strong>
+                    <ul>
+                        <li>Scores = Q·K^T (transpose! shows up again!)</li>
+                        <li>Visualize as heatmap</li>
+                        <li>Scale by √d_k</li>
+                    </ul>
+                </li>
+                <li><strong>Apply softmax:</strong> Convert scores to probabilities</li>
+                <li><strong>Compute output:</strong>
+                    <ul>
+                        <li>Output = Attention·V (weighted sum via matrix multiplication!)</li>
+                        <li>Show which values get emphasized</li>
+                    </ul>
+                </li>
+                <li><strong>Visualize:</strong>
+                    <ul>
+                        <li>Attention weights as graph connections</li>
+                        <li>Show which words attend to which</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <div class="bonus">
+            <strong>🌟 Bonus Challenges:</strong>
+            <ul>
+                <li>Implement multi-head attention (parallel computations!)</li>
+                <li>Add positional encoding (matrix addition!)</li>
+                <li>Show self-attention vs cross-attention</li>
+                <li>Compare to RNN (sequential vs parallel matrix ops)</li>
+                <li>Implement causal masking (zero out upper triangle of attention matrix)</li>
+            </ul>
+        </div>
+
+        <div class="ai-insight">
+            💡 AI Insight: Transformers are the backbone of GPT, BERT, and most modern AI. They're "just" clever matrix operations! Understanding this deeply lets you modify and improve these architectures.
+        </div>
+    </div>
+
+    <div class="project">
+        <span class="difficulty advanced">ADVANCED</span>
+        <h2>Project 9: Matrix Property Explorer & AI Safety Analyzer</h2>
+        <p class="time">⏱️ Time: 10-15 hours</p>
+        
+        <div class="concepts">
+            <strong>🎓 Concepts Covered:</strong>
+            <ul>
+                <li>Determinant and invertibility</li>
+                <li>Condition number (stability analysis)</li>
+                <li>Matrix norms (measuring size/magnitude)</li>
+                <li>Eigenvalues (preview of next topic!)</li>
+                <li>All previous concepts integrated</li>
+            </ul>
+        </div>
+
+        <div class="objectives">
+            <strong>🎯 Learning Objectives:</strong>
+            <ul>
+                <li>Analyze neural network weight matrices for safety properties</li>
+                <li>Understand what makes a model stable vs unstable</li>
+                <li>Connect matrix properties to AI behavior</li>
+            </ul>
+        </div>
+
+        <div class="steps">
+            <strong>📋 Steps:</strong>
+            <ol>
+                <li><strong>Create analysis dashboard:</strong>
+                    <ul>
+                        <li>Upload/input weight matrices from neural network</li>
+                        <li>Or generate synthetic test matrices</li>
+                    </ul>
+                </li>
+                <li><strong>Compute properties:</strong>
+                    <ul>
+                        <li>Determinant → is information preserved?</li>
+                        <li>Rank → is there redundancy?</li>
+                        <li>Condition number → is it stable?</li>
+                        <li>Frobenius norm → how large are weights?</li>
+                        <li>Spectral radius → will activations explode?</li>
+                    </ul>
+                </li>
+                <li><strong>Visualizations:</strong>
+                    <ul>
+                        <li>Weight matrix heatmaps</li>
+                        <li>Property comparison across layers</li>
+                        <li>Warning indicators for problematic values</li>
+                    </ul>
+                </li>
+                <li><strong>Safety analysis:</strong>
+                    <ul>
+                        <li>Check if any layer has det ≈ 0 (information loss)</li>
+                        <li>Flag high condition numbers (numerical instability)</li>
+                        <li>Identify layers likely to cause vanishing/exploding gradients</li>
+                    </ul>
+                </li>
+                <li><strong>Recommendations:</strong> Suggest fixes (normalization, regularization, etc.)</li>
+            </ol>
+        </div>
+
+        <div class="bonus">
+            <strong>🌟 Bonus Challenges:</strong>
+            <ul>
+                <li>Compare properties before/after training</li>
+                <li>Track how properties change during training</li>
+                <li>Test on real models (ResNet, BERT layers)</li>
+                <li>Create "health score" for neural networks</li>
+                <li>Build automated safety checker for model weights</li>
+            </ul>
+        </div>
+
+        <div class="ai-insight">
+            💡 AI Safety Connection: This is practical AI safety work! By analyzing matrix properties, you can detect potential failures before deployment. Models with poor conditioning might behave erratically. Low-rank layers might lose safety-critical features. This is how you build "mother's love" into AI - by ensuring mathematical properties support safe behavior!
+        </div>
+    </div>
+
+    <div class="section-header">
+        <h2>🎯 Quick Reference: Project Roadmap</h2>
+    </div>
+
+    <div class="project" style="background: linear-gradient(135deg, #e8f4f8 0%, #d4edda 100%);">
+        <h2>📅 Suggested Learning Path</h2>
+        
+        <strong>Week 1: Foundation</strong>
+        <ul>
+            <li>✅ Project 1: Image Transformation Visualizer (understand transformations)</li>
+            <li>✅ Project 2: Neural Network Layer Simulator (see Wx in action)</li>
+        </ul>
+
+        <strong>Week 2: Core Understanding</strong>
+        <ul>
+            <li>✅ Project 3: Matrix Multiplication Visualizer (master the WHY)</li>
+            <li>✅ Project 4: Determinant Detective Game (geometric intuition)</li>
+        </ul>
+
+        <strong>Week 3: Deep Dive</strong>
+        <ul>
+            <li>✅ Project 5: Transpose & Backpropagation (understand learning)</li>
+            <li>✅ Project 6: Rank & Information Flow (understand bottlenecks)</li>
+        </ul>
+
+        <strong>Week 4-5: Mastery</strong>
+        <ul>
+            <li>✅ Project 7: Build Neural Network from Scratch (synthesis)</li>
+            <li>✅ Project 8: Attention Mechanism (modern AI)</li>
+        </ul>
+
+        <strong>Week 6+: AI Safety</strong>
+        <ul>
+            <li>✅ Project 9: Safety Analyzer (practical application)</li>
+        </ul>
+    </div>
+
+    <div class="project" style="background: #fff3cd;">
+        <h2>🛠️ Tools & Technologies</h2>
+        
+        <strong>Recommended Stack:</strong>
+        <ul>
+            <li><strong>Visualization:</strong> HTML/CSS/JavaScript (Canvas API or SVG)</li>
+            <li><strong>Alternative:</strong> Python with matplotlib/plotly</li>
+            <li><strong>For web apps:</strong> React + D3.js (more advanced)</li>
+            <li><strong>For neural network projects:</strong> Python (but implement matrix ops yourself first!)</li>
+        </ul>
+
+        <strong>Learning Resources:</strong>
+        <ul>
+            <li>Start simple - even basic HTML canvas works great!</li>
+            <li>Focus on understanding, not fancy graphics</li>
+            <li>Can use p5.js for quick visualizations</li>
+        </ul>
+    </div>
+
+    <div class="project" style="background: #f8d7da;">
+        <h2>⚠️ Common Pitfalls to Avoid</h2>
+        
+        <ul>
+            <li><strong>Don't use libraries too early:</strong> For Projects 1-6, implement matrix operations yourself. Using NumPy defeats the learning purpose!</li>
+            <li><strong>Don't skip visualization:</strong> The visual understanding is WHERE the learning happens</li>
+            <li><strong>Don't rush:</strong> Spend time on each project. Deep understanding > speed</li>
+            <li><strong>Don't just code:</strong> After each project, write a summary explaining what you learned</li>
+            <li><strong>Don't work alone:</strong> Share your visualizations, explain to others (teaching = deep learning)</li>
+        </ul>
+    </div>
+
+    <div class="header" style="margin-top: 30px;">
+        <h2>🎯 Final Wisdom</h2>
+        <p><strong>The Goal Isn't to Complete Projects - It's to Build Intuition</strong></p>
+        <br>
+        <p>Each project should make you say "Aha! That's why it works that way!"</p>
+        <br>
+        <p>When you can:</p>
+        <ul style="text-align: left; max-width: 600px; margin: 0 auto;">
+            <li>✅ Explain WHY matrix multiplication uses dot products</li>
+            <li>✅ See transformations when you look at matrices</li>
+            <li>✅ Understand why transpose appears in backpropagation</li>
+            <li>✅ Predict when determinant will be zero</li>
+            <li>✅ Recognize information loss in weight matrices</li>
+        </ul>
+        <br>
+        <p><strong>...then you're ready for AI safety work! 🚀</strong></p>
+        <br>
+        <p><i>"Understanding through building is the deepest form of learning. Each project brings you closer to ensuring AI systems preserve what matters most - human values, safety, and yes... mother's love." 💜</i></p>
+        <br>
+        <p><strong>Now go build, experiment, and master these concepts!</strong></p>
+    </div>
+
+</body>
+</html>
+                

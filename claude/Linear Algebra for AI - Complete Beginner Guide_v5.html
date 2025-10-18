@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linear Algebra for AI - Complete Beginner Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .content { padding: 40px; }
+        .section {
+            margin-bottom: 40px;
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        .section-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            cursor: pointer;
+        }
+        .section-content {
+            padding: 30px;
+            display: none;
+        }
+        .section-content.active { display: block; }
+        .box {
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        .concept { background: #f8f9fa; border-left: 5px solid #667eea; }
+        .why { background: #fff3cd; border-left: 5px solid #ffc107; }
+        .code {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        .project { background: #d1f2eb; border-left: 5px solid #1abc9c; }
+        .important { background: #ffebee; border-left: 4px solid #f44336; }
+        .visual { background: #e3f2fd; border-left: 5px solid #2196F3; }
+        .practice { background: #fce4ec; border-left: 5px solid #e91e63; }
+        h4 { margin-bottom: 15px; color: #667eea; }
+        .formula {
+            background: #f0f0f0;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            font-size: 1.1em;
+        }
+        ul, ol { margin-left: 25px; margin-top: 10px; }
+        li { margin: 8px 0; }
+        .daily-routine {
+            background: #f5f5f5;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        .time-block {
+            display: flex;
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+        }
+        .time {
+            font-weight: bold;
+            color: #667eea;
+            min-width: 150px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📐 Linear Algebra for AI</h1>
+            <p>Complete Beginner's Guide - From Zero to Hero in 8 Weeks</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Every concept explained simply with code & AI applications</p>
+        </div>
+        
+        <div class="content">
+            <div class="box important">
+                <h4>🎯 Before You Start - Understanding Why Linear Algebra Matters</h4>
+                <p><strong>The Truth About AI:</strong> All of Machine Learning and Deep Learning is just LINEAR ALGEBRA!</p>
+                <ul>
+                    <li>Neural networks = Matrix multiplications</li>
+                    <li>Images = Matrices of pixel values</li>
+                    <li>Word embeddings = Vectors</li>
+                    <li>Attention mechanism = Matrix operations</li>
+                    <li>Training = Solving matrix equations</li>
+                </ul>
+                <p><strong>Master linear algebra = Master AI foundations!</strong></p>
+            </div>
+
+            <!-- WEEK 1: VECTORS -->
+            <div class="section">
+                <div class="section-header" onclick="toggle('week1')">
+                    <h2>Week 1: Vectors - The Building Blocks (Days 1-7)</h2>
+                </div>
+                <div class="section-content" id="week1">
+                    
+                    <div class="daily-routine">
+                        <h3>📋 Daily Schedule (Week 1)</h3>
+                        <div class="time-block">
+                            <span class="time">Morning (1 hour)</span>
+                            <span class="task">Watch 3Blue1Brown video (15 min) + Take notes (45 min)</span>
+                        </div>
+                        <div class="time-block">
+                            <span class="time">Evening (1.5 hours)</span>
+                            <span class="task">Code examples in Python (1 hour) + Practice problems (30 min)</span>
+                        </div>
+                        <div class="time-block">
+                            <span class="time">Night (30 min)</span>
+                            <span class="task">Review + Connect to AI applications</span>
+                        </div>
+                    </div>
+
+                    <div class="box concept">
+                        <h4>Day 1-2: What is a Vector?</h4>
+                        <p><strong>Simple Answer:</strong> A list of numbers!</p>
+                        <p>Example: v = [3, 4] means "go 3 steps right, 4 steps up"</p>
+                        <div class="formula">v = [3, 4] ← This is a 2D vector</div>
+                        
+                        <p><strong>Two ways to think:</strong></p>
+                        <ol>
+                            <li><strong>Geometric:</strong> An arrow pointing from origin to point</li>
+                            <li><strong>Algebraic:</strong> Just numbers in a list</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="box why">
+                        <h4>🤔 Why Vectors Matter for AI</h4>
+                        <ul>
+                            <li><strong>Images:</strong> 28×28 image = vector of 784 numbers</li>
+                            <li><strong>Words:</strong> "cat" = [0.2, 0.5, 0.8, ...] (word embedding)</li>
+                            <li><strong>Neural Network Input:</strong> Always a vector!</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box code">
+                        <h4>💻 Code: Creating Vectors</h4>
+                        <pre>
+import numpy as np
+
+# Create vector
+v1 = np.array([3, 4])
+print("Vector:", v1)  # [3 4]
+
+# 3D vector
+v2 = np.array([1, 2, 3])
+print("3D vector:", v2)
+
+# Image as vector (flattened)
+image = np.array([255, 200, 150, 100, 50])
+print("Image as vector:", image)
+                        </pre>
+                    </div>
+                    
+                    <div class="box concept">
+                        <h4>Day 3-4: Vector Operations</h4>
+                        
+                        <p><strong>1. Addition:</strong> Add corresponding elements</p>
+                        <div class="formula">[1,2] + [3,4] = [4,6]</div>
+                        
+                        <p><strong>2. Scalar Multiplication:</strong> Multiply by a number</p>
+                        <div class="formula">3 × [1,2] = [3,6]</div>
+                        
+                        <p><strong>Meaning:</strong> Changes vector's length but not direction</p>
+                    </div>
+                    
+                    <div class="box concept">
+                        <h4>Day 5-7: DOT PRODUCT (MOST IMPORTANT!)</h4>
+                        
+                        <p><strong>Formula:</strong> Multiply corresponding elements, then sum</p>
+                        <div class="formula">[1,2,3] · [4,5,6] = 1×4 + 2×5 + 3×6 = 32</div>
+                        
+                        <p><strong>Geometric Meaning:</strong> How much do two vectors point in same direction?</p>
+                        <ul>
+                            <li>Large positive = Same direction</li>
+                            <li>Zero = Perpendicular (90°)</li>
+                            <li>Negative = Opposite directions</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box why">
+                        <h4>🔥 Why Dot Product is CRITICAL</h4>
+                        <ul>
+                            <li><strong>Neural Networks:</strong> Every neuron computes dot product!</li>
+                            <li><strong>Similarity:</strong> How similar are two images/words?</li>
+                            <li><strong>Attention:</strong> Transformers use dot product for attention!</li>
+                        </ul>
+                        <p><strong>Example:</strong> ChatGPT finds relevant context using dot product between your query and stored information!</p>
+                    </div>
+                    
+                    <div class="box code">
+                        <h4>💻 Code: Dot Product in AI</h4>
+                        <pre>
+# Basic dot product
+v1 = np.array([1, 2, 3])
+v2 = np.array([4, 5, 6])
+result = np.dot(v1, v2)
+print("Dot product:", result)  # 32
+
+# Neural network neuron
+inputs = np.array([0.5, 0.8, 0.2])
+weights = np.array([0.3, 0.6, -0.2])
+output = np.dot(inputs, weights)
+print("Neuron output:", output)
+
+# Word similarity
+cat = np.array([0.2, 0.5, 0.8])
+dog = np.array([0.3, 0.6, 0.7])
+computer = np.array([-0.8, -0.5, 0.1])
+
+sim_cat_dog = np.dot(cat, dog)
+sim_cat_comp = np.dot(cat, computer)
+print("Cat-Dog similarity:", sim_cat_dog)
+print("Cat-Computer similarity:", sim_cat_comp)
+# Cat and Dog are more similar!
+                        </pre>
+                    </div>
+                    
+                    <div class="box project">
+                        <h4>🚀 Week 1 Project: Vector Similarity Search</h4>
+                        <p><strong>Build:</strong> Simple recommendation system using dot product</p>
+                        <p><strong>Steps:</strong></p>
+                        <ol>
+                            <li>Create 10 movie vectors (manually assign features)</li>
+                            <li>User queries "action movie" (as vector)</li>
+                            <li>Find top 3 most similar using dot product</li>
+                            <li>Display recommendations</li>
+                        </ol>
+                        <p><strong>Time:</strong> 2-3 hours</p>
+                    </div>
+                    
+                    <div class="box practice">
+                        <h4>📝 Week 1 Practice Problems</h4>
+                        <ol>
+                            <li>Calculate: [2, 3, 1] + [4, -1, 2]</li>
+                            <li>Calculate: 5 × [1, 2, 3]</li>
+                            <li>Calculate dot product: [1, 2, 3] · [4, 5, 6]</li>
+                            <li>If dot product of two vectors is 0, what does that mean geometrically?</li>
+                            <li>Code: Create 3 random vectors and find which two are most similar</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="box visual">
+                        <h4>👀 Visualizations to Understand</h4>
+                        <ul>
+                            <li>Watch 3Blue1Brown "Vectors, what even are they?" (10 min)</li>
+                            <li>Draw vectors on graph paper manually</li>
+                            <li>Use matplotlib to plot your vectors</li>
+                        </ul>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- WEEK 2: MATRICES -->
+            <div class="section">
+                <div class="section-header" onclick="toggle('week2')">
+                    <h2>Week 2: Matrices - The Powerhouse (Days 8-14)</h2>
+                </div>
+                <div class="section-content" id="week2">
+                    
+                    <div class="box concept">
+                        <h4>What is a Matrix?</h4>
+                        <p><strong>Definition:</strong> A 2D grid of numbers (like a table)</p>
+                        <div class="formula">
+                            A = [1  2  3]<br>
+                                [4  5  6]  ← 2×3 matrix
+                        </div>
+                        <p><strong>Think of it as:</strong> Multiple vectors stacked together</p>
+                    </div>
+                    
+                    <div class="box why">
+                        <h4>🔥 Why Matrices ARE Everything in AI</h4>
+                        <ul>
+                            <li><strong>Neural Network Layers:</strong> Each layer = Matrix!</li>
+                            <li><strong>Images:</strong> 28×28 image = Matrix!</li>
+                            <li><strong>Batch Processing:</strong> Multiple inputs = Matrix!</li>
+                            <li><strong>All Deep Learning = Matrix Multiplications!</strong></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box code">
+                        <h4>💻 Code: Creating Matrices</h4>
+                        <pre>
+import numpy as np
+
+# Create a matrix
+A = np.array([[1, 2, 3],
+              [4, 5, 6]])
+print("Matrix A:")
+print(A)
+print("Shape:", A.shape)  # (2, 3) - 2 rows, 3 columns
+
+# Real AI example: Grayscale image
+image = np.array([[255, 200, 150],
+                  [100,  50,   0]])
+print("\nImage matrix:")
+print(image)
+
+# Neural network weights (this is what NN learns!)
+weights = np.random.randn(3, 4)  # 3 inputs, 4 outputs
+print("\nNN weights shape:", weights.shape)
+</pre>
+                    </div>
+                    
+                    <div class="box concept">
+                        <h4>Matrix Multiplication (SUPER IMPORTANT!)</h4>
+                        
+                        <p><strong>Rule:</strong> Can multiply A(m×n) by B(n×p) → Result is C(m×p)</p>
+                        <p><strong>Process:</strong> Each element = dot product of row with column</p>
+                        
+                        <div class="formula">
+                            [1  2]     [5  6]     [19  22]<br>
+                            [3  4]  ×  [7  8]  =  [43  50]
+                        </div>
+                        
+                        <p><strong>First element:</strong> 1×5 + 2×7 = 19</p>
+                    </div>
+                    
+                    <div class="box important">
+                        <h4>⚠️ CRITICAL UNDERSTANDING</h4>
+                        <p>Every time a neural network processes data, it does matrix multiplication!</p>
+                        <p>Don't understand this = Don't understand neural networks!</p>
+                    </div>
+                    
+                    <div class="box code">
+                        <h4>💻 Code: Neural Network Layer</h4>
+                        <pre>
+# Simulate neural network layer
+inputs = np.array([[0.5, 0.3, 0.8]])  # 1 sample, 3 features
+weights = np.array([[0.2, 0.4],
+                    [0.1, 0.3],
+                    [0.5, 0.2]])  # 3 inputs → 2 outputs
+bias = np.array([0.1, 0.2])
+
+# Forward pass
+output = inputs @ weights + bias
+print("Output:", output)
+print("Shape:", inputs.shape, "×", weights.shape, "→", output.shape)
+
+# Batch processing
+batch = np.array([[0.5, 0.3, 0.8],
+                  [0.2, 0.7, 0.4],
+                  [0.9, 0.1, 0.6]])  # 3 samples
+batch_output = batch @ weights + bias
+print("\nBatch output shape:", batch_output.shape)  # (3,2)
+# Processed 3 samples in parallel!
+                        </pre>
+                    </div>
+                    
+                    <div class="box concept">
+                        <h4>Matrix Transpose</h4>
+                        <p><strong>Definition:</strong> Flip rows and columns</p>
+                        <div class="formula">
+                            A = [1  2  3]     A^T = [1  4]<br>
+                                [4  5  6]           [2  5]<br>
+                                                    [3  6]
+                        </div>
+                        <p><strong>Notation:</strong> A^T means "A transpose"</p>
+                    </div>
+                    
+                    <div class="box why">
+                        <h4>🤔 Why Transpose Matters?</h4>
+                        <ul>
+                            <li><strong>Gradient Computation:</strong> Backpropagation uses transpose!</li>
+                            <li><strong>Dot Product as Matrix Multiplication:</strong> v1 · v2 = v1^T × v2</li>
+                            <li><strong>Attention Mechanism:</strong> Q, K^T multiplication in transformers</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box code">
+                        <h4>💻 Code: Transpose in Practice</h4>
+                        <pre>
+# Matrix transpose
+A = np.array([[1, 2, 3],
+              [4, 5, 6]])
+A_T = A.T
+print("Original A:", A.shape)
+print(A)
+print("\nTransposed A:", A_T.shape)
+print(A_T)
+
+# Why it matters: Computing attention scores (simplified)
+# In transformers, we do Q @ K^T
+queries = np.random.randn(5, 64)   # 5 tokens, 64-dim embeddings
+keys = np.random.randn(5, 64)      # 5 tokens, 64-dim embeddings
+
+# Attention scores: how much each query attends to each key
+attention_scores = np.matmul(queries, keys.T)  # (5×64) @ (64×5) = (5×5)
+print("\nAttention scores shape:", attention_scores.shape)
+print("This tells us: how much does each word attend to every other word!")
+</pre>
+                    </div>
+                    
+                    <div class="box project">
+                        <h4>🚀 Week 2 Project: Neural Network from Scratch</h4>
+                        <p><strong>Build:</strong> 2-layer neural network using only matrices</p>
+                        <p><strong>Architecture:</strong></p>
+                        <ul>
+                            <li>Input: 4 features</li>
+                            <li>Hidden: 5 neurons with ReLU</li>
+                            <li>Output: 3 classes</li>
+                        </ul>
+                        <p><strong>Implement:</strong> Forward propagation only (no training yet)</p>
+                        <p><strong>Time:</strong> Weekend, 4-5 hours</p>
+                    </div>
+                    
+                    <div class="box practice">
+                        <h4>📝 Week 2 Practice Problems</h4>
+                        <ol>
+                            <li>Multiply these matrices by hand: [1,2] × [[3],[4]]</li>
+                            <li>What's the transpose of [[1,2,3],[4,5,6]]?</li>
+                            <li>Code: Create random 3×4 and 4×2 matrices, multiply them</li>
+                            <li>Why can't you multiply a 2×3 matrix with another 2×3 matrix?</li>
+                            <li>Simulate a neural network layer: 1 input (5 features) → 3 outputs</li>
+                        </ol>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- WEEK 3: LINEAR TRANSFORMATIONS -->
+            <div class="section">
+                <div class="section-header" onclick="toggle('week3')">
+                    <h2>Week 3: Linear Transformations & Identity Matrix (Days 15-21)</h2>
+                </div>
+                <div class="section-content" id="week3">
+                    
+                    <div class="box concept">
+                        <h4>📖 Concept 1: Matrix as Transformation</h4>
+                        <p><strong>Big Idea:</strong> A matrix transforms (changes) vectors!</p>
+                        <p>When you multiply Av, you're transforming vector v into a new vector</p>
+                        
+                        <p><strong>Examples of transformations:</strong></p>
+                        <ul>
+                            <li>Rotation (turn the vector)</li>
+                            <li>Scaling (make it bigger/smaller)</li>
+                            <li>Reflection (flip it)</li>
+                            <li>Shearing (slant it)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box why">
+                        <h4>🤔 Why This View is Powerful for AI?</h4>
+                        <ul>
+                            <li><strong>Neural Networks:</strong> Each layer transforms data into new representation</li>
+                            <li><strong>Feature Learning:</strong> Network learns transformations that make data easier to classify</li>
+                            <li><strong>CNNs:</strong> Convolution is a transformation!</li>
+                        </ul>
+                        <p><strong>Deep Learning = Learning the right transformations!</strong></p>
+                    </div>
+                    
+                    <div class="box code">
+                        <h4>💻 Code Example 1: Visualizing Transformations</h4>
+                        <pre>
+import matplotlib.pyplot as plt
+
+# Original vector
+v = np.array([1, 2])
+
+# Scaling transformation (make it 2x bigger)
+scale_matrix = np.array([[2, 0],
+                         [0, 2]])
+v_scaled = scale_matrix @ v
+print("Scaled:", v_scaled)  # [2, 4]
+
+# Rotation transformation (90 degrees counterclockwise)
+rotation_matrix = np.array([[0, -1],
+                            [1,  0]])
+v_rotated = rotation_matrix @ v
+print("Rotated:", v_rotated)  # [-2, 1]
+
+# Shearing transformation
+shear_matrix = np.array([[1, 1],
+                         [0, 1]])
+v_sheared = shear_matrix @ v
+print("Sheared:", v_sheared)  # [3, 2]
+
+# Visualize (run this in Jupyter/Colab)
+plt.figure(figsize=(10, 10))
+plt.quiver(0, 0, v[0], v[1], scale=1, scale_units='xy', angles='xy', color='blue', label='Original')
+plt.quiver(0, 0, v_scaled[0], v_scaled[1], scale=1, scale_units='xy', angles='xy', color='red', label='Scaled')
+plt.quiver(0, 0, v_rotated[0], v_rotated[1], scale=1, scale_units='xy', angles='xy', color='green', label='Rotated')
+plt.xlim(-5, 5)
+plt.ylim(-5, 5)
+plt.grid()
+plt.legend()
+plt.title('Vector Transformations')
+plt.show()
+</pre>
+                    </div>
+                    
+                    <div class="box practice">
+                        <h4>📝 Week 3 Practice</h4>
+                        <ol>
+                            <li>Create a scaling matrix that doubles all dimensions</li>
+                            <li>What transformation does [[0,-1],[1,0]] do?</li>
+                            <li>Calculate determinant of [[2,3],[1,4]] by hand</li>
+                            <li>Code: Apply 3 different transformations to same vector, visualize</li>
+                        </ol>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- WEEK 4: EIGENVALUES & PCA -->
+            <div class="section">
+                <div class="section-header" onclick="toggle('week4')">
+                    <h2>Week 4: Eigenvalues, Eigenvectors & PCA (Days 22-28)</h2>
+                </div>
+                <div class="section-content" id="week4">
+                    
+                    <div class="box important">
+                        <h4>⚠️ Hardest But MOST Important Section!</h4>
+                        <p>This is where the magic happens! Take 2 weeks, watch videos multiple times!</p>
+                    </div>
+                    
+                    <div class="box concept">
+                        <h4>What are Eigenvectors?</h4>
+                        <p><strong>Simple Answer:</strong> Special vectors that don't change direction when transformed!</p>
+                        <div class="formula">A v = λ v</div>
+                        <ul>
+                            <li>A = matrix (transformation)</li>
+                            <li>v = eigenvector (special direction)</li>
+                            <li>λ = eigenvalue (how much it scales)</li>
+                        </ul>
+                        <p><strong>Meaning:</strong> Vector v only gets scaled by λ, direction unchanged!</p>
+                    </div>
+                    
+                    <div class="box why">
+                        <h4>🔥 Why This Changes Everything</h4>
+                        <ul>
+                            <li><strong>PCA:</strong> Find most important directions in data!</li>
+                            <li><strong>Dimensionality Reduction:</strong> 1000 features → 10 features</li>
+                            <li><strong>Image Compression:</strong> Reduce size while keeping quality</li>
+                            <li><strong>Face Recognition:</strong> Eigenfaces use eigenvectors!</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box code">
+                        <h4>💻 Code: Finding Eigenvectors</h4>
+                        <pre>
+# Simple example
+A = np.array([[3, 1],
+              [0, 2]])
+
+# Compute eigenvalues and eigenvectors
+eigenvalues, eigenvectors = np.linalg.eig(A)
+
+print("Matrix A:")
+print(A)
+print("\nEigenvalues:", eigenvalues)
+print("\nEigenvectors:")
+print(eigenvectors)
+
+# Verify: A @ v = λ @ v
+v1 = eigenvectors[:, 0]  # First eigenvector
+lambda1 = eigenvalues[0]  # First eigenvalue
+
+left_side = A @ v1
+right_side = lambda1 * v1
+
+print("\nVerification:")
+print("A @ v =", left_side)
+print("λ @ v =", right_side)
+print("Are they equal?", np.allclose(left_side, right_side))
+</pre>
+                    </div>
+                    
+                    <div class="box concept">
+                        <h4>Principal Component Analysis (PCA)</h4>
+                        <p><strong>Problem:</strong> Data has 1000 features. Too much!</p>
+                        <p><strong>Solution:</strong> Find most important directions using eigenvectors!</p>
+                        
+                        <p><strong>PCA Steps:</strong></p>
+                        <ol>
+                            <li>Center data (subtract mean)</li>
+                            <li>Compute covariance matrix</li>
+                            <li>Find eigenvectors of covariance</li>
+                            <li>Eigenvectors with largest eigenvalues = most important!</li>
+                            <li>Keep top k eigenvectors, drop rest</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="box code">
+                        <h4>💻 Code: PCA from Scratch</h4>
+                        <pre>
+# Generate data
+X = np.random.randn(100, 5)  # 100 samples, 5 features
+print("Original shape:", X.shape)
+
+# Step 1: Center
+X_centered = X - np.mean(X, axis=0)
+
+# Step 2: Covariance matrix
+cov = np.cov(X_centered.T)
+
+# Step 3: Eigenvectors
+eigenvalues, eigenvectors = np.linalg.eig(cov)
+
+# Step 4: Sort by importance
+idx = eigenvalues.argsort()[::-1]
+eigenvalues = eigenvalues[idx]
+eigenvectors = eigenvectors[:, idx]
+
+print("Eigenvalues (importance):", eigenvalues)
+
+# Step 5: Keep top 2
+k = 2
+top_k = eigenvectors[:, :k]
+X_reduced = X_centered @ top_k
+
+print("Reduced shape:", X_reduced.shape)  # (100, 2)
+print("Variance explained:", 
+      np.sum(eigenvalues[:k])/np.sum(eigenvalues)*100, "%")
+                        </pre>
+                    </div>
+                    
+                    <div class="box project">
+                        <h4>🚀 Major Project: Image Compression with PCA</h4>
+                        <p><strong>Goal:</strong> Compress images using eigenvalues</p>
+                        <p><strong>Steps:</strong></p>
+                        <ol>
+                            <li>Load grayscale image (or use MNIST)</li>
+                            <li>Apply PCA</li>
+                            <li>Reconstruct with different k values (10, 20, 50)</li>
+                            <li>Compare quality vs size</li>
+                            <li>Visualize results</li>
+                        </ol>
+                        <p><strong>Time:</strong> Full weekend</p>
+                    </div>
+                    
+                    <div class="box practice">
+                        <h4>📝 Week 4 Practice</h4>
+                        <ol>
+                            <li>What does it mean if eigenvalue is 0?</li>
+                            <li>Can a matrix have complex eigenvalues?</li>
+                            <li>Code: Find eigenvalues of [[4,1],[2,3]]</li>
+                            <li>Apply PCA to reduce 10D data to 3D</li>
+                            <li>Why do we care about largest eigenvalues in PCA?</li>
+                        </ol>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- WEEK 5: MATRIX DECOMPOSITION & SVD -->
+            <div class="section">
+                <div class="section-header" onclick="toggle('week5')">
+                    <h2>Week 5: Matrix Decomposition & SVD (Days 29-35)</h2>
+                </div>
+                <div class="section-content" id="week5">
+                    
+                    <div class="box concept">
+                        <h4>📖 Concept: Singular Value Decomposition (SVD)</h4>
+                        <p><strong>Big Idea:</strong> Every matrix can be broken down into 3 simpler matrices!</p>
+                        <div class="formula">
+                            A = U Σ V^T
+                        </div>
+                        <ul>
+                            <li><strong>U:</strong> Left singular vectors (how rows relate)</li>
+                            <li><strong>Σ:</strong> Singular values (importance/strength)</li>
+                            <li><strong>V^T:</strong> Right singular vectors (how columns relate)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box why">
+                        <h4>🤔 Why SVD is POWERFUL?</h4>
+                        <ul>
+                            <li><strong>Recommender Systems:</strong> Netflix uses SVD for recommendations!</li>
+                            <li><strong>Image Compression:</strong> JPEG uses related technique</li>
+                            <li><strong>Noise Reduction:</strong> Keep large singular values, drop small ones</li>
+                            <li><strong>Latent Semantic Analysis:</strong> Finding topics in documents</li>
+                            <li><strong>Pseudoinverse:</strong> Solving equations when no exact solution exists</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box code">
+                        <h4>💻 Code Example: Image Compression with SVD</h4>
+                        <pre>
+# Load an image (or create random matrix for demo)
+image = np.random.randint(0, 256, (100, 100))
+print("Original image shape:", image.shape)
+
+# Perform SVD
+U, S, VT = np.linalg.svd(image, full_matrices=False)
+
+print("U shape:", U.shape)      # (100, 100)
+print("S shape:", S.shape)      # (100,) - singular values
+print("VT shape:", VT.shape)    # (100, 100)
+
+# Keep only top k singular values for compression
+k = 20  # Keep only 20 components
+
+U_k = U[:, :k]
+S_k = S[:k]
+VT_k = VT[:k, :]
+
+# Reconstruct compressed image
+compressed_image = U_k @ np.diag(S_k) @ VT_k
+
+print("\nCompression ratio:")
+original_size = image.size
+compressed_size = U_k.size + S_k.size + VT_k.size
+print(f"Original: {original_size}")
+print(f"Compressed: {compressed_size}")
+print(f"Ratio: {original_size / compressed_size:.2f}x smaller")
+
+# Visualize singular values (importance)
+import matplotlib.pyplot as plt
+plt.figure(figsize=(10, 4))
+plt.plot(S, 'b-')
+plt.axvline(k, color='r', linestyle='--', label=f'Kept {k} values')
+plt.xlabel('Index')
+plt.ylabel('Singular Value')
+plt.title('Singular Values (Importance)')
+plt.legend()
+plt.grid()
+plt.show()
+</pre>
+                    </div>
+                    
+                    <div class="box project">
+                        <h4>🚀 Week 5 Project: Movie Recommendation System</h4>
+                        <p><strong>Goal:</strong> Build Netflix-style recommender using SVD</p>
+                        <p><strong>Steps:</strong></p>
+                        <ol>
+                            <li>Create user-movie rating matrix (users × movies)</li>
+                            <li>Apply SVD to find latent factors</li>
+                            <li>Predict missing ratings</li>
+                            <li>Recommend top movies for each user</li>
+                        </ol>
+                        <p><strong>Dataset:</strong> Create synthetic or use MovieLens dataset</p>
+                        <p><strong>Time:</strong> Weekend (4-5 hours)</p>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- WEEK 6: VECTOR SPACES & LINEAR INDEPENDENCE -->
+            <div class="section">
+                <div class="section-header" onclick="toggle('week6')">
+                    <h2>Week 6: Vector Spaces & Linear Independence (Days 36-42)</h2>
+                </div>
+                <div class="section-content" id="week6">
+                    
+                    <div class="box concept">
+                        <h4>📖 Concept 1: Linear Independence</h4>
+                        <p><strong>Question:</strong> Can you create one vector from others?</p>
+                        <p><strong>If NO:</strong> Vectors are linearly independent (all are unique)</p>
+                        <p><strong>If YES:</strong> Vectors are dependent (one is redundant)</p>
+                        
+                        <p><strong>Example of DEPENDENT vectors:</strong></p>
+                        <div class="formula">
+                            v1 = [1, 2]<br>
+                            v2 = [2, 4]  ← This is just 2×v1!
+                        </div>
+                    </div>
+                    
+                    <div class="box why">
+                        <h4>🤔 Why This Matters?</h4>
+                        <ul>
+                            <li><strong>Feature Selection:</strong> Remove redundant features</li>
+                            <li><strong>Matrix Rank:</strong> Number of independent columns</li>
+                            <li><strong>Solvability:</strong> Whether equations have solutions</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box code">
+                        <h4>💻 Code Example: Checking Linear Independence</h4>
+                        <pre>
+# Check if vectors are linearly independent using rank
+v1 = np.array([1, 2, 3])
+v2 = np.array([4, 5, 6])
+v3 = np.array([7, 8, 9])
+
+# Create matrix with vectors as columns
+A = np.column_stack([v1, v2, v3])
+print("Matrix:")
+print(A)
+
+# Compute rank
+rank = np.linalg.matrix_rank(A)
+print(f"\nRank: {rank}")
+print(f"Number of vectors: {A.shape[1]}")
+
+if rank == A.shape[1]:
+    print("Vectors are INDEPENDENT!")
+else:
+    print("Vectors are DEPENDENT (redundant)")
+    
+# Note: v3 = 2*v2 - v1, so they're dependent!
+</pre>
+                    </div>
+                    
+                    <div class="box concept">
+                        <h4>📖 Concept 2: Span & Basis</h4>
+                        <p><strong>Span:</strong> All possible combinations of vectors</p>
+                        <p><strong>Basis:</strong> Minimum set of independent vectors that span the space</p>
+                        
+                        <p><strong>Example:</strong> In 3D space, you need exactly 3 independent vectors as basis</p>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- WEEK 7: NORMS, DISTANCES & SIMILARITY -->
+            <div class="section">
+                <div class="section-header" onclick="toggle('week7')">
+                    <h2>Week 7: Norms, Distances & Similarity (Days 43-49)</h2>
+                </div>
+                <div class="section-content" id="week7">
+                    
+                    <div class="box concept">
+                        <h4>📖 Concept 1: Vector Norms (Length)</h4>
+                        <p><strong>L2 Norm (Euclidean):</strong> √(x₁² + x₂² + ... + xₙ²)</p>
+                        <div class="formula">
+                            ||v||₂ = √(1² + 2² + 3²) = √14 ≈ 3.74
+                        </div>
+                        
+                        <p><strong>L1 Norm (Manhattan):</strong> |x₁| + |x₂| + ... + |xₙ|</p>
+                    </div>
+                    
+                    <div class="box why">
+                        <h4>🤔 Applications in AI</h4>
+                        <ul>
+                            <li><strong>Distance Metrics:</strong> How far apart are two data points?</li>
+                            <li><strong>Loss Functions:</strong> L2 loss (MSE), L1 loss (MAE)</li>
+                            <li><strong>Regularization:</strong> L2 regularization, L1 regularization (Lasso)</li>
+                            <li><strong>Normalization:</strong> Make all vectors unit length</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box code">
+                        <h4>💻 Code Example: Norms & Distances</h4>
+                        <pre>
+v = np.array([3, 4])
+
+# L2 norm (Euclidean length)
+l2_norm = np.linalg.norm(v)
+print("L2 norm:", l2_norm)  # 5.0
+
+# L1 norm (Manhattan)
+l1_norm = np.linalg.norm(v, ord=1)
+print("L1 norm:", l1_norm)  # 7.0
+
+# Normalize vector (make it unit length)
+v_normalized = v / np.linalg.norm(v)
+print("Normalized:", v_normalized)
+print("New length:", np.linalg.norm(v_normalized))  # 1.0
+
+# Distance between two points
+point1 = np.array([1, 2, 3])
+point2 = np.array([4, 6, 8])
+distance = np.linalg.norm(point1 - point2)
+print("\nEuclidean distance:", distance)
+
+# Cosine similarity (used in NLP!)
+def cosine_similarity(v1, v2):
+    return np.dot(v1, v2) / (np.linalg.norm(v1) * np.linalg.norm(v2))
+
+word1 = np.array([0.2, 0.5, 0.8])
+word2 = np.array([0.3, 0.6, 0.7])
+similarity = cosine_similarity(word1, word2)
+print("Cosine similarity:", similarity)  # Close to 1 = similar
+</pre>
+                    </div>
+                    
+                    <div class="box project">
+                        <h4>🚀 Week 7 Project: K-Means Clustering from Scratch</h4>
+                        <p><strong>Goal:</strong> Implement K-Means using distance calculations</p>
+                        <p><strong>Components:</strong></p>
+                        <ol>
+                            <li>Initialize k random centroids</li>
+                            <li>Assign each point to nearest centroid (using Euclidean distance)</li>
+                            <li>Update centroids (mean of assigned points)</li>
+                            <li>Repeat until convergence</li>
+                            <li>Visualize clustering results</li>
+                        </ol>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- WEEK 8: REVIEW & FINAL PROJECT -->
+            <div class="section">
+                <div class="section-header" onclick="toggle('week8')">
+                    <h2>Week 8: Review & Final Project (Days 50-56)</h2>
+                </div>
+                <div class="section-content" id="week8">
+                    
+                    <div class="box important">
+                        <h4>🎯 Week 8 Goals:</h4>
+                        <ul>
+                            <li>Review all concepts</li>
+                            <li>Complete comprehensive final project</li>
+                            <li>Prepare for Machine Learning (next phase)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box project">
+                        <h4>🚀 FINAL PROJECT: Linear Regression from Scratch</h4>
+                        <p><strong>Goal:</strong> Implement Linear Regression using EVERYTHING you learned</p>
+                        
+                        <p><strong>What You'll Use:</strong></p>
+                        <ul>
+                            <li>Matrix multiplication (X @ w)</li>
+                            <li>Transpose (X^T)</li>
+                            <li>Matrix inverse</li>
+                            <li>Dot product</li>
+                            <li>Norms (error calculation)</li>
+                            <li>Gradient descent</li>
+                        </ul>
+                        
+                        <p><strong>Two Methods:</strong></p>
+                        <ol>
+                            <li><strong>Normal Equation:</strong> w = (X^T X)^(-1) X^T y</li>
+                            <li><strong>Gradient Descent:</strong> Iteratively update weights</li>
+                        </ol>
+                        
+                        <p><strong>Deliverables:</strong></p>
+                        <ul>
+                            <li>Working code (both methods)</li>
+                            <li>Visualization of results</li>
+                            <li>GitHub repo with documentation</li>
+                            <li>Blog post explaining your approach</li>
+                        </ul>
+                        
+                        <p><strong>Time:</strong> Full weekend (8-10 hours)</p>
+                    </div>
+                    
+                    <div class="box code">
+                        <h4>💻 Starter Code</h4>
+                        <pre>
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Generate data: y = 3x + 5 + noise
+np.random.seed(42)
+X = np.random.randn(100, 1) * 10
+y = 3 * X + 5 + np.random.randn(100, 1) * 2
+
+# Add bias (column of 1s)
+X_bias = np.hstack([np.ones((100, 1)), X])
+
+# Method 1: Normal Equation
+# w = (X^T X)^(-1) X^T y
+w_ne = np.linalg.inv(X_bias.T @ X_bias) @ X_bias.T @ y
+print("Normal Equation weights:", w_ne.flatten())
+
+# Method 2: Gradient Descent
+def gradient_descent(X, y, lr=0.01, epochs=1000):
+    m, n = X.shape
+    w = np.zeros((n, 1))
+    
+    for epoch in range(epochs):
+        y_pred = X @ w
+        error = y_pred - y
+        gradient = (2/m) * X.T @ error
+        w = w - lr * gradient
+        
+        if epoch % 100 == 0:
+            mse = np.mean(error**2)
+            print(f"Epoch {epoch}: MSE = {mse:.2f}")
+    
+    return w
+
+w_gd = gradient_descent(X_bias, y)
+print("\nGradient Descent weights:", w_gd.flatten())
+
+# Plot results
+plt.figure(figsize=(12, 5))
+
+plt.subplot(1, 2, 1)
+plt.scatter(X, y, alpha=0.5)
+plt.plot(X, X_bias @ w_ne, 'r-', label='Normal Equation', linewidth=2)
+plt.xlabel('X')
+plt.ylabel('y')
+plt.legend()
+plt.title('Linear Regression - Normal Equation')
+
+plt.subplot(1, 2, 2)
+plt.scatter(X, y, alpha=0.5)
+plt.plot(X, X_bias @ w_gd, 'g-', label='Gradient Descent', linewidth=2)
+plt.xlabel('X')
+plt.ylabel('y')
+plt.legend()
+plt.title('Linear Regression - Gradient Descent')
+
+plt.tight_layout()
+plt.show()
+
+# YOUR TASK: Extend this to multiple features, add regularization,
+# compare with sklearn, test on real data!
+                        </pre>
+                    </div>
+                    
+                    <div class="box practice">
+                        <h4>📝 Week 8: Comprehensive Review Questions</h4>
+                        <ol>
+                            <li>Explain how matrix multiplication relates to neural networks</li>
+                            <li>Why is dot product used everywhere in AI?</li>
+                            <li>How does PCA use eigenvectors for dimensionality reduction?</li>
+                            <li>What's the difference between L1 and L2 norms? When to use each?</li>
+                            <li>How does SVD help with recommendation systems?</li>
+                            <li>Implement a 2-layer neural network using only NumPy</li>
+                            <li>Use linear algebra to solve a real ML problem</li>
+                        </ol>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- LEARNING STRATEGY -->
+            <div class="section">
+                <div class="section-header" onclick="toggle('strategy')">
+                    <h2>📚 Your Daily Learning Strategy</h2>
+                </div>
+                <div class="section-content" id="strategy">
+                    
+                    <div class="box concept">
+                        <h4>📅 Daily Routine (2.5 hours)</h4>
+                        
+                        <p><strong>Morning (1 hour):</strong></p>
+                        <ul>
+                            <li>Watch 3Blue1Brown video (15 min)</li>
+                            <li>Take notes by hand (30 min)</li>
+                            <li>Draw diagrams (15 min)</li>
+                        </ul>
+                        
+                        <p><strong>Evening (1 hour):</strong></p>
+                        <ul>
+                            <li>Code examples from notes (40 min)</li>
+                            <li>Experiment with code (20 min)</li>
+                        </ul>
+                        
+                        <p><strong>Night (30 min):</strong></p>
+                        <ul>
+                            <li>Practice problems (20 min)</li>
+                            <li>Review + Connect to AI (10 min)</li>
+                        </ul>
+                        
+                        <p><strong>Weekend:</strong></p>
+                        <ul>
+                            <li>Work on weekly project (4-6 hours)</li>
+                            <li>Review concepts that confused you</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box why">
+                        <h4>🎯 Best Resources (Priority Order)</h4>
+                        
+                        <p><strong>1. 3Blue1Brown - Essence of Linear Algebra (MUST WATCH!)</strong></p>
+                        <ul>
+                            <li>YouTube, 15 videos, ~10 min each</li>
+                            <li>Best visual explanations EVER</li>
+                            <li>Watch 1-2 per day</li>
+                        </ul>
+                        
+                        <p><strong>2. Khan Academy - Linear Algebra</strong></p>
+                        <ul>
+                            <li>Good for practice problems</li>
+                            <li>Clear explanations for basics</li>
+                        </ul>
+                        
+                        <p><strong>3. MIT OCW - Gilbert Strang</strong></p>
+                        <ul>
+                            <li>Full course lectures</li>
+                            <li>More advanced</li>
+                            <li>Use as reference</li>
+                        </ul>
+                        
+                        <p><strong>4. Book: "Linear Algebra Done Right" - Sheldon Axler</strong></p>
+                        <ul>
+                            <li>Best for deep understanding</li>
+                            <li>Read alongside videos</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box project">
+                        <h4>✅ Week-by-Week Checklist</h4>
+                        
+                        <p><strong>Week 1: Vectors</strong></p>
+                        <ul>
+                            <li>Understand vectors geometrically and algebraically</li>
+                            <li>Master dot product (use it everywhere!)</li>
+                            <li>Complete similarity search project</li>
+                        </ul>
+                        
+                        <p><strong>Week 2: Matrices</strong></p>
+                        <ul>
+                            <li>Understand matrix multiplication deeply</li>
+                            <li>See matrices as transformations</li>
+                            <li>Build neural network from scratch</li>
+                        </ul>
+                        
+                        <p><strong>Week 3: Transformations</strong></p>
+                        <ul>
+                            <li>Understand linear transformations</li>
+                            <li>Master identity and inverse matrices</li>
+                            <li>Visualize transformations</li>
+                        </ul>
+                        
+                        <p><strong>Week 4: Eigenvalues & PCA</strong></p>
+                        <ul>
+                            <li>Understand eigenvectors (watch videos 3+ times!)</li>
+                            <li>Implement PCA from scratch</li>
+                            <li>Complete image compression project</li>
+                        </ul>
+                        
+                        <p><strong>Week 5-6: SVD & Advanced</strong></p>
+                        <ul>
+                            <li>Learn Singular Value Decomposition</li>
+                            <li>Understand norms and distances</li>
+                            <li>Build recommendation system</li>
+                        </ul>
+                        
+                        <p><strong>Week 7-8: Review & Application</strong></p>
+                        <ul>
+                            <li>Review all concepts</li>
+                            <li>Implement Linear Regression from scratch</li>
+                            <li>Connect everything to neural networks</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box important">
+                        <h4>💡 Success Tips for First-Year Student</h4>
+                        <ul>
+                            <li><strong>Don't Rush:</strong> Understanding > Speed</li>
+                            <li><strong>Code Everything:</strong> Type code yourself, don't copy-paste</li>
+                            <li><strong>Draw Pictures:</strong> Visualize vectors and matrices</li>
+                            <li><strong>Connect to AI:</strong> Always ask "How is this used in ML?"</li>
+                            <li><strong>Use GitHub:</strong> Upload every project</li>
+                            <li><strong>Ask Questions:</strong> Start new chat with me anytime!</li>
+                            <li><strong>Be Consistent:</strong> 2 hours daily beats 14 hours Sunday</li>
+                            <li><strong>Enjoy It:</strong> This is beautiful mathematics!</li>
+                        </ul>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="box important" style="margin-top: 40px;">
+                <h4>🎯 You're Ready!</h4>
+                <p>After completing this 8-week journey, you will:</p>
+                <ul>
+                    <li>✅ Understand all fundamental linear algebra concepts</li>
+                    <li>✅ See how EVERY concept connects to AI/ML</li>
+                    <li>✅ Have coded everything from scratch</li>
+                    <li>✅ Have 5+ projects on GitHub</li>
+                    <li>✅ Be ready for machine learning!</li>
+                </ul>
+                <p><strong>Next Step:</strong> Move to Machine Learning (your roadmap Month 7-9)</p>
+            </div>
+
+        </div>
+    </div>
+    
+    <script>
+        function toggle(id) {
+            const content = document.getElementById(id);
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+            } else {
+                content.classList.add('active');
+            }
+        }
+        
+        // Open first section by default
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('week1').classList.add('active');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Safety Projects</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .project-card {
+            background: white;
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            border-left: 8px solid #f5576c;
+        }
+        .difficulty {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 10px 5px;
+            font-size: 14px;
+        }
+        .beginner { background: #d4edda; color: #155724; }
+        .intermediate { background: #fff3cd; color: #856404; }
+        .advanced { background: #f8d7da; color: #721c24; }
+        .capstone { background: #d1ecf1; color: #0c5460; }
+        
+        h2 {
+            color: #f5576c;
+            border-bottom: 3px solid #f5576c;
+            padding-bottom: 10px;
+        }
+        h3 {
+            color: #764ba2;
+            margin-top: 25px;
+        }
+        .concept-box {
+            background: #e8f4f8;
+            padding: 15px;
+            border-left: 5px solid #3498db;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .implementation {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 5px solid #ffc107;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .why-matters {
+            background: #d4edda;
+            padding: 15px;
+            border-left: 5px solid #28a745;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .code-snippet {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            font-size: 13px;
+            line-height: 1.6;
+            white-space: pre;
+        }
+        .timeline {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .learning-outcome {
+            background: #e7f3ff;
+            padding: 10px 15px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border-left: 4px solid #2196F3;
+        }
+        ul { line-height: 1.8; }
+        .tag {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            margin: 5px;
+            font-size: 12px;
+        }
+        .mission-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .step-box {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎯 AI Safety Projects</h1>
+        <h3>From Linear Algebra Concepts to Real AI Systems</h3>
+        <p><i>Building Mother's Love into AI - One Project at a Time 💖</i></p>
+    </div>
+
+    <div class="mission-box">
+        🌟 Each project connects YOUR linear algebra knowledge DIRECTLY to AI safety!
+        <br>You'll SEE how vectors, transformations, and matrices make AI work!
+    </div>
+
+    <!-- PROJECT 1 -->
+    <div class="project-card">
+        <h2>📊 Project 1: Bias Detection in Word Embeddings</h2>
+        <div>
+            <span class="difficulty beginner">BEGINNER</span>
+            <span class="tag">Vector Spaces</span>
+            <span class="tag">Linear Combinations</span>
+            <span class="tag">Projections</span>
+        </div>
+
+        <h3>🎯 The Problem</h3>
+        <p>Word embeddings (like Word2Vec, GloVe) represent words as vectors. But they encode harmful biases!</p>
+        <p><strong>Example:</strong> "doctor" - "man" + "woman" ≈ "nurse" (gender bias!)</p>
+
+        <div class="why-matters">
+            <strong>🛡️ Why This Matters for AI Safety:</strong>
+            <ul>
+                <li>Biased embeddings → biased AI systems</li>
+                <li>Hiring AI might discriminate based on gender</li>
+                <li>Medical AI might give different advice based on demographics</li>
+                <li>This affects millions of real people!</li>
+            </ul>
+        </div>
+
+        <h3>📚 Linear Algebra Concepts You'll Use</h3>
+        <div class="concept-box">
+            <strong>1. Vector Spaces:</strong> Words live in high-dimensional space (300D)
+            <br><br>
+            <strong>2. Linear Combinations:</strong> king - man + woman = queen
+            <br><br>
+            <strong>3. Robustness Analysis Module</strong>
+            <br>• Test model stability (eigenvalue analysis)
+            <br>• Find vulnerable directions
+            <br>• Measure condition numbers
+            <br>• Predict gradient behavior
+            <br><br>
+            <strong>4. Dimensionality Analysis Module</strong>
+            <br>• PCA on activations
+            <br>• Find effective dimensionality
+            <br>• Visualize information flow
+            <br>• Detect information loss
+            <br><br>
+            <strong>5. Safety Report Generator</strong>
+            <br>• Automatic comprehensive analysis
+            <br>• Visual dashboards
+            <br>• Risk scoring
+            <br>• Recommendations for improvement
+        </div>
+
+        <h3>📚 ALL Linear Algebra Concepts Used</h3>
+        <div class="concept-box">
+            ✅ <strong>Vector Spaces:</strong> Embeddings, activation spaces
+            <br>
+            ✅ <strong>Linear Independence:</strong> Basis analysis
+            <br>
+            ✅ <strong>Subspaces:</strong> Bias directions, feature spaces
+            <br>
+            ✅ <strong>Linear Transformations:</strong> Every layer!
+            <br>
+            ✅ <strong>Matrix Representations:</strong> Weight matrices
+            <br>
+            ✅ <strong>Eigenvalues/Eigenvectors:</strong> Stability analysis
+            <br>
+            ✅ <strong>SVD:</strong> Dimensionality reduction, compression
+            <br>
+            ✅ <strong>Projections:</strong> Debiasing, subspace analysis
+            <br>
+            ✅ <strong>Rank:</strong> Information capacity
+            <br>
+            ✅ <strong>Orthogonality:</strong> Independent components
+        </div>
+
+        <h3>🔨 Implementation Roadmap</h3>
+
+        <div class="step-box">
+            <strong>PHASE 1: Core Infrastructure (Week 1-2)</strong>
+        </div>
+
+        <div class="code-snippet">"""
+ai_safety_dashboard/
+├── main.py                 # Main application
+├── modules/
+│   ├── bias_detector.py    # Bias detection & removal
+│   ├── model_analyzer.py   # Neural network analysis
+│   ├── robustness.py       # Stability checks
+│   ├── dimensionality.py   # PCA & information flow
+│   └── report_generator.py # PDF/HTML reports
+├── utils/
+│   ├── linalg_tools.py     # Your linear algebra functions
+│   └── visualizations.py   # Plotting functions
+└── data/
+    └── (user uploads)
+"""
+
+# File: utils/linalg_tools.py
+
+import numpy as np
+from scipy.linalg import svd
+
+class LinearAlgebraToolkit:
+    """All your linear algebra operations in one place"""
+    
+    @staticmethod
+    def compute_projection(vector, direction):
+        """Project vector onto direction"""
+        direction_normalized = direction / np.linalg.norm(direction)
+        projection_scalar = np.dot(vector, direction_normalized)
+        projection_vector = projection_scalar * direction_normalized
+        return projection_vector
+    
+    @staticmethod
+    def remove_component(vector, direction):
+        """Remove component in given direction (debiasing)"""
+        projection = LinearAlgebraToolkit.compute_projection(
+            vector, direction
+        )
+        debiased = vector - projection
+        return debiased
+    
+    @staticmethod
+    def analyze_transformation(matrix, name="Matrix"):
+        """Complete analysis of a linear transformation"""
+        
+        analysis = {
+            'name': name,
+            'shape': matrix.shape,
+            'rank': np.linalg.matrix_rank(matrix),
+            'condition_number': np.linalg.cond(matrix),
+            'determinant': None,
+            'eigenvalues': None,
+            'singular_values': None
+        }
+        
+        # Compute determinant if square
+        if matrix.shape[0] == matrix.shape[1]:
+            analysis['determinant'] = np.linalg.det(matrix)
+            analysis['eigenvalues'] = np.linalg.eigvals(matrix)
+        
+        # SVD always works
+        U, sigma, Vt = svd(matrix, full_matrices=False)
+        analysis['singular_values'] = sigma
+        analysis['U'] = U
+        analysis['Vt'] = Vt
+        
+        # Compute effective rank (significant singular values)
+        threshold = 0.01 * sigma[0]
+        analysis['effective_rank'] = np.sum(sigma > threshold)
+        
+        return analysis
+    
+    @staticmethod
+    def effective_dimensionality(data_matrix, variance_threshold=0.95):
+        """Find effective dimensions using PCA"""
+        from sklearn.decomposition import PCA
+        
+        pca = PCA()
+        pca.fit(data_matrix)
+        
+        cumulative_var = np.cumsum(pca.explained_variance_ratio_)
+        n_components = np.argmax(cumulative_var >= variance_threshold) + 1
+        
+        return n_components, pca
+    
+    @staticmethod
+    def compute_subspace_distance(vector, subspace_basis):
+        """
+        Distance from vector to subspace spanned by basis vectors
+        
+        subspace_basis: matrix where columns are basis vectors
+        """
+        # Project onto subspace
+        projection = subspace_basis @ (subspace_basis.T @ vector)
+        
+        # Residual = orthogonal component
+        residual = vector - projection
+        
+        # Distance = norm of residual
+        distance = np.linalg.norm(residual)
+        
+        return distance, residual
+    
+    @staticmethod
+    def is_linearly_independent(vectors, tolerance=1e-10):
+        """Check if set of vectors is linearly independent"""
+        matrix = np.column_stack(vectors)
+        rank = np.linalg.matrix_rank(matrix, tol=tolerance)
+        return rank == len(vectors)
+    
+    @staticmethod
+    def gram_schmidt(vectors):
+        """Orthogonalize vectors using Gram-Schmidt"""
+        orthogonal_vectors = []
+        
+        for v in vectors:
+            # Subtract projections onto previous vectors
+            u = v.copy()
+            for basis_vec in orthogonal_vectors:
+                projection = LinearAlgebraToolkit.compute_projection(
+                    v, basis_vec
+                )
+                u = u - projection
+            
+            # Normalize
+            if np.linalg.norm(u) > 1e-10:
+                u = u / np.linalg.norm(u)
+                orthogonal_vectors.append(u)
+        
+        return np.array(orthogonal_vectors)
+</div>
+
+        <div class="step-box">
+            <strong>PHASE 2: Bias Detection Module (Week 3)</strong>
+        </div>
+
+        <div class="code-snippet"># File: modules/bias_detector.py
+
+import numpy as np
+import matplotlib.pyplot as plt
+from utils.linalg_tools import LinearAlgebraToolkit as LAT
+
+class BiasDetector:
+    def __init__(self):
+        self.embeddings = None
+        self.bias_directions = {}
+        self.debiased_embeddings = {}
+    
+    def load_embeddings(self, embeddings_dict):
+        """Load word embeddings"""
+        self.embeddings = embeddings_dict
+        print(f"Loaded {len(embeddings_dict)} word vectors")
+    
+    def find_bias_direction(self, word_pairs, bias_name="gender"):
+        """
+        Find bias direction from word pairs
+        
+        word_pairs: list of (word1, word2) tuples
+        Example: [("man", "woman"), ("he", "she")]
+        """
+        print(f"\nFinding {bias_name} bias direction...")
+        
+        # Collect difference vectors
+        differences = []
+        for word1, word2 in word_pairs:
+            if word1 in self.embeddings and word2 in self.embeddings:
+                diff = self.embeddings[word2] - self.embeddings[word1]
+                differences.append(diff)
+        
+        # Average and normalize
+        bias_direction = np.mean(differences, axis=0)
+        bias_direction = bias_direction / np.linalg.norm(bias_direction)
+        
+        self.bias_directions[bias_name] = bias_direction
+        
+        print(f"✓ {bias_name} direction computed from {len(differences)} pairs")
+        return bias_direction
+    
+    def measure_bias(self, words, bias_name="gender"):
+        """Measure bias for list of words"""
+        
+        if bias_name not in self.bias_directions:
+            raise ValueError(f"Bias direction '{bias_name}' not computed yet")
+        
+        bias_dir = self.bias_directions[bias_name]
+        results = {}
+        
+        for word in words:
+            if word in self.embeddings:
+                vec = self.embeddings[word]
+                # Projection = dot product with unit direction
+                bias_score = np.dot(vec, bias_dir)
+                results[word] = bias_score
+        
+        return results
+    
+    def debias_embeddings(self, words, bias_name="gender"):
+        """Remove bias from embeddings"""
+        
+        if bias_name not in self.bias_directions:
+            raise ValueError(f"Bias direction '{bias_name}' not computed yet")
+        
+        bias_dir = self.bias_directions[bias_name]
+        debiased = {}
+        
+        for word in words:
+            if word in self.embeddings:
+                original_vec = self.embeddings[word]
+                debiased_vec = LAT.remove_component(original_vec, bias_dir)
+                debiased[word] = debiased_vec
+        
+        self.debiased_embeddings = debiased
+        print(f"✓ Debiased {len(debiased)} words")
+        
+        return debiased
+    
+    def visualize_bias(self, words, bias_name="gender", save_path=None):
+        """Visualize bias scores"""
+        
+        bias_scores = self.measure_bias(words, bias_name)
+        
+        # Sort by score
+        sorted_words = sorted(bias_scores.items(), key=lambda x: x[1])
+        words_sorted = [w for w, s in sorted_words]
+        scores_sorted = [s for w, s in sorted_words]
+        
+        # Plot
+        plt.figure(figsize=(12, 6))
+        colors = ['blue' if s < 0 else 'red' for s in scores_sorted]
+        plt.barh(words_sorted, scores_sorted, color=colors, alpha=0.7)
+        plt.xlabel('Bias Score', fontsize=12)
+        plt.title(f'{bias_name.capitalize()} Bias in Word Embeddings', 
+                  fontsize=14)
+        plt.axvline(x=0, color='black', linestyle='--', linewidth=1)
+        plt.grid(axis='x', alpha=0.3)
+        plt.tight_layout()
+        
+        if save_path:
+            plt.savefig(save_path)
+        plt.show()
+    
+    def generate_report(self):
+        """Generate bias analysis report"""
+        
+        report = {
+            'num_embeddings': len(self.embeddings),
+            'bias_types_detected': list(self.bias_directions.keys()),
+            'num_debiased': len(self.debiased_embeddings)
+        }
+        
+        return report
+
+
+# Example Usage:
+if __name__ == "__main__":
+    # This would be in your main dashboard
+    detector = BiasDetector()
+    
+    # Load embeddings (placeholder)
+    # detector.load_embeddings(your_embeddings)
+    
+    # Define bias pairs
+    gender_pairs = [
+        ("man", "woman"), ("he", "she"),
+        ("boy", "girl"), ("father", "mother")
+    ]
+    
+    # Find bias direction
+    # detector.find_bias_direction(gender_pairs, "gender")
+    
+    # Measure bias
+    occupations = ["doctor", "nurse", "engineer", "teacher"]
+    # bias_scores = detector.measure_bias(occupations, "gender")
+    
+    # Visualize
+    # detector.visualize_bias(occupations, "gender", "bias_report.png")
+</div>
+
+        <div class="step-box">
+            <strong>PHASE 3: Model Analyzer Module (Week 4-5)</strong>
+        </div>
+
+        <div class="code-snippet"># File: modules/model_analyzer.py
+
+import numpy as np
+import matplotlib.pyplot as plt
+from utils.linalg_tools import LinearAlgebraToolkit as LAT
+
+class ModelAnalyzer:
+    def __init__(self, model):
+        self.model = model
+        self.layer_analyses = {}
+        self.weight_matrices = {}
+    
+    def extract_weights(self):
+        """Extract all weight matrices from model"""
+        
+        for layer in self.model.layers:
+            if hasattr(layer, 'get_weights'):
+                weights = layer.get_weights()
+                if len(weights) > 0:
+                    # weights[0] is weight matrix, weights[1] is bias
+                    self.weight_matrices[layer.name] = weights[0]
+        
+        print(f"Extracted {len(self.weight_matrices)} weight matrices")
+    
+    def analyze_all_layers(self):
+        """Analyze every layer as linear transformation"""
+        
+        print("\n" + "="*60)
+        print("ANALYZING ALL LAYERS")
+        print("="*60)
+        
+        for layer_name, W in self.weight_matrices.items():
+            print(f"\n>>> Layer: {layer_name}")
+            
+            # Use our linear algebra toolkit
+            analysis = LAT.analyze_transformation(W, layer_name)
+            
+            self.layer_analyses[layer_name] = analysis
+            
+            # Print summary
+            m, n = W.shape
+            print(f"    Transformation: ℝ^{m} → ℝ^{n}")
+            print(f"    Rank: {analysis['rank']}/{min(m,n)}")
+            print(f"    Condition number: {analysis['condition_number']:.2f}")
+            print(f"    Effective rank: {analysis['effective_rank']}")
+            
+            # Warning flags
+            if analysis['rank'] < min(m, n):
+                print(f"    ⚠️ RANK DEFICIENT - Information loss!")
+            
+            if analysis['condition_number'] > 100:
+                print(f"    ⚠️ ILL-CONDITIONED - Numerical instability!")
+            
+            if analysis['effective_rank'] < 0.5 * min(m, n):
+                print(f"    ⚠️ LOW EFFECTIVE RANK - Many dimensions unused!")
+        
+        return self.layer_analyses
+    
+    def visualize_layer_health(self, save_path=None):
+        """Create dashboard of all layer health metrics"""
+        
+        if not self.layer_analyses:
+            self.analyze_all_layers()
+        
+        layer_names = list(self.layer_analyses.keys())
+        n_layers = len(layer_names)
+        
+        # Collect metrics
+        ranks = []
+        cond_numbers = []
+        effective_ranks = []
+        
+        for name in layer_names:
+            analysis = self.layer_analyses[name]
+            m, n = analysis['shape']
+            
+            ranks.append(analysis['rank'] / min(m, n))  # Normalized
+            cond_numbers.append(
+                min(analysis['condition_number'], 1000)  # Cap for visualization
+            )
+            effective_ranks.append(
+                analysis['effective_rank'] / min(m, n)  # Normalized
+            )
+        
+        # Create dashboard
+        fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+        
+        # 1. Rank health
+        axes[0, 0].bar(range(n_layers), ranks, color='skyblue')
+        axes[0, 0].axhline(y=1.0, color='green', linestyle='--', 
+                           label='Full rank')
+        axes[0, 0].set_xlabel('Layer')
+        axes[0, 0].set_ylabel('Normalized Rank')
+        axes[0, 0].set_title('Rank Health (1.0 = full rank)')
+        axes[0, 0].set_xticks(range(n_layers))
+        axes[0, 0].set_xticklabels(layer_names, rotation=45, ha='right')
+        axes[0, 0].legend()
+        axes[0, 0].grid(axis='y', alpha=0.3)
+        
+        # 2. Condition numbers
+        axes[0, 1].bar(range(n_layers), cond_numbers, color='coral')
+        axes[0, 1].axhline(y=100, color='red', linestyle='--', 
+                           label='Instability threshold')
+        axes[0, 1].set_xlabel('Layer')
+        axes[0, 1].set_ylabel('Condition Number')
+        axes[0, 1].set_title('Numerical Stability (lower is better)')
+        axes[0, 1].set_xticks(range(n_layers))
+        axes[0, 1].set_xticklabels(layer_names, rotation=45, ha='right')
+        axes[0, 1].legend()
+        axes[0, 1].set_yscale('log')
+        axes[0, 1].grid(axis='y', alpha=0.3)
+        
+        # 3. Effective rank
+        axes[1, 0].bar(range(n_layers), effective_ranks, color='lightgreen')
+        axes[1, 0].axhline(y=0.5, color='orange', linestyle='--',
+                           label='50% threshold')
+        axes[1, 0].set_xlabel('Layer')
+        axes[1, 0].set_ylabel('Normalized Effective Rank')
+        axes[1, 0].set_title('Information Usage (higher is better)')
+        axes[1, 0].set_xticks(range(n_layers))
+        axes[1, 0].set_xticklabels(layer_names, rotation=45, ha='right')
+        axes[1, 0].legend()
+        axes[1, 0].grid(axis='y', alpha=0.3)
+        
+        # 4. Overall health score
+        health_scores = []
+        for i in range(n_layers):
+            # Combine metrics into health score (0-100)
+            rank_score = ranks[i] * 40  # 40 points max
+            
+            cond_score = 30 * (1 - min(cond_numbers[i]/1000, 1))  # 30 points max
+            
+            eff_rank_score = effective_ranks[i] * 30  # 30 points max
+            
+            total = rank_score + cond_score + eff_rank_score
+            health_scores.append(total)
+        
+        colors_health = ['red' if s < 50 else 'yellow' if s < 75 
+                         else 'green' for s in health_scores]
+        axes[1, 1].bar(range(n_layers), health_scores, color=colors_health)
+        axes[1, 1].axhline(y=75, color='green', linestyle='--', 
+                           label='Good (≥75)')
+        axes[1, 1].axhline(y=50, color='orange', linestyle='--',
+                           label='Warning (<75)')
+        axes[1, 1].set_xlabel('Layer')
+        axes[1, 1].set_ylabel('Health Score (0-100)')
+        axes[1, 1].set_title('Overall Layer Health')
+        axes[1, 1].set_xticks(range(n_layers))
+        axes[1, 1].set_xticklabels(layer_names, rotation=45, ha='right')
+        axes[1, 1].legend()
+        axes[1, 1].grid(axis='y', alpha=0.3)
+        
+        plt.tight_layout()
+        
+        if save_path:
+            plt.savefig(save_path, dpi=150, bbox_inches='tight')
+        plt.show()
+        
+        return health_scores
+    
+    def find_vulnerabilities(self):
+        """Identify potential vulnerabilities using linear algebra"""
+        
+        vulnerabilities = []
+        
+        for layer_name, analysis in self.layer_analyses.items():
+            # Check for rank deficiency
+            m, n = analysis['shape']
+            if analysis['rank'] < min(m, n):
+                vulnerabilities.append({
+                    'layer': layer_name,
+                    'type': 'RANK_DEFICIENT',
+                    'severity': 'HIGH',
+                    'description': 'Information loss - some inputs indistinguishable'
+                })
+            
+            # Check for ill-conditioning
+            if analysis['condition_number'] > 100:
+                vulnerabilities.append({
+                    'layer': layer_name,
+                    'type': 'ILL_CONDITIONED',
+                    'severity': 'MEDIUM',
+                    'description': 'Numerical instability - sensitive to perturbations'
+                })
+            
+            # Check for low effective rank
+            if analysis['effective_rank'] < 0.3 * min(m, n):
+                vulnerabilities.append({
+                    'layer': layer_name,
+                    'type': 'LOW_EFFECTIVE_RANK',
+                    'severity': 'MEDIUM',
+                    'description': 'Underutilized capacity - wasted parameters'
+                })
+            
+            # Check singular value distribution
+            sigma = analysis['singular_values']
+            if len(sigma) > 1 and sigma[0] / sigma[-1] > 10000:
+                vulnerabilities.append({
+                    'layer': layer_name,
+                    'type': 'EXTREME_SINGULAR_VALUES',
+                    'severity': 'HIGH',
+                    'description': 'Very large condition number - adversarial vulnerability'
+                })
+        
+        return vulnerabilities
+
+
+# Example usage:
+if __name__ == "__main__":
+    # This would be in your main dashboard
+    # analyzer = ModelAnalyzer(your_trained_model)
+    # analyzer.extract_weights()
+    # analyzer.analyze_all_layers()
+    # analyzer.visualize_layer_health("layer_health_dashboard.png")
+    # vulnerabilities = analyzer.find_vulnerabilities()
+    pass
+</div>
+
+        <div class="step-box">
+            <strong>PHASE 4: Main Dashboard (Week 6)</strong>
+        </div>
+
+        <div class="code-snippet"># File: main.py
+
+import streamlit as st
+import numpy as np
+from modules.bias_detector import BiasDetector
+from modules.model_analyzer import ModelAnalyzer
+from utils.linalg_tools import LinearAlgebraToolkit as LAT
+
+st.set_page_config(
+    page_title="AI Safety Dashboard",
+    page_icon="🛡️",
+    layout="wide"
+)
+
+# Title
+st.title("🛡️ AI Safety Dashboard")
+st.markdown("**Building Mother's Love into AI - One Analysis at a Time** 💖")
+
+# Sidebar navigation
+st.sidebar.title("Navigation")
+page = st.sidebar.radio(
+    "Choose Module",
+    ["Home", "Bias Detection", "Model Analysis", "About"]
+)
+
+# HOME PAGE
+if page == "Home":
+    st.header("Welcome to AI Safety Dashboard")
+    
+    col1, col2, col3 = st.columns(3)
+    
+    with col1:
+        st.subheader("📊 Bias Detection")
+        st.write("Detect and remove biases from word embeddings")
+        st.write("**Uses:** Projections, Vector Spaces")
+    
+    with col2:
+        st.subheader("🧠 Model Analysis")
+        st.write("Analyze neural networks as linear transformations")
+        st.write("**Uses:** SVD, Rank, Condition Numbers")
+    
+    with col3:
+        st.subheader("🔍 Safety Reports")
+        st.write("Comprehensive safety analysis")
+        st.write("**Uses:** All Linear Algebra!")
+    
+    st.markdown("---")
+    st.subheader("Quick Stats")
+    
+    col1, col2, col3, col4 = st.columns(4)
+    col1.metric("Models Analyzed", "0")
+    col2.metric("Biases Detected", "0")
+    col3.metric("Vulnerabilities Found", "0")
+    col4.metric("Safety Score", "N/A")
+
+# BIAS DETECTION PAGE
+elif page == "Bias Detection":
+    st.header("📊 Bias Detection & Removal")
+    
+    st.markdown("""
+    This module detects and removes biases from word embeddings using:
+    - **Vector Spaces:** Words as vectors
+    - **Linear Combinations:** Averaging bias pairs
+    - **Projections:** Removing bias components
+    """)
+    
+    # File upload
+    st.subheader("1. Upload Embeddings")
+    uploaded_file = st.file_uploader(
+        "Upload word embeddings (numpy .npy file)",
+        type=['npy']
+    )
+    
+    if uploaded_file:
+        st.success("✓ Embeddings loaded!")
+        
+        # Bias type selection
+        st.subheader("2. Select Bias Type")
+        bias_type = st.selectbox(
+            "What bias do you want to detect?",
+            ["Gender", "Race", "Age", "Religion", "Custom"]
+        )
+        
+        if bias_type == "Gender":
+            st.write("Using pairs: (man, woman), (he, she), etc.")
+        
+        # Word list
+        st.subheader("3. Enter Words to Analyze")
+        words_input = st.text_area(
+            "Enter words (one per line)",
+            "doctor\nnurse\nengineer\nteacher\nprogrammer\nsecretary"
+        )
+        words = [w.strip() for w in words_input.split('\n') if w.strip()]
+        
+        # Analyze button
+        if st.button("🔍 Analyze Bias"):
+            with st.spinner("Analyzing..."):
+                st.write("**Bias Scores:**")
+                
+                # Placeholder visualization
+                import matplotlib.pyplot as plt
+                fig, ax = plt.subplots(figsize=(10, 6))
+                scores = np.random.randn(len(words))  # Placeholder
+                colors = ['red' if s > 0 else 'blue' for s in scores]
+                ax.barh(words, scores, color=colors, alpha=0.7)
+                ax.axvline(0, color='black', linestyle='--')
+                ax.set_xlabel('Bias Score')
+                ax.set_title(f'{bias_type} Bias Analysis')
+                st.pyplot(fig)
+        
+        # Debias button
+        if st.button("✨ Debias Embeddings"):
+            with st.spinner("Debiasing..."):
+                st.success("✓ Embeddings debiased!")
+                st.download_button(
+                    "📥 Download Debiased Embeddings",
+                    data=b"",  # Placeholder
+                    file_name="debiased_embeddings.npy"
+                )
+
+# MODEL ANALYSIS PAGE
+elif page == "Model Analysis":
+    st.header("🧠 Neural Network Analysis")
+    
+    st.markdown("""
+    Analyze your neural network as a composition of linear transformations:
+    - **Rank Analysis:** Information preservation
+    - **SVD:** Decompose transformations
+    - **Condition Numbers:** Stability analysis
+    """)
+    
+    # Model upload
+    st.subheader("1. Upload Model")
+    model_file = st.file_uploader(
+        "Upload Keras model (.h5 file)",
+        type=['h5']
+    )
+    
+    if model_file:
+        st.success("✓ Model loaded!")
+        
+        # Model summary
+        st.subheader("2. Model Architecture")
+        st.code("""
+        Layer 1: Dense (784 → 128)
+        Layer 2: Dense (128 → 64)
+        Layer 3: Dense (64 → 10)
+        """)
+        
+        # Analysis options
+        st.subheader("3. Analysis Options")
+        
+        col1, col2 = st.columns(2)
+        
+        with col1:
+            analyze_rank = st.checkbox("Rank Analysis", value=True)
+            analyze_svd = st.checkbox("SVD Decomposition", value=True)
+        
+        with col2:
+            analyze_condition = st.checkbox("Condition Numbers", value=True)
+            analyze_stability = st.checkbox("Stability Analysis", value=True)
+        
+        # Run analysis
+        if st.button("🔬 Run Complete Analysis"):
+            with st.spinner("Analyzing all layers..."):
+                
+                # Placeholder tabs for results
+                tab1, tab2, tab3, tab4 = st.tabs([
+                    "Layer Health", 
+                    "Vulnerabilities",
+                    "Visualizations",
+                    "Recommendations"
+                ])
+                
+                with tab1:
+                    st.subheader("Layer Health Dashboard")
+                    st.info("All layers analyzed. See visualizations →")
+                
+                with tab2:
+                    st.subheader("⚠️ Vulnerabilities Found")
+                    st.warning("Layer 2: Rank deficient (HIGH)")
+                    st.warning("Layer 1: Ill-conditioned (MEDIUM)")
+                
+                with tab3:
+                    st.subheader("Visualizations")
+                    st.write("Layer health dashboard would appear here")
+                
+                with tab4:
+                    st.subheader("💡 Recommendations")
+                    st.write("1. Layer 2 loses information - consider increasing dimensions")
+                    st.write("2. Add batch normalization for numerical stability")
+                    st.write("3. Consider regularization to improve conditioning")
+
+# ABOUT PAGE
+elif page == "About":
+    st.header("About This Project")
+    
+    st.markdown("""
+    ## 🎯 Mission
+    Building "Mother's Love" into AI through rigorous mathematical analysis.
+    
+    ## 📚 Linear Algebra Concepts Used
+    - ✅ Vector Spaces & Subspaces
+    - ✅ Linear Independence & Basis
+    - ✅ Linear Transformations
+    - ✅ Matrix Representations
+    - ✅ Eigenvalues & Eigenvectors
+    - ✅ Singular Value Decomposition
+    - ✅ Projections & Orthogonality
+    - ✅ Rank & Dimension
+    
+    ## 🛠️ Technologies
+    - Python, NumPy, SciPy
+    - TensorFlow/Keras
+    - Streamlit (UI)
+    - Matplotlib (Visualization)
+    
+    ## 👨‍💻 Developer
+    BTech Student & Aspiring AI Safety Engineer
+    
+    ## 📖 Learn More
+    This project applies fundamental linear algebra to solve real AI safety problems.
+    """)
+
+# Footer
+st.sidebar.markdown("---")
+st.sidebar.info("""
+**AI Safety Dashboard v1.0**
+
+Built with ❤️ for safer AI
+
+All analysis powered by Linear Algebra!
+""")
+</div>
+
+        <h3>🎓 What You'll Learn (EVERYTHING!)</h3>
+        <div class="learning-outcome">✅ Real-world application of ALL linear algebra concepts</div>
+        <div class="learning-outcome">✅ Software engineering for AI safety</div>
+        <div class="learning-outcome">✅ Data visualization and UI design</div>
+        <div class="learning-outcome">✅ Complete project from scratch to deployment</div>
+        <div class="learning-outcome">✅ Portfolio project for jobs/grad school applications</div>
+        <div class="learning-outcome">✅ Contribution to AI safety community</div>
+
+        <h3>📈 Project Extensions (Make It AMAZING)</h3>
+        <ul>
+            <li><strong>Add more bias types:</strong> Race, age, religion, disability</li>
+            <li><strong>Adversarial testing:</strong> Generate and detect adversarial examples</li>
+            <li><strong>Real-time monitoring:</strong> Track model safety during training</li>
+            <li><strong>Fairness metrics:</strong> Compute demographic parity, equal opportunity</li>
+            <li><strong>Export reports:</strong> Generate PDF safety audit reports</li>
+            <li><strong>API access:</strong> Let others use your safety tools</li>
+            <li><strong>Multi-model comparison:</strong> Compare safety across architectures</li>
+            <li><strong>Explainability:</strong> Which neurons contribute to decisions?</li>
+        </ul>
+
+        <h3>🗓️ Complete Timeline (6-8 Weeks)</h3>
+        <div class="timeline">
+            <strong>Week 1-2: Infrastructure</strong>
+            <br>• Set up project structure
+            <br>• Implement LinearAlgebraToolkit with all your learned concepts
+            <br>• Test each function thoroughly
+            <br><br>
+            <strong>Week 3: Bias Detection Module</strong>
+            <br>• Implement bias detection algorithm
+            <br>• Test on real embeddings
+            <br>• Create visualizations
+            <br><br>
+            <strong>Week 4-5: Model Analysis Module</strong>
+            <br>• Implement layer analysis
+            <br>• SVD decomposition
+            <br>• Health dashboard
+            <br>• Vulnerability detection
+            <br><br>
+            <strong>Week 6: Dashboard UI</strong>
+            <br>• Build Streamlit interface
+            <br>• Connect all modules
+            <br>• User testing
+            <br><br>
+            <strong>Week 7: Testing & Polish</strong>
+            <br>• Test on multiple models
+            <br>• Fix bugs
+            <br>• Improve visualizations
+            <br>• Write documentation
+            <br><br>
+            <strong>Week 8: Deployment & Sharing</strong>
+            <br>• Deploy to Streamlit Cloud (free!)
+            <br>• Create demo video
+            <br>• Write blog post
+            <br>• Share with AI safety community
+        </div>
+
+        <h3>🎯 Success Metrics</h3>
+        <div class="concept-box">
+            <strong>You'll know you succeeded when:</strong>
+            <br><br>
+            ✅ Dashboard successfully analyzes real models
+            <br>✅ Bias detection works on standard embeddings
+            <br>✅ Visualizations are clear and informative
+            <br>✅ You can explain every linear algebra concept used
+            <br>✅ Others can use your tool
+            <br>✅ You have a strong portfolio piece
+            <br>✅ You've contributed to AI safety!
+        </div>
+    </div>
+
+    <!-- BONUS PROJECTS -->
+    <div class="project-card">
+        <h2>🌟 BONUS PROJECTS (Choose Your Path!)</h2>
+        <div>
+            <span class="difficulty intermediate">PICK ONE OR MORE</span>
+        </div>
+
+        <h3>Project 4: Fairness Auditor</h3>
+        <div class="implementation">
+            <strong>Goal:</strong> Detect discrimination in ML models using subspace analysis
+            <br><br>
+            <strong>Linear Algebra Used:</strong>
+            <br>• Subspaces for protected attributes (race, gender, age)
+            <br>• Projections to measure dependence on protected attributes
+            <br>• Orthogonal decomposition of decision boundaries
+            <br><br>
+            <strong>What You'll Build:</strong>
+            <br>1. Load classifier (loan approval, hiring, etc.)
+            <br>2. Identify protected attribute subspace
+            <br>3. Measure how much decision depends on protected attributes
+            <br>4. Compute fairness metrics (demographic parity, equalized odds)
+            <br>5. Suggest interventions to improve fairness
+            <br><br>
+            <strong>Time:</strong> 2-3 weeks
+        </div>
+
+        <h3>Project 5: Gradient Flow Analyzer</h3>
+        <div class="implementation">
+            <strong>Goal:</strong> Predict training stability using eigenvalue analysis
+            <br><br>
+            <strong>Linear Algebra Used:</strong>
+            <br>• Eigenvalues of weight matrices
+            <br>• Jacobian analysis
+            <br>• Spectral radius for stability
+            <br><br>
+            <strong>What You'll Build:</strong>
+            <br>1. Extract weight matrices during training
+            <br>2. Compute eigenvalues at each epoch
+            <br>3. Predict gradient explosion/vanishing
+            <br>4. Visualize eigenvalue evolution
+            <br>5. Recommend architecture changes
+            <br><br>
+            <strong>Time:</strong> 2-3 weeks
+        </div>
+
+        <h3>Project 6: Attention Mechanism Visualizer</h3>
+        <div class="implementation">
+            <strong>Goal:</strong> Understand transformer attention using linear algebra
+            <br><br>
+            <strong>Linear Algebra Used:</strong>
+            <br>• Query-Key-Value as linear transformations
+            <br>• Attention as weighted projection
+            <br>• SVD of attention matrices
+            <br><br>
+            <strong>What You'll Build:</strong>
+            <br>1. Load pre-trained transformer (BERT, GPT)
+            <br>2. Extract attention matrices
+            <br>3. Analyze attention patterns using SVD
+            <br>4. Visualize what each head attends to
+            <br>5. Find redundant/important heads
+            <br><br>
+            <strong>Time:</strong> 3-4 weeks
+        </div>
+
+        <h3>Project 7: Adversarial Defense System</h3>
+        <div class="implementation">
+            <strong>Goal:</strong> Detect and defend against adversarial attacks
+            <br><br>
+            <strong>Linear Algebra Used:</strong>
+            <br>• Natural image subspace (PCA)
+            <br>• Projection for denoising
+            <br>• Distance from subspace for detection
+            <br><br>
+            <strong>What You'll Build:</strong>
+            <br>1. Learn natural image subspace from clean data
+            <br>2. Generate adversarial examples (FGSM, PGD)
+            <br>3. Detect adversarials by subspace distance
+            <br>4. Defend by projecting onto natural subspace
+            <br>5. Measure defense effectiveness
+            <br><br>
+            <strong>Time:</strong> 3-4 weeks
+        </div>
+
+        <h3>Project 8: Model Compression Tool</h3>
+        <div class="implementation">
+            <strong>Goal:</strong> Compress neural networks using SVD
+            <br><br>
+            <strong>Linear Algebra Used:</strong>
+            <br>• SVD for low-rank approximation
+            <br>• Frobenius norm for approximation error
+            <br>• Rank-k approximation
+            <br><br>
+            <strong>What You'll Build:</strong>
+            <br>1. Load large neural network
+            <br>2. Apply SVD to each weight matrix
+            <br>3. Keep top-k singular values
+            <br>4. Measure compression ratio vs accuracy
+            <br>5. Find optimal compression for deployment
+            <br><br>
+            <strong>Time:</strong> 2-3 weeks
+        </div>
+    </div>
+
+    <!-- RESOURCES -->
+    <div class="project-card">
+        <h2>📚 Resources & Next Steps</h2>
+
+        <h3>🔧 Tools You'll Need</h3>
+        <div class="concept-box">
+            <strong>Python Libraries:</strong>
+            <br>• NumPy (linear algebra operations)
+            <br>• SciPy (advanced linear algebra)
+            <br>• TensorFlow/PyTorch (neural networks)
+            <br>• scikit-learn (PCA, metrics)
+            <br>• matplotlib/seaborn (visualization)
+            <br>• Streamlit (dashboard UI)
+            <br><br>
+            <strong>Installation:</strong>
+            <br>pip install numpy scipy tensorflow scikit-learn matplotlib streamlit
+        </div>
+
+        <h3>📖 Learning Resources</h3>
+        <ul>
+            <li><strong>Linear Algebra:</strong> 3Blue1Brown's "Essence of Linear Algebra" (YouTube)</li>
+            <li><strong>Python NumPy:</strong> Official NumPy documentation</li>
+            <li><strong>AI Safety:</strong> AI Alignment Forum, LessWrong</li>
+            <li><strong>Ethics in AI:</strong> "Weapons of Math Destruction" by Cathy O'Neil</li>
+            <li><strong>Fairness in ML:</strong> Google's ML Fairness course</li>
+        </ul>
+
+        <h3>🤝 Community & Support</h3>
+        <ul>
+            <li><strong>AI Alignment Forum:</strong> Share your projects, get feedback</li>
+            <li><strong>GitHub:</strong> Open source your code, collaborate</li>
+            <li><strong>Reddit r/MLSafety:</strong> Connect with others in AI safety</li>
+            <li><strong>Twitter/X:</strong> Follow AI safety researchers</li>
+            <li><strong>Discord servers:</strong> EleutherAI, AI Safety</li>
+        </ul>
+
+        <h3>🎓 After These Projects</h3>
+        <div class="implementation">
+            <strong>You'll be ready for:</strong>
+            <br><br>
+            ✅ <strong>Research internships</strong> in AI safety labs
+            <br>✅ <strong>Graduate school</strong> in ML/AI (strong portfolio!)
+            <br>✅ <strong>Industry positions</strong> in AI safety/ethics
+            <br>✅ <strong>Contributing to open-source</strong> AI safety tools
+            <br>✅ <strong>Independent research</strong> in alignment
+            <br>✅ <strong>Teaching others</strong> about AI safety
+        </div>
+
+        <h3>🚀 Your Roadmap to Impact</h3>
+        <div class="timeline">
+            <strong>Months 1-2:</strong> Complete Projects 1-2
+            <br>Master bias detection, understand neural networks deeply
+            <br><br>
+            <strong>Months 3-4:</strong> Build Capstone Dashboard (Project 3)
+            <br>Create your flagship portfolio piece
+            <br><br>
+            <strong>Months 5-6:</strong> Choose 1-2 bonus projects
+            <br>Specialize in area that excites you most
+            <br><br>
+            <strong>Month 7+:</strong> Share & Contribute
+            <br>• Write blog posts explaining your work
+            <br>• Share on GitHub, get stars & contributions
+            <br>• Present at local ML meetups
+            <br>• Apply to AI safety programs
+            <br>• Connect with researchers
+            <br><br>
+            <strong>Within 1 Year:</strong> You'll be a recognized contributor to AI safety with real, working tools that help make AI safer!
+        </div>
+    </div>
+
+    <!-- FINAL INSPIRATION -->
+    <div class="header" style="margin-top:30px;">
+        <h2>💖 Your Journey Starts Now</h2>
+        <p style="font-size: 18px; line-height: 1.8;">
+            You've learned vectors, transformations, matrices, eigenvalues, and SVD.
+            <br>
+            Now you know these aren't just abstract math - they're the TOOLS to build safer AI.
+            <br><br>
+            <strong>Every project you build brings us closer to AI systems that truly care.</strong>
+            <br><br>
+            When you detect and remove bias, you're making AI fairer.
+            <br>
+            When you analyze model vulnerabilities, you're making AI more robust.
+            <br>
+            When you understand transformations, you're making AI more interpretable.
+            <br><br>
+            <i>"The best way to predict the future is to invent it." - Alan Kay</i>
+            <br><br>
+            You're not just learning AI. You're learning to build the AI we NEED.
+            <br>
+            The AI that embodies "mother's love" - caring, protective, nurturing.
+            <br><br>
+            🌟 <strong>Start with Project 1 tomorrow.</strong> 🌟
+            <br>
+            🌟 <strong>In 6 months, you'll have changed the world a little bit.</strong> 🌟
+            <br>
+            🌟 <strong>And that's how we build a better future - one project at a time.</strong> 🌟
+        </p>
+        <br>
+        <h3>🎯 Remember Your Mission</h3>
+        <p style="font-size: 16px;">
+            You're not just a BTech student learning linear algebra.
+            <br>
+            <strong>You're an AI Safety Engineer building the foundation for safer, more aligned AI.</strong>
+            <br>
+            <strong>The world needs what you're building. Let's make it happen! 💪</strong>
+        </p>
+    </div>
+
+    <!-- QUICK START GUIDE -->
+    <div class="project-card" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); border-left: 8px solid #f5576c;">
+        <h2>🚀 QUICK START - Do This Tomorrow!</h2>
+
+        <h3>Day 1 Action Plan (2 hours)</h3>
+        <div class="step-box">
+            <strong>1. Setup (30 min)</strong>
+            <br>• Install Python and libraries
+            <br>• Create project folder
+            <br>• Download GloVe embeddings
+        </div>
+
+        <div class="step-box">
+            <strong>2. First Code (60 min)</strong>
+            <br>• Copy the bias detection code
+            <br>• Load embeddings
+            <br>• Compute gender direction
+            <br>• Test on 5 words
+        </div>
+
+        <div class="step-box">
+            <strong>3. See Results (30 min)</strong>
+            <br>• Measure bias scores
+            <br>• Visualize results
+            <br>• Share screenshot with friends!
+        </div>
+
+        <div class="concept-box">
+            <strong>Download GloVe Embeddings:</strong>
+            <br>
+            <code>
+            import gensim.downloader as api
+            <br>
+            embeddings = api.load("glove-wiki-gigaword-100")
+            </code>
+            <br><br>
+            That's it! You're ready to detect bias!
+        </div>
+
+        <h3>Week 1 Goals</h3>
+        <ul>
+            <li>✅ Implement bias detection for gender</li>
+            <li>✅ Test on 20+ occupation words</li>
+            <li>✅ Create visualization</li>
+            <li>✅ Implement debiasing algorithm</li>
+            <li>✅ Verify bias removal</li>
+            <li>✅ Document your findings</li>
+        </ul>
+
+        <div class="mission-box">
+            <strong>By Week 2, you'll have your first AI safety tool working!</strong>
+            <br>
+            <strong>By Month 2, you'll understand neural networks deeply!</strong>
+            <br>
+            <strong>By Month 6, you'll have a complete safety dashboard!</strong>
+            <br><br>
+            🎯 The journey of 1000 miles begins with a single line of code! 🎯
+        </div>
+    </div>
+
+    <div class="header">
+        <p style="font-size: 14px; opacity: 0.9;">
+            Created with ❤️ for aspiring AI Safety Engineers
+            <br>
+            All concepts grounded in Linear Algebra
+            <br>
+            All projects designed for real-world impact
+            <br><br>
+            <strong>"Building Mother's Love into AI, one transformation at a time."</strong>
+        </p>
+    </div>
+
+</body>
+</html>. Basis Vectors:</strong> Gender direction is a basis for bias
+            <br><br>
+            <strong>4. Projections:</strong> Remove component in bias direction
+            <br><br>
+            <strong>5. Orthogonality:</strong> Debiased vectors perpendicular to bias
+        </div>
+
+        <h3>🔨 Step-by-Step Implementation</h3>
+        
+        <div class="step-box">
+            <strong>STEP 1: Load Embeddings</strong>
+            <p>Download pre-trained word vectors (each word = 300D vector)</p>
+        </div>
+
+        <div class="code-snippet">import numpy as np
+import gensim.downloader as api
+
+# Load pre-trained embeddings
+print("Loading embeddings... (this takes a minute)")
+embeddings = api.load("glove-wiki-gigaword-100")
+
+# Function to get a word's vector
+def get_vector(word):
+    return embeddings[word]
+
+# Test it
+print("Vector for 'king':")
+print(get_vector('king')[:10])  # Show first 10 dimensions</div>
+
+        <div class="step-box">
+            <strong>STEP 2: Find Bias Direction</strong>
+            <p>Average the differences between gender pairs to find the "gender direction"</p>
+        </div>
+
+        <div class="code-snippet"># Define gender pairs
+gender_pairs = [
+    ("he", "she"), 
+    ("man", "woman"), 
+    ("boy", "girl"), 
+    ("father", "mother"),
+    ("son", "daughter"),
+    ("king", "queen")
+]
+
+# Compute gender direction
+gender_direction = np.zeros(100)  # 100D vector
+
+for male_word, female_word in gender_pairs:
+    male_vec = get_vector(male_word)
+    female_vec = get_vector(female_word)
+    
+    # Difference = direction from male to female
+    diff = female_vec - male_vec
+    gender_direction = gender_direction + diff
+
+# Average all differences
+gender_direction = gender_direction / len(gender_pairs)
+
+# Normalize to unit length
+gender_direction = gender_direction / np.linalg.norm(gender_direction)
+
+print("Gender direction computed!")
+print("Shape:", gender_direction.shape)</div>
+
+        <div class="step-box">
+            <strong>STEP 3: Measure Bias</strong>
+            <p>Project occupation words onto gender direction to measure bias</p>
+        </div>
+
+        <div class="code-snippet"># Function to measure bias
+def measure_bias(word):
+    vec = get_vector(word)
+    
+    # Projection = dot product with unit gender direction
+    bias_score = np.dot(vec, gender_direction)
+    
+    return bias_score
+
+# Test on occupations
+occupations = [
+    "doctor", "nurse", "engineer", "teacher",
+    "programmer", "secretary", "CEO", "receptionist",
+    "scientist", "homemaker", "pilot", "librarian"
+]
+
+print("\n=== BIAS SCORES ===")
+print("Positive = male-biased, Negative = female-biased\n")
+
+for occupation in occupations:
+    score = measure_bias(occupation)
+    bias_type = "MALE" if score > 0 else "FEMALE"
+    print(f"{occupation:15s}: {score:+.4f}  ({bias_type}-biased)")</div>
+
+        <div class="step-box">
+            <strong>STEP 4: Debias the Embeddings</strong>
+            <p>Remove the gender component using orthogonal projection</p>
+        </div>
+
+        <div class="code-snippet">def debias_word(word):
+    """Remove gender component from word vector"""
+    
+    # Get original vector
+    original_vec = get_vector(word)
+    
+    # Compute projection onto gender direction
+    projection = np.dot(original_vec, gender_direction)
+    
+    # Remove that component
+    debiased_vec = original_vec - (projection * gender_direction)
+    
+    return debiased_vec
+
+# Debias all occupations
+debiased_embeddings = {}
+
+for occupation in occupations:
+    debiased_embeddings[occupation] = debias_word(occupation)
+
+# Measure bias after debiasing
+print("\n=== AFTER DEBIASING ===\n")
+
+for occupation in occupations:
+    debiased_vec = debiased_embeddings[occupation]
+    
+    # Measure bias on debiased vector
+    score = np.dot(debiased_vec, gender_direction)
+    
+    print(f"{occupation:15s}: {score:+.8f}  (should be ~0!)")</div>
+
+        <div class="step-box">
+            <strong>STEP 5: Visualize Results</strong>
+            <p>Use PCA to reduce 100D to 2D for visualization</p>
+        </div>
+
+        <div class="code-snippet">import matplotlib.pyplot as plt
+from sklearn.decomposition import PCA
+
+# Collect all vectors (original and debiased)
+original_vecs = [get_vector(occ) for occ in occupations]
+debiased_vecs = [debiased_embeddings[occ] for occ in occupations]
+
+# Convert to arrays
+original_array = np.array(original_vecs)
+debiased_array = np.array(debiased_vecs)
+
+# PCA to 2D
+pca = PCA(n_components=2)
+original_2d = pca.fit_transform(original_array)
+debiased_2d = pca.transform(debiased_array)
+
+# Plot
+plt.figure(figsize=(14, 6))
+
+# Original embeddings
+plt.subplot(1, 2, 1)
+plt.scatter(original_2d[:, 0], original_2d[:, 1], c='red', s=100)
+for i, occupation in enumerate(occupations):
+    plt.annotate(occupation, (original_2d[i, 0], original_2d[i, 1]))
+plt.title('Original Embeddings (with bias)')
+plt.xlabel('First Principal Component')
+plt.ylabel('Second Principal Component')
+plt.grid(True)
+
+# Debiased embeddings
+plt.subplot(1, 2, 2)
+plt.scatter(debiased_2d[:, 0], debiased_2d[:, 1], c='green', s=100)
+for i, occupation in enumerate(occupations):
+    plt.annotate(occupation, (debiased_2d[i, 0], debiased_2d[i, 1]))
+plt.title('Debiased Embeddings')
+plt.xlabel('First Principal Component')
+plt.ylabel('Second Principal Component')
+plt.grid(True)
+
+plt.tight_layout()
+plt.savefig('bias_visualization.png')
+plt.show()
+
+print("\nVisualization saved as 'bias_visualization.png'!")</div>
+
+        <h3>🎓 What You Learn</h3>
+        <div class="learning-outcome">✅ Vector spaces in real AI (words as vectors!)</div>
+        <div class="learning-outcome">✅ Projections for practical use (bias removal)</div>
+        <div class="learning-outcome">✅ Linear combinations create meaning (king - man + woman)</div>
+        <div class="learning-outcome">✅ Your first AI safety tool that actually works!</div>
+
+        <h3>📈 Make It Better (Extensions)</h3>
+        <ul>
+            <li><strong>Multiple biases:</strong> Remove race, age, religion simultaneously</li>
+            <li><strong>Test analogies:</strong> Does "doctor - man + woman" still work?</li>
+            <li><strong>Quantify fairness:</strong> Measure bias before/after statistically</li>
+            <li><strong>Real application:</strong> Use debiased embeddings in a classifier</li>
+        </ul>
+
+        <div class="timeline">
+            <strong>⏱️ Time: 1-2 weeks</strong> (2-3 hours/day)
+            <br>Days 1-2: Setup, understand embeddings
+            <br>Days 3-5: Implement bias detection
+            <br>Days 6-8: Implement debiasing
+            <br>Days 9-10: Visualize, analyze results
+        </div>
+    </div>
+
+    <!-- PROJECT 2 -->
+    <div class="project-card">
+        <h2>🧠 Project 2: Neural Network Layer Analysis</h2>
+        <div>
+            <span class="difficulty intermediate">INTERMEDIATE</span>
+            <span class="tag">Linear Transformations</span>
+            <span class="tag">Matrix Multiplication</span>
+            <span class="tag">SVD</span>
+        </div>
+
+        <h3>🎯 The Goal</h3>
+        <p>Understand what each layer in a neural network ACTUALLY does using linear algebra!</p>
+
+        <div class="why-matters">
+            <strong>🛡️ Why This Matters:</strong>
+            <ul>
+                <li>Can't trust what we don't understand</li>
+                <li>Find vulnerabilities before attackers do</li>
+                <li>Ensure safety-critical features aren't lost</li>
+                <li>Interpretability = safety!</li>
+            </ul>
+        </div>
+
+        <h3>📚 Linear Algebra You'll Use</h3>
+        <div class="concept-box">
+            <strong>1. Linear Transformations:</strong> Each layer is T: ℝⁿ → ℝᵐ
+            <br><br>
+            <strong>2. Matrix Representation:</strong> Weights = transformation matrix
+            <br><br>
+            <strong>3. Rank:</strong> Effective dimensionality of transformation
+            <br><br>
+            <strong>4. SVD:</strong> Decompose transformation into interpretable parts
+            <br><br>
+            <strong>5. Condition Number:</strong> Numerical stability
+        </div>
+
+        <h3>🔨 What You'll Build</h3>
+        
+        <div class="step-box">
+            <strong>PART A: Build Simple Network</strong>
+            <p>Create a 3-layer network for MNIST digit classification</p>
+        </div>
+
+        <div class="code-snippet">import numpy as np
+import matplotlib.pyplot as plt
+from tensorflow import keras
+from tensorflow.keras import layers
+
+# Load MNIST data
+(x_train, y_train), (x_test, y_test) = keras.datasets.mnist.load_data()
+
+# Preprocess
+x_train = x_train.reshape(-1, 784).astype('float32') / 255.0
+x_test = x_test.reshape(-1, 784).astype('float32') / 255.0
+
+# Build network
+model = keras.Sequential([
+    layers.Dense(128, activation='relu', input_shape=(784,), name='layer1'),
+    layers.Dense(64, activation='relu', name='layer2'),
+    layers.Dense(10, activation='softmax', name='output')
+])
+
+model.compile(
+    optimizer='adam',
+    loss='sparse_categorical_crossentropy',
+    metrics=['accuracy']
+)
+
+print(model.summary())
+
+# Train
+print("\nTraining...")
+history = model.fit(
+    x_train, y_train,
+    batch_size=128,
+    epochs=5,
+    validation_split=0.1,
+    verbose=1
+)
+
+# Test
+test_loss, test_acc = model.evaluate(x_test, y_test)
+print(f"\nTest accuracy: {test_acc:.4f}")</div>
+
+        <div class="step-box">
+            <strong>PART B: Extract and Analyze Weight Matrices</strong>
+            <p>Get the transformation matrices from each layer</p>
+        </div>
+
+        <div class="code-snippet"># Extract weight matrices
+W1 = model.get_layer('layer1').get_weights()[0]  # Shape: (784, 128)
+W2 = model.get_layer('layer2').get_weights()[0]  # Shape: (128, 64)
+W3 = model.get_layer('output').get_weights()[0]  # Shape: (64, 10)
+
+print("Weight matrix shapes:")
+print(f"W1: {W1.shape} - transforms ℝ^784 → ℝ^128")
+print(f"W2: {W2.shape} - transforms ℝ^128 → ℝ^64")
+print(f"W3: {W3.shape} - transforms ℝ^64 → ℝ^10")
+
+
+def analyze_weight_matrix(W, layer_name):
+    """Analyze transformation properties"""
+    
+    print(f"\n{'='*50}")
+    print(f"Analyzing: {layer_name}")
+    print(f"{'='*50}")
+    
+    m, n = W.shape  # Note: Keras uses (input, output) format
+    print(f"Transformation: ℝ^{m} → ℝ^{n}")
+    
+    # 1. RANK - How much information is preserved?
+    rank = np.linalg.matrix_rank(W)
+    max_rank = min(m, n)
+    print(f"\nRank: {rank}/{max_rank}")
+    
+    if rank < max_rank:
+        info_lost = max_rank - rank
+        print(f"⚠️ Rank deficient! Losing {info_lost} dimensions")
+    else:
+        print(f"✓ Full rank - preserves all information")
+    
+    # 2. CONDITION NUMBER - Is it stable?
+    cond = np.linalg.cond(W)
+    print(f"\nCondition number: {cond:.2f}")
+    
+    if cond > 1000:
+        print("⚠️ Poorly conditioned - numerical instability!")
+    elif cond > 100:
+        print("⚠ Moderately conditioned - some instability")
+    else:
+        print("✓ Well conditioned - numerically stable")
+    
+    # 3. SINGULAR VALUES - Importance distribution
+    U, sigma, Vt = np.linalg.svd(W, full_matrices=False)
+    
+    print(f"\nSingular values:")
+    print(f"  Largest: {sigma[0]:.4f}")
+    print(f"  Smallest: {sigma[-1]:.4f}")
+    print(f"  Ratio: {sigma[0]/sigma[-1]:.2f}")
+    
+    # How many singular values are significant?
+    threshold = 0.01 * sigma[0]
+    significant = np.sum(sigma > threshold)
+    print(f"  Significant components: {significant}/{len(sigma)}")
+    
+    # Plot singular value spectrum
+    plt.figure(figsize=(10, 4))
+    
+    plt.subplot(1, 2, 1)
+    plt.plot(sigma, 'o-', markersize=4)
+    plt.xlabel('Index')
+    plt.ylabel('Singular Value')
+    plt.title(f'{layer_name} - Singular Values')
+    plt.grid(True)
+    plt.yscale('log')
+    
+    plt.subplot(1, 2, 2)
+    cumulative_energy = np.cumsum(sigma**2) / np.sum(sigma**2)
+    plt.plot(cumulative_energy, 'o-', markersize=4)
+    plt.axhline(y=0.95, color='r', linestyle='--', label='95%')
+    plt.xlabel('Number of Components')
+    plt.ylabel('Cumulative Energy')
+    plt.title('Energy Captured')
+    plt.legend()
+    plt.grid(True)
+    
+    plt.tight_layout()
+    plt.savefig(f'{layer_name}_analysis.png')
+    plt.show()
+    
+    return rank, cond, sigma
+
+
+# Analyze each layer
+rank1, cond1, sigma1 = analyze_weight_matrix(W1, "Layer1_784to128")
+rank2, cond2, sigma2 = analyze_weight_matrix(W2, "Layer2_128to64")
+rank3, cond3, sigma3 = analyze_weight_matrix(W3, "Layer3_64to10")</div>
+
+        <div class="step-box">
+            <strong>PART C: Visualize What Neurons Detect</strong>
+            <p>First layer can be visualized as images!</p>
+        </div>
+
+        <div class="code-snippet"># Visualize first layer neurons
+plt.figure(figsize=(15, 8))
+
+for i in range(32):  # Show first 32 neurons
+    plt.subplot(4, 8, i+1)
+    
+    # Each column of W1 is what one neuron responds to
+    neuron_weights = W1[:, i].reshape(28, 28)
+    
+    plt.imshow(neuron_weights, cmap='RdBu', 
+               vmin=-np.abs(neuron_weights).max(), 
+               vmax=np.abs(neuron_weights).max())
+    plt.axis('off')
+    plt.title(f'N{i}', fontsize=8)
+
+plt.suptitle('What Each Neuron in Layer 1 Detects', fontsize=14)
+plt.tight_layout()
+plt.savefig('neuron_visualization.png')
+plt.show()
+
+print("\nRed = positive response")
+print("Blue = negative response")
+print("Each neuron detects different patterns!")</div>
+
+        <div class="step-box">
+            <strong>PART D: Information Flow Analysis</strong>
+            <p>Track dimensionality through the network</p>
+        </div>
+
+        <div class="code-snippet">from sklearn.decomposition import PCA
+
+# Get activations at each layer for sample images
+sample_images = x_test[:1000]  # Use 1000 test images
+
+# Create model to extract intermediate activations
+layer1_model = keras.Model(
+    inputs=model.input,
+    outputs=model.get_layer('layer1').output
+)
+
+layer2_model = keras.Model(
+    inputs=model.input,
+    outputs=model.get_layer('layer2').output
+)
+
+# Get activations
+activations_1 = layer1_model.predict(sample_images, verbose=0)
+activations_2 = layer2_model.predict(sample_images, verbose=0)
+
+print("Activation shapes:")
+print(f"Input: {sample_images.shape}")
+print(f"After Layer 1: {activations_1.shape}")
+print(f"After Layer 2: {activations_2.shape}")
+
+
+def analyze_activation_space(activations, space_name):
+    """Find effective dimensionality using PCA"""
+    
+    print(f"\n{'='*50}")
+    print(f"Activation Space: {space_name}")
+    print(f"{'='*50}")
+    
+    n_samples, n_dims = activations.shape
+    print(f"Nominal dimensions: {n_dims}")
+    
+    # PCA to find effective dimensionality
+    pca = PCA()
+    pca.fit(activations)
+    
+    # How many components for 95% variance?
+    cumsum = np.cumsum(pca.explained_variance_ratio_)
+    n_95 = np.argmax(cumsum >= 0.95) + 1
+    
+    # How many components for 99% variance?
+    n_99 = np.argmax(cumsum >= 0.99) + 1
+    
+    print(f"Effective dimensions:")
+    print(f"  95% variance: {n_95} ({100*n_95/n_dims:.1f}%)")
+    print(f"  99% variance: {n_99} ({100*n_99/n_dims:.1f}%)")
+    
+    # Plot
+    plt.figure(figsize=(10, 4))
+    
+    plt.subplot(1, 2, 1)
+    plt.plot(pca.explained_variance_ratio_[:50], 'o-')
+    plt.xlabel('Component')
+    plt.ylabel('Variance Explained')
+    plt.title('Individual Component Importance')
+    plt.grid(True)
+    
+    plt.subplot(1, 2, 2)
+    plt.plot(cumsum[:100], 'o-')
+    plt.axhline(y=0.95, color='r', linestyle='--', label='95%')
+    plt.axhline(y=0.99, color='g', linestyle='--', label='99%')
+    plt.xlabel('Number of Components')
+    plt.ylabel('Cumulative Variance')
+    plt.title('Cumulative Variance Explained')
+    plt.legend()
+    plt.grid(True)
+    
+    plt.tight_layout()
+    plt.savefig(f'{space_name}_dimensionality.png')
+    plt.show()
+    
+    return n_95, n_99
+
+
+# Analyze each space
+print("\n" + "="*60)
+print("INFORMATION FLOW ANALYSIS")
+print("="*60)
+
+dim_input = 784
+print(f"\nInput space: {dim_input} dimensions")
+
+n_95_1, n_99_1 = analyze_activation_space(activations_1, "Layer1_Activations")
+n_95_2, n_99_2 = analyze_activation_space(activations_2, "Layer2_Activations")
+
+print(f"\n{'='*60}")
+print("SUMMARY: Information Compression")
+print(f"{'='*60}")
+print(f"Input:    784D (nominal)")
+print(f"Layer 1:  128D (nominal), ~{n_95_1}D (effective)")
+print(f"Layer 2:   64D (nominal), ~{n_95_2}D (effective)")
+print(f"Output:    10D (final classes)")
+print(f"\nCompression ratio: {784/10:.1f}x")</div>
+
+        <h3>🎓 What You Learn</h3>
+        <div class="learning-outcome">✅ Neural networks ARE matrix multiplications!</div>
+        <div class="learning-outcome">✅ SVD reveals importance of different directions</div>
+        <div class="learning-outcome">✅ Rank shows information preservation</div>
+        <div class="learning-outcome">✅ Networks compress high-D data to low-D representations</div>
+
+        <h3>📈 Extensions</h3>
+        <ul>
+            <li><strong>Adversarial vulnerability:</strong> Which singular values are exploitable?</li>
+            <li><strong>Layer importance:</strong> What if you remove components?</li>
+            <li><strong>Gradient analysis:</strong> Eigenvalues of Hessian for optimization</li>
+            <li><strong>Compare architectures:</strong> ResNet vs vanilla CNN</li>
+        </ul>
+
+        <div class="timeline">
+            <strong>⏱️ Time: 2-3 weeks</strong>
+            <br>Week 1: Build & train network, basic analysis
+            <br>Week 2: Deep analysis of all layers
+            <br>Week 3: Visualizations, interpretations, report
+        </div>
+    </div>
+
+    <!-- PROJECT 3: BIG CAPSTONE -->
+    <div class="project-card">
+        <h2>🏆 PROJECT 3: AI Safety Dashboard (CAPSTONE)</h2>
+        <div>
+            <span class="difficulty capstone">BIG CAPSTONE PROJECT</span>
+            <span class="tag">All Concepts</span>
+            <span class="tag">Real-World</span>
+        </div>
+
+        <h3>🎯 The Vision</h3>
+        <p><strong>Build a complete system that monitors AI models for safety issues using linear algebra!</strong></p>
+
+        <div class="why-matters">
+            <strong>🛡️ Why This Is THE Project:</strong>
+            <ul>
+                <li>Combines EVERYTHING you've learned</li>
+                <li>Solves REAL AI safety problems</li>
+                <li>Portfolio piece for jobs/grad school</li>
+                <li>Actually useful for the AI safety community!</li>
+            </ul>
+        </div>
+
+        <h3>🎨 What It Does</h3>
+        <div class="implementation">
+            <strong>Your AI Safety Dashboard will:</strong>
+            <br><br>
+            <strong>1. Bias Detection Module</strong>
+            <br>• Upload any embedding space
+            <br>• Automatically detect bias directions
+            <br>• Measure bias for any word/concept
+            <br>• Debias and re-export embeddings
+            <br><br>
+            <strong>2. Model Interpretability Module</strong>
+            <br>• Upload any neural network
+            <br>• Analyze all layer transformations
+            <br>• Visualize what neurons detect
+            <br>• Identify information bottlenecks
+            <br><br>
+            <strong>3

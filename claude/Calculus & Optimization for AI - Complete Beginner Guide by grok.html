@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculus & Optimization for AI - Complete Beginner Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .content { padding: 40px; }
+        .section {
+            margin-bottom: 40px;
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        .section-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            cursor: pointer;
+        }
+        .section-content {
+            padding: 30px;
+            display: none;
+        }
+        .section-content.active { display: block; }
+        .box {
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        .concept { background: #f8f9fa; border-left: 5px solid #667eea; }
+        .why { background: #fff3cd; border-left: 5px solid #ffc107; }
+        .code {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        .project { background: #d1f2eb; border-left: 5px solid #1abc9c; }
+        .important { background: #ffebee; border-left: 4px solid #f44336; }
+        .visual { background: #e3f2fd; border-left: 5px solid #2196F3; }
+        .practice { background: #fce4ec; border-left: 5px solid #e91e63; }
+        h4 { margin-bottom: 15px; color: #667eea; }
+        .formula {
+            background: #f0f0f0;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            font-size: 1.1em;
+        }
+        ul, ol { margin-left: 25px; margin-top: 10px; }
+        li { margin: 8px 0; }
+        .daily-routine {
+            background: #f5f5f5;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        .time-block {
+            display: flex;
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+        }
+        .time {
+            font-weight: bold;
+            color: #667eea;
+            min-width: 150px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📈 Calculus & Optimization for AI</h1>
+            <p>Complete Beginner's Guide - From Zero to Hero in 8 Weeks</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Every concept explained simply with code & AI applications</p>
+        </div>
+        
+        <div class="content">
+            <div class="box important">
+                <h4>🎯 Before You Start - Understanding Why Calculus & Optimization Matter</h4>
+                <p><strong>The Truth About AI:</strong> All training in Machine Learning and Deep Learning relies on CALCULUS & OPTIMIZATION!</p>
+                <ul>
+                    <li>Neural networks training = Gradient descent</li>
+                    <li>Backpropagation = Chain rule in action</li>
+                    <li>Loss minimization = Optimization problems</li>
+                    <li>Hyperparameter tuning = Understanding learning rates and convergence</li>
+                    <li>Advanced models = Convexity and constraints</li>
+                </ul>
+                <p><strong>Master calculus & optimization = Master how AI learns!</strong></p>
+            </div>
+
+            <!-- WEEK 1: DERIVATIVES BASICS -->
+            <div class="section">
+                <div class="section-header" onclick="toggle('week1')">
+                    <h2>Week 1: Derivatives Basics (Days 1-7)</h2>
+                </div>
+                <div class="section-content" id="week1">
+                    
+                    <div class="daily-routine">
+                        <h3>📋 Daily Schedule (Week 1)</h3>
+                        <div class="time-block">
+                            <span class="time">Morning (1 hour)</span>
+                            <span class="task">Watch 3Blue1Brown video (15 min) + Take notes (45 min)</span>
+                        </div>
+                        <div class="time-block">
+                            <span class="time">Evening (1.5 hours)</span>
+                            <span class="task">Code examples in Python (1 hour) + Practice problems (30 min)</span>
+                        </div>
+                        <div class="time-block">
+                            <span class="time">Night (30 min)</span>
+                            <span class="task">Review + Connect to AI applications</span>
+                        </div>
+                    </div>
+
+                    <div class="box concept">
+                        <h4>Day 1-3: Single-Variable Derivatives (Added Foundation)</h4>
+                        <p><strong>Simple Answer:</strong> Rate of change of a function!</p>
+                        <p>Example: f(x) = x², f'(x) = 2x</p>
+                        <div class="formula">f'(x) = lim_{h→0} [f(x+h) - f(x)] / h</div>
+                        <p><strong>Why Add This:</strong> Builds base for multivariable calculus.</p>
+                    </div>
+                    
+                    <div class="box concept">
+                        <h4>Day 4-5: Partial Derivatives ∂f/∂x</h4>
+                        <p><strong>Definition:</strong> Derivative with respect to one variable, holding others constant.</p>
+                        <div class="formula">For f(x,y) = x² + 3xy, ∂f/∂x = 2x + 3y</div>
+                    </div>
+                    
+                    <div class="box concept">
+                        <h4>Day 6-7: Gradient Vector ∇f</h4>
+                        <p><strong>Definition:</strong> Vector of all partial derivatives.</p>
+                        <div class="formula">∇f = [∂f/∂x, ∂f/∂y, ...]</div>
+                        <p><strong>Meaning:</strong> Direction of steepest ascent.</p>
+                    </div>
+                    
+                    <div class="box why">
+                        <h4>🤔 Why Derivatives Matter for AI</h4>
+                        <ul>
+                            <li><strong>Gradients:</strong> Tell how to adjust weights to minimize loss.</li>
+                            <li><strong>Backpropagation:</strong> Computes gradients efficiently.</li>
+                            <li><strong>Optimization:</strong> Gradients guide descent algorithms.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box code">
+                        <h4>💻 Code: Computing Gradients with SymPy</h4>
+                        <pre>
+import sympy as sp
+
+x, y = sp.symbols('x y')
+f = x**2 + 3*x*y
+
+# Partial derivatives
+partial_x = sp.diff(f, x)
+partial_y = sp.diff(f, y)
+print("∂f/∂x:", partial_x)  # 2x + 3y
+print("∂f/∂y:", partial_y)  # 3x
+
+# Gradient vector
+gradient = [partial_x, partial_y]
+print("Gradient:", gradient)
+                        </pre>
+                    </div>
+                    
+                    <div class="box project">
+                        <h4>🚀 Week 1 Project: Visualize Gradient Fields</h4>
+                        <p><strong>Build:</strong> Plot function and its gradient using Matplotlib.</p>
+                        <p><strong>Steps:</strong></p>
+                        <ol>
+                            <li>Define multivariable function.</li>
+                            <li>Compute partials numerically.</li>
+                            <li>Plot surface and quiver for gradients.</li>
+                        </ol>
+                        <p><strong>Time:</strong> 2-3 hours</p>
+                    </div>
+                    
+                    <div class="box practice">
+                        <h4>📝 Week 1 Practice Problems</h4>
+                        <ol>
+                            <li>Compute ∂f/∂x for f(x,y) = sin(x) + y²</li>
+                            <li>Find gradient of f(x,y,z) = xyz</li>
+                            <li>Code: Numerical derivative approximation</li>
+                        </ol>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- WEEK 2: ADVANCED DERIVATIVES -->
+            <div class="section">
+                <div class="section-header" onclick="toggle('week2')">
+                    <h2>Week 2: Advanced Derivatives (Days 8-14)</h2>
+                </div>
+                <div class="section-content" id="week2">
+                    
+                    <div class="box concept">
+                        <h4>Directional Derivatives</h4>
+                        <p><strong>Definition:</strong> Rate of change in a specific direction.</p>
+                        <div class="formula">D_u f = ∇f · u (dot product with unit vector u)</div>
+                    </div>
+                    
+                    <div class="box concept">
+                        <h4>Chain Rule for Multiple Variables</h4>
+                        <p><strong>Rule:</strong> For composed functions, multiply derivatives.</p>
+                        <div class="formula">dz/dx = dz/dy * dy/dx</div>
+                        <p><strong>Multivariable:</strong> Use Jacobians for vectors.</p>
+                    </div>
+                    
+                    <div class="box why">
+                        <h4>🔥 Why Chain Rule is CRITICAL</h4>
+                        <ul>
+                            <li><strong>Backpropagation:</strong> Computes gradients layer by layer!</li>
+                            <li><strong>Neural Nets:</strong> Propagates errors backward.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box concept">
+                        <h4>Hessian Matrix</h4>
+                        <p><strong>Definition:</strong> Matrix of second partial derivatives.</p>
+                        <div class="formula">H = [[∂²f/∂x², ∂²f/∂x∂y], [∂²f/∂y∂x, ∂²f/∂y²]]</div>
+                        <p><strong>Use:</strong> Determines concavity (min/max/saddle).</p>
+                    </div>
+                    
+                    <div class="box code">
+                        <h4>💻 Code: Hessian with SymPy</h4>
+                        <pre>
+x, y = sp.symbols('x y')
+f = x**2 + y**2
+
+hessian = sp.hessian(f, (x, y))
+print("Hessian:")
+print(hessian)
+                        </pre>
+                    </div>
+                    
+                    <div class="box project">
+                        <h4>🚀 Week 2 Project: Implement Chain Rule Numerically</h4>
+                        <p><strong>Build:</strong> Compose functions and compute derivatives.</p>
+                        <p><strong>Steps:</strong></p>
+                        <ol>
+                            <li>Define nested functions.</li>
+                            <li>Compute chain rule manually vs auto-diff.</li>
+                            <li>Visualize error propagation.</li>
+                        </ol>
+                        <p><strong>Time:</strong> 3-4 hours</p>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- WEEK 3: OPTIMIZATION BASICS -->
+            <div class="section">
+                <div class="section-header" onclick="toggle('week3')">
+                    <h2>Week 3: Optimization Basics (Days 15-21)</h2>
+                </div>
+                <div class="section-content" id="week3">
+                    
+                    <div class="box concept">
+                        <h4>Finding Minima/Maxima of Functions</h4>
+                        <p><strong>Method:</strong> Set gradient to zero, check Hessian.</p>
+                        <div class="formula">Critical points: ∇f = 0</div>
+                    </div>
+                    
+                    <div class="box concept">
+                        <h4>Gradient Descent Algorithm</h4>
+                        <p><strong>Derivation:</strong> Update: x_{new} = x - η ∇f(x)</p>
+                        <p><strong>η:</strong> Learning rate.</p>
+                    </div>
+                    
+                    <div class="box concept">
+                        <h4>Stochastic Gradient Descent (SGD)</h4>
+                        <p><strong>Difference:</strong> Use mini-batches instead of full data.</p>
+                    </div>
+                    
+                    <div class="box why">
+                        <h4>🤔 Why Learning Rate is Important</h4>
+                        <ul>
+                            <li>Too high: Overshoot minima.</li>
+                            <li>Too low: Slow convergence.</li>
+                            <li>In AI: Affects training stability.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box code">
+                        <h4>💻 Code: Simple Gradient Descent</h4>
+                        <pre>
+import numpy as np
+
+def f(x):
+    return x**2
+
+def grad_f(x):
+    return 2*x
+
+x = 10.0
+eta = 0.1
+for _ in range(20):
+    x -= eta * grad_f(x)
+print("Minimum at:", x)
+                        </pre>
+                    </div>
+                    
+                    <div class="box project">
+                        <h4>🚀 Week 3 Project: GD vs SGD Comparison</h4>
+                        <p><strong>Build:</strong> Optimize quadratic function with both.</p>
+                        <p><strong>Steps:</strong></p>
+                        <ol>
+                            <li>Generate noisy data.</li>
+                            <li>Implement GD and SGD.</li>
+                            <li>Plot convergence curves.</li>
+                        </ol>
+                        <p><strong>Time:</strong> 4 hours</p>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- WEEK 4: ADVANCED OPTIMIZATION -->
+            <div class="section">
+                <div class="section-header" onclick="toggle('week4')">
+                    <h2>Week 4: Advanced Optimization (Days 22-28)</h2>
+                </div>
+                <div class="section-content" id="week4">
+                    
+                    <div class="box concept">
+                        <h4>Convex vs Non-Convex Optimization</h4>
+                        <p><strong>Convex:</strong> Any local min is global.</p>
+                        <p><strong>Non-Convex:</strong> Multiple minima (common in DL).</p>
+                    </div>
+                    
+                    <div class="box concept">
+                        <h4>Local Minima vs Global Minima</h4>
+                        <p><strong>Issue:</strong> GD can get stuck in local mins.</p>
+                    </div>
+                    
+                    <div class="box concept">
+                        <h4>Lagrange Multipliers</h4>
+                        <p><strong>Use:</strong> Optimize with constraints.</p>
+                        <div class="formula">∇f = λ ∇g (for constraint g=0)</div>
+                    </div>
+                    
+                    <div class="box why">
+                        <h4>🔥 Why in AI</h4>
+                        <ul>
+                            <li>Convex: Easier training (e.g., linear regression).</li>
+                            <li>Constraints: Regularization terms.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box code">
+                        <h4>💻 Code: Constrained Optimization</h4>
+                        <pre>
+from scipy.optimize import minimize
+import numpy as np
+
+def objective(x):
+    return x[0]**2 + x[1]**2
+
+def constraint(x):
+    return x[0] + x[1] - 1
+
+res = minimize(objective, [0.5, 0.5], constraints={'type': 'eq', 'fun': constraint})
+print("Minimum:", res.x)
+                        </pre>
+                    </div>
+                    
+                    <div class="box project">
+                        <h4>🚀 Week 4 Project: Constrained Portfolio Optimization</h4>
+                        <p><strong>Build:</strong> Optimize asset allocation with constraints.</p>
+                        <p><strong>Steps:</strong></p>
+                        <ol>
+                            <li>Define returns and risks.</li>
+                            <li>Use Lagrange or scipy.</li>
+                            <li>Visualize efficient frontier.</li>
+                        </ol>
+                        <p><strong>Time:</strong> 5 hours</p>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- WEEK 5: OPTIMIZATION IN NEURAL NETWORKS -->
+            <div class="section">
+                <div class="section-header" onclick="toggle('week5')">
+                    <h2>Week 5: Optimization in Neural Networks (Days 29-35)</h2>
+                </div>
+                <div class="section-content" id="week5">
+                    
+                    <div class="box concept">
+                        <h4>How Neural Networks Compute Gradients (Backpropagation Math)</h4>
+                        <p><strong>Process:</strong> Forward pass, then backward using chain rule.</p>
+                    </div>
+                    
+                    <div class="box concept">
+                        <h4>Why We Need Chain Rule</h4>
+                        <p><strong>Reason:</strong> To propagate gradients through layers.</p>
+                    </div>
+                    
+                    <div class="box concept">
+                        <h4>Loss Functions and Their Gradients</h4>
+                        <p><strong>Examples:</strong> MSE: ∇L = 2(y_pred - y)/n</p>
+                        <p>Cross-Entropy: ∇L = -y / y_pred + (1-y)/(1-y_pred)</p>
+                    </div>
+                    
+                    <div class="box why">
+                        <h4>🤔 Applications</h4>
+                        <ul>
+                            <li>Training: Adjust weights via gradients.</li>
+                            <li>Debugging: Understand vanishing/exploding gradients.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box code">
+                        <h4>💻 Code: Simple Backprop</h4>
+                        <pre>
+import numpy as np
+
+# Forward
+x = np.array([1.0])
+w1 = 0.5
+z = w1 * x
+y_pred = 1 / (1 + np.exp(-z))  # sigmoid
+
+# Loss
+y_true = 1.0
+loss = -y_true * np.log(y_pred)
+
+# Backward
+dL_dy = -y_true / y_pred
+dy_dz = y_pred * (1 - y_pred)
+dL_dz = dL_dy * dy_dz
+dL_dw1 = dL_dz * x
+
+print("Gradient w.r.t w1:", dL_dw1)
+                        </pre>
+                    </div>
+                    
+                    <div class="box project">
+                        <h4>🚀 Week 5 Project: Backprop from Scratch</h4>
+                        <p><strong>Build:</strong> 2-layer NN with manual backprop.</p>
+                        <p><strong>Steps:</strong></p>
+                        <ol>
+                            <li>Forward pass.</li>
+                            <li>Compute loss gradient.</li>
+                            <li>Backpropagate.</li>
+                            <li>Update weights.</li>
+                        </ol>
+                        <p><strong>Time:</strong> 6 hours</p>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- WEEK 6: ADVANCED OPTIMIZERS -->
+            <div class="section">
+                <div class="section-header" onclick="toggle('week6')">
+                    <h2>Week 6: Advanced Optimizers (Days 36-42)</h2>
+                </div>
+                <div class="section-content" id="week6">
+                    
+                    <div class="box concept">
+                        <h4>Different Optimization Algorithms</h4>
+                        <p><strong>SGD:</strong> Basic stochastic update.</p>
+                        <p><strong>RMSprop:</strong> Adaptive learning rate per parameter.</p>
+                        <p><strong>Adam:</strong> Momentum + RMSprop.</p>
+                    </div>
+                    
+                    <div class="box why">
+                        <h4>🤔 Why Advanced Optimizers</h4>
+                        <ul>
+                            <li>Faster convergence.</li>
+                            <li>Handle non-stationary objectives.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box code">
+                        <h4>💻 Code: Implement Adam</h4>
+                        <pre>
+def adam_update(grad, m, v, t, lr=0.001, beta1=0.9, beta2=0.999, eps=1e-8):
+    m = beta1 * m + (1 - beta1) * grad
+    v = beta2 * v + (1 - beta2) * grad**2
+    m_hat = m / (1 - beta1**t)
+    v_hat = v / (1 - beta2**t)
+    return lr * m_hat / (np.sqrt(v_hat) + eps), m, v
+                        </pre>
+                    </div>
+                    
+                    <div class="box project">
+                        <h4>🚀 Week 6 Project: Compare Optimizers on Toy Problem</h4>
+                        <p><strong>Build:</strong> Train simple model with SGD, Adam, RMSprop.</p>
+                        <p><strong>Steps:</strong></p>
+                        <ol>
+                            <li>Define loss landscape.</li>
+                            <li>Implement each optimizer.</li>
+                            <li>Plot trajectories.</li>
+                        </ol>
+                        <p><strong>Time:</strong> 5 hours</p>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- WEEK 7: ADDITIONAL TOPICS & PROJECTS -->
+            <div class="section">
+                <div class="section-header" onclick="toggle('week7')">
+                    <h2>Week 7: Additional Topics & Projects (Days 43-49)</h2>
+                </div>
+                <div class="section-content" id="week7">
+                    
+                    <div class="box concept">
+                        <h4>Added: Newton's Method</h4>
+                        <p><strong>Use:</strong> Second-order optimization with Hessian.</p>
+                        <div class="formula">x_new = x - H^{-1} ∇f</div>
+                    </div>
+                    
+                    <div class="box concept">
+                        <h4>Added: Batch Normalization Math</h4>
+                        <p><strong>Why:</strong> Stabilizes gradients in deep nets.</p>
+                    </div>
+                    
+                    <div class="box why">
+                        <h4>🤔 Connections to AI</h4>
+                        <ul>
+                            <li>Newton: Faster but expensive for large nets.</li>
+                            <li>Batch Norm: Reduces internal covariate shift.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box project">
+                        <h4>🚀 Week 7 Project: Optimize Non-Convex Function</h4>
+                        <p><strong>Build:</strong> Use multiple starts to find global min.</p>
+                        <p><strong>Time:</strong> 4 hours</p>
+                    </div>
+                    
+                    <div class="box project">
+                        <h4>🚀 Extra Project: Implement Lagrange for SVM-like</h4>
+                        <p><strong>Build:</strong> Simple constrained classifier.</p>
+                        <p><strong>Time:</strong> 3 hours</p>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- WEEK 8: REVIEW & FINAL PROJECT -->
+            <div class="section">
+                <div class="section-header" onclick="toggle('week8')">
+                    <h2>Week 8: Review & Final Project (Days 50-56)</h2>
+                </div>
+                <div class="section-content" id="week8">
+                    
+                    <div class="box important">
+                        <h4>🎯 Week 8 Goals</h4>
+                        <ul>
+                            <li>Review all concepts.</li>
+                            <li>Connect to AI training.</li>
+                            <li>Complete major project.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box project">
+                        <h4>🚀 Final Project: Neural Network with Custom Optimizer</h4>
+                        <p><strong>Goal:</strong> Build NN from scratch with backprop and Adam.</p>
+                        <p><strong>Steps:</strong></p>
+                        <ol>
+                            <li>Implement layers with forward/backward.</li>
+                            <li>Use chain rule for gradients.</li>
+                            <li>Train on MNIST-like data.</li>
+                            <li>Compare with SGD.</li>
+                        </ol>
+                        <p><strong>Time:</strong> 8-10 hours</p>
+                    </div>
+                    
+                    <div class="box code">
+                        <h4>💻 Starter Code for NN</h4>
+                        <pre>
+import numpy as np
+
+class Layer:
+    def __init__(self, in_size, out_size):
+        self.W = np.random.randn(in_size, out_size)
+        self.b = np.zeros(out_size)
+    
+    def forward(self, x):
+        self.x = x
+        return x @ self.W + self.b
+    
+    def backward(self, d_out):
+        d_x = d_out @ self.W.T
+        self.d_W = self.x.T @ d_out
+        self.d_b = np.sum(d_out, axis=0)
+        return d_x
+
+# Add loss, optimizer, training loop...
+                        </pre>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- LEARNING STRATEGY -->
+            <div class="section">
+                <div class="section-header" onclick="toggle('strategy')">
+                    <h2>📚 Your Daily Learning Strategy</h2>
+                </div>
+                <div class="section-content" id="strategy">
+                    
+                    <div class="box concept">
+                        <h4>📅 Daily Routine (2.5 hours)</h4>
+                        
+                        <p><strong>Morning (1 hour):</strong></p>
+                        <ul>
+                            <li>Watch video (15 min)</li>
+                            <li>Notes & derivations (45 min)</li>
+                        </ul>
+                        
+                        <p><strong>Evening (1 hour):</strong></p>
+                        <ul>
+                            <li>Code math concepts.</li>
+                        </ul>
+                        
+                        <p><strong>Night (30 min):</strong></p>
+                        <ul>
+                            <li>Practice problems.</li>
+                        </ul>
+                        
+                        <p><strong>Weekend:</strong> Projects.</p>
+                    </div>
+                    
+                    <div class="box why">
+                        <h4>🎯 Best Resources</h4>
+                        
+                        <p><strong>1. 3Blue1Brown - Essence of Calculus</strong></p>
+                        
+                        <p><strong>2. Khan Academy Calculus</strong></p>
+                        
+                        <p><strong>3. MIT OCW 18.01/18.02</strong></p>
+                        
+                        <p><strong>4. Book: "Convex Optimization" - Boyd</strong></p>
+                    </div>
+                    
+                    <div class="box important">
+                        <h4>💡 Success Tips</h4>
+                        <ul>
+                            <li>Derive everything by hand.</li>
+                            <li>Use SymPy for verification.</li>
+                            <li>Visualize with plots.</li>
+                            <li>Connect to PyTorch/TF autograd.</li>
+                        </ul>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="box important" style="margin-top: 40px;">
+                <h4>🎯 You're Ready!</h4>
+                <p>Now tackle ML algorithms!</p>
+            </div>
+
+        </div>
+    </div>
+    
+    <script>
+        function toggle(id) {
+            const content = document.getElementById(id);
+            content.classList.toggle('active');
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('week1').classList.add('active');
+        });
+    </script>
+</body>
+</html>

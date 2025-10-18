@@ -1,0 +1,2252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Safety Engineer - 4 Year Complete Roadmap</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .mission {
+            background: #f8f9fa;
+            padding: 30px;
+            margin: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .mission h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .year-section {
+            margin-bottom: 50px;
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .year-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .year-header:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+        
+        .year-content {
+            padding: 30px;
+            display: none;
+        }
+        
+        .year-content.active {
+            display: block;
+        }
+        
+        .month-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .month-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .week-plan {
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #764ba2;
+        }
+        
+        .daily-schedule {
+            background: #fff;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .time-block {
+            display: flex;
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        .time {
+            font-weight: bold;
+            color: #667eea;
+            min-width: 150px;
+        }
+        
+        .task {
+            flex: 1;
+        }
+        
+        .resources {
+            background: #e3f2fd;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid #2196F3;
+        }
+        
+        .resources h4 {
+            color: #1976D2;
+            margin-bottom: 10px;
+        }
+        
+        .resources ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .resources li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .resources li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #2196F3;
+            font-weight: bold;
+        }
+        
+        .milestone {
+            background: #fff3cd;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid #ffc107;
+        }
+        
+        .milestone h4 {
+            color: #f57c00;
+            margin-bottom: 10px;
+        }
+        
+        .project {
+            background: #d1f2eb;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid #1abc9c;
+        }
+        
+        .project h4 {
+            color: #16a085;
+            margin-bottom: 10px;
+        }
+        
+        .tips {
+            background: #fce4ec;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid #e91e63;
+        }
+        
+        .tips h4 {
+            color: #c2185b;
+            margin-bottom: 10px;
+        }
+        
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .checklist li {
+            padding: 10px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .checklist li:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .checklist li:before {
+            content: "☐ ";
+            color: #667eea;
+            font-size: 1.2em;
+            margin-right: 10px;
+        }
+        
+        .toggle-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .important {
+            background: #ffebee;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid #f44336;
+        }
+        
+        .important strong {
+            color: #c62828;
+        }
+        
+        .toc {
+            background: #f8f9fa;
+            padding: 30px;
+            margin: 20px;
+            border-radius: 10px;
+        }
+        
+        .toc h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        
+        .toc ul {
+            list-style: none;
+        }
+        
+        .toc a {
+            color: #764ba2;
+            text-decoration: none;
+            padding: 8px 0;
+            display: block;
+        }
+        
+        .toc a:hover {
+            color: #667eea;
+            padding-left: 10px;
+            transition: all 0.3s;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .toggle-btn {
+                display: none;
+            }
+            .year-content {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 AI Safety Engineer Roadmap</h1>
+            <p>Your Complete 4-Year Journey to Building "Mother's Love into AI"</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Created with ❤️ by Claude for a Dedicated Student</p>
+        </div>
+        
+        <div class="mission">
+            <h2>🎯 Your Mission</h2>
+            <p><strong>Goal:</strong> Become an AI Safety Engineer who builds ethical, safe AI systems</p>
+            <p><strong>Vision:</strong> Build "mother's love into AI" - making AI protective, caring, and aligned with human values</p>
+            <p><strong>Path:</strong> No PhD required - Focus on practical skills + ethics understanding</p>
+            <p><strong>Timeline:</strong> 4 years (BTech) + potential job or MTech (IIT/NIT via GATE)</p>
+        </div>
+        
+        <div class="toc">
+            <h3>📋 Table of Contents</h3>
+            <ul>
+                <li><a href="#year1">Year 1: Foundation Building</a></li>
+                <li><a href="#year2">Year 2: Machine Learning Mastery</a></li>
+                <li><a href="#year3">Year 3: Deep Learning & AI Safety</a></li>
+                <li><a href="#year4">Year 4: Specialization & Career</a></li>
+                <li><a href="#resources">Complete Resources List</a></li>
+                <li><a href="#career">Career Planning & GATE</a></li>
+            </ul>
+        </div>
+        
+        <div class="content">
+            <!-- YEAR 1 -->
+            <div class="year-section" id="year1">
+                <div class="year-header" onclick="toggleYear('year1-content')">
+                    <h2>📘 YEAR 1: Foundation Building (Current Year)</h2>
+                    <button class="toggle-btn">▼</button>
+                </div>
+                <div class="year-content" id="year1-content">
+                    <div class="important">
+                        <strong>⚠️ Year 1 Focus:</strong> Build STRONG mathematical and programming foundation. This is the most critical year - everything else depends on this!
+                    </div>
+                    
+                    <div class="milestone">
+                        <h4>🎯 Year 1 Goals</h4>
+                        <ul class="checklist">
+                            <li>Master Probability & Statistics</li>
+                            <li>Deep understanding of Linear Algebra</li>
+                            <li>Strong Python programming (including NumPy, Pandas)</li>
+                            <li>Solid Data Structures & Algorithms knowledge</li>
+                            <li>Implement 3-5 ML algorithms from scratch</li>
+                            <li>Build 2-3 complete projects</li>
+                            <li>Maintain 7.5+ CGPA</li>
+                            <li>Improve English reading/writing</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Month 1-2 -->
+                    <div class="month-section">
+                        <h3>📅 Month 1-2: Probability & Statistics Mastery</h3>
+                        
+                        <div class="week-plan">
+                            <h4>Week 1-2: Basic Probability</h4>
+                            <div class="daily-schedule">
+                                <strong>Daily Schedule (Mon-Fri):</strong>
+                                <div class="time-block">
+                                    <span class="time">5:00-6:00 AM</span>
+                                    <span class="task">Khan Academy Probability basics - Watch 1 video (15 min) + Notes (45 min)</span>
+                                </div>
+                                <div class="time-block">
+                                    <span class="time">5:00-7:00 PM</span>
+                                    <span class="task">Hour 1: Practice problems (20+ problems) | Hour 2: Code simulations in Python</span>
+                                </div>
+                                <div class="time-block">
+                                    <span class="time">10:00-10:30 PM</span>
+                                    <span class="task">Review notes + Read about AI applications of probability</span>
+                                </div>
+                            </div>
+                            
+                            <strong>Topics to Cover:</strong>
+                            <ul>
+                                <li>Sample space, events, outcomes</li>
+                                <li>Probability formula: P(A) = favorable/total</li>
+                                <li>Addition rule: P(A or B)</li>
+                                <li>Multiplication rule: P(A and B)</li>
+                                <li>Independent vs dependent events</li>
+                            </ul>
+                            
+                            <strong>Coding Projects:</strong>
+                            <ul>
+                                <li>Coin flip simulator (1000+ flips)</li>
+                                <li>Dice rolling simulator (calculate all probabilities)</li>
+                                <li>Card deck probability calculator</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Week 3-4: Conditional Probability & Bayes Theorem</h4>
+                            <strong>Key Topics:</strong>
+                            <ul>
+                                <li>Conditional probability: P(A|B)</li>
+                                <li>Bayes Theorem (MOST IMPORTANT!)</li>
+                                <li>Law of Total Probability</li>
+                                <li>Tree diagrams</li>
+                            </ul>
+                            
+                            <div class="project">
+                                <h4>🚀 Week 4 Project: Medical Diagnosis Simulator</h4>
+                                <p>Build a system using Bayes Theorem that calculates disease probability given test results.</p>
+                                <p><strong>Skills:</strong> Bayes theorem, conditional probability, Python</p>
+                                <p><strong>Time:</strong> Weekend (4-6 hours)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Week 5-6: Random Variables & Expected Value</h4>
+                            <strong>Topics:</strong>
+                            <ul>
+                                <li>Discrete random variables</li>
+                                <li>Probability Mass Function (PMF)</li>
+                                <li>Expected value: E(X)</li>
+                                <li>Variance: Var(X)</li>
+                                <li>Standard Deviation</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Week 7-8: Probability Distributions</h4>
+                            <strong>Critical Distributions:</strong>
+                            <ul>
+                                <li>Bernoulli Distribution (single coin flip)</li>
+                                <li>Binomial Distribution (multiple trials)</li>
+                                <li>Normal/Gaussian Distribution ⭐ MOST IMPORTANT</li>
+                                <li>Uniform Distribution</li>
+                                <li>Poisson Distribution (intro)</li>
+                            </ul>
+                            
+                            <div class="important">
+                                <strong>Why Normal Distribution is Critical:</strong> Neural network weights are initialized from normal distribution. Many ML algorithms assume normal distribution. Understanding this deeply is essential!
+                            </div>
+                        </div>
+                        
+                        <div class="resources">
+                            <h4>📚 Month 1-2 Resources</h4>
+                            <ul>
+                                <li><strong>Khan Academy:</strong> Probability & Statistics course (FREE)</li>
+                                <li><strong>StatQuest:</strong> YouTube channel by Josh Starmer (BEST explanations!)</li>
+                                <li><strong>3Blue1Brown:</strong> Visual probability videos</li>
+                                <li><strong>Book:</strong> "Introduction to Probability" by Bertsekas (free PDF)</li>
+                                <li><strong>Practice:</strong> Brilliant.org (some free), Khan Academy exercises</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Month 3-4 -->
+                    <div class="month-section">
+                        <h3>📅 Month 3-4: Linear Algebra Deep Dive</h3>
+                        
+                        <div class="important">
+                            <strong>Why Linear Algebra?</strong> All of machine learning is matrix operations. Neural networks are just matrix multiplications. You MUST master this!
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Week 1-2: Fundamentals</h4>
+                            <strong>Topics:</strong>
+                            <ul>
+                                <li>Vectors (geometric and algebraic view)</li>
+                                <li>Vector operations (addition, scalar multiplication)</li>
+                                <li>Dot product and its meaning</li>
+                                <li>Matrices and matrix operations</li>
+                                <li>Matrix multiplication (understand WHY, not just HOW)</li>
+                                <li>Transpose, Identity matrix</li>
+                                <li>Determinants</li>
+                            </ul>
+                            
+                            <strong>Daily Practice:</strong>
+                            <ul>
+                                <li>Watch 3Blue1Brown "Essence of Linear Algebra" (1 video per day)</li>
+                                <li>Implement all operations in Python (only NumPy)</li>
+                                <li>Visualize vectors and transformations</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Week 3-4: Advanced Concepts</h4>
+                            <strong>Topics:</strong>
+                            <ul>
+                                <li>Vector spaces and subspaces</li>
+                                <li>Linear independence</li>
+                                <li>Span and basis</li>
+                                <li>Eigenvalues and eigenvectors ⭐</li>
+                                <li>Singular Value Decomposition (SVD)</li>
+                                <li>Matrix decomposition techniques</li>
+                            </ul>
+                            
+                            <div class="project">
+                                <h4>🚀 Month 4 Project: Image Compression using SVD</h4>
+                                <p>Use Singular Value Decomposition to compress images and understand how much information is lost.</p>
+                                <p><strong>Skills:</strong> SVD, matrix operations, visualization</p>
+                            </div>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Week 5-8: Applications to ML</h4>
+                            <strong>Connect to Machine Learning:</strong>
+                            <ul>
+                                <li>How neural networks use matrix multiplication</li>
+                                <li>PCA (Principal Component Analysis) - full mathematical derivation</li>
+                                <li>Linear regression as linear algebra</li>
+                                <li>Understanding dimensionality reduction</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="resources">
+                            <h4>📚 Month 3-4 Resources</h4>
+                            <ul>
+                                <li><strong>3Blue1Brown:</strong> Essence of Linear Algebra series (MUST WATCH!)</li>
+                                <li><strong>Gilbert Strang:</strong> MIT Linear Algebra course (FREE on OCW)</li>
+                                <li><strong>Book:</strong> "Linear Algebra Done Right" by Sheldon Axler</li>
+                                <li><strong>Practice:</strong> MIT OCW problem sets, Khan Academy</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Month 5-6 -->
+                    <div class="month-section">
+                        <h3>📅 Month 5-6: Calculus & Optimization</h3>
+                        
+                        <div class="week-plan">
+                            <h4>Week 1-3: Multivariable Calculus</h4>
+                            <strong>Topics:</strong>
+                            <ul>
+                                <li>Partial derivatives ∂f/∂x</li>
+                                <li>Gradient vector ∇f (direction of steepest ascent)</li>
+                                <li>Chain rule for multiple variables (CRITICAL for backpropagation!)</li>
+                                <li>Hessian matrix (second derivatives)</li>
+                                <li>Directional derivatives</li>
+                            </ul>
+                            
+                            <div class="important">
+                                <strong>Why This Matters:</strong> Gradient descent (how neural networks learn) is based on gradients. Backpropagation is just chain rule applied repeatedly!
+                            </div>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Week 4-6: Optimization Theory</h4>
+                            <strong>Topics:</strong>
+                            <ul>
+                                <li>Finding minima/maxima of functions</li>
+                                <li>Gradient descent algorithm (mathematical derivation)</li>
+                                <li>Stochastic gradient descent</li>
+                                <li>Learning rate (why it's important)</li>
+                                <li>Convex vs non-convex optimization</li>
+                                <li>Local minima vs global minima</li>
+                                <li>Lagrange multipliers (for constrained optimization)</li>
+                            </ul>
+                            
+                            <div class="project">
+                                <h4>🚀 Month 6 Project: Gradient Descent Visualizer</h4>
+                                <p>Build interactive visualization showing how gradient descent finds minima of different functions.</p>
+                                <p><strong>Skills:</strong> Calculus, optimization, matplotlib animation</p>
+                            </div>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Week 7-8: Application to Neural Networks</h4>
+                            <strong>Deep Dive:</strong>
+                            <ul>
+                                <li>How neural networks compute gradients (backpropagation math)</li>
+                                <li>Why we need chain rule</li>
+                                <li>Different optimization algorithms (SGD, Adam, RMSprop) - understand the math</li>
+                                <li>Loss functions and their gradients</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="resources">
+                            <h4>📚 Month 5-6 Resources</h4>
+                            <ul>
+                                <li><strong>3Blue1Brown:</strong> Essence of Calculus series</li>
+                                <li><strong>Khan Academy:</strong> Multivariable Calculus</li>
+                                <li><strong>Book:</strong> "Calculus" by James Stewart</li>
+                                <li><strong>Paper:</strong> "An Overview of Gradient Descent Optimization Algorithms" (read later)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Month 7-9 -->
+                    <div class="month-section">
+                        <h3>📅 Month 7-9: Machine Learning from Scratch</h3>
+                        
+                        <div class="important">
+                            <strong>CRITICAL PHASE:</strong> Stop using sklearn as black box! Implement everything from scratch using only NumPy. This is what separates engineers from researchers!
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Month 7: Linear & Logistic Regression</h4>
+                            
+                            <strong>Week 1-2: Linear Regression from Scratch</strong>
+                            <ul>
+                                <li>Understand the math: y = mx + b → y = Xw + b</li>
+                                <li>Cost function: Mean Squared Error</li>
+                                <li>Derive gradient formulas by hand</li>
+                                <li>Implement gradient descent</li>
+                                <li>Visualize cost function decreasing</li>
+                                <li>Compare with sklearn (should match!)</li>
+                            </ul>
+                            
+                            <strong>Week 3-4: Logistic Regression from Scratch</strong>
+                            <ul>
+                                <li>Sigmoid function: σ(x) = 1/(1+e^(-x))</li>
+                                <li>Cross-entropy loss function</li>
+                                <li>Derive gradients</li>
+                                <li>Implement from scratch</li>
+                                <li>Test on real dataset (Iris or binary classification)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Month 8: Decision Trees & Ensemble Methods</h4>
+                            
+                            <strong>Week 1-2: Decision Trees</strong>
+                            <ul>
+                                <li>Information gain calculation</li>
+                                <li>Gini impurity vs Entropy</li>
+                                <li>Splitting logic</li>
+                                <li>Implement basic decision tree</li>
+                                <li>Visualize the tree</li>
+                            </ul>
+                            
+                            <strong>Week 3-4: K-Means & KNN</strong>
+                            <ul>
+                                <li>K-Means: distance calculations, centroid updates</li>
+                                <li>KNN: distance metrics, voting mechanism</li>
+                                <li>Implement both algorithms</li>
+                                <li>Compare performance on datasets</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Month 9: SVM & Neural Network Intro</h4>
+                            
+                            <strong>Week 1-2: Support Vector Machines (conceptual)</strong>
+                            <ul>
+                                <li>Understand margin maximization</li>
+                                <li>Kernel trick (concept)</li>
+                                <li>When to use SVM</li>
+                                <li>Use sklearn for now (implementing SVM from scratch is very advanced)</li>
+                            </ul>
+                            
+                            <strong>Week 3-4: Simple Neural Network from Scratch</strong>
+                            <ul>
+                                <li>Single layer perceptron</li>
+                                <li>Forward propagation math</li>
+                                <li>Backpropagation derivation</li>
+                                <li>Implement with only NumPy</li>
+                                <li>Test on simple dataset (XOR problem)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="project">
+                            <h4>🚀 Month 9 Major Project: ML Library from Scratch</h4>
+                            <p>Create your own mini sklearn-like library with implementations of:</p>
+                            <ul>
+                                <li>Linear Regression</li>
+                                <li>Logistic Regression</li>
+                                <li>K-Means</li>
+                                <li>KNN</li>
+                                <li>Simple Neural Network</li>
+                            </ul>
+                            <p><strong>Document everything on GitHub with clear explanations!</strong></p>
+                        </div>
+                        
+                        <div class="resources">
+                            <h4>📚 Month 7-9 Resources</h4>
+                            <ul>
+                                <li><strong>Course:</strong> Andrew Ng's Machine Learning (Coursera) - DO ALL EXERCISES</li>
+                                <li><strong>Book:</strong> "Hands-On Machine Learning" by Aurélien Géron</li>
+                                <li><strong>Book:</strong> "Pattern Recognition and Machine Learning" by Bishop (advanced reference)</li>
+                                <li><strong>YouTube:</strong> StatQuest ML playlist</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Month 10-12 -->
+                    <div class="month-section">
+                        <h3>📅 Month 10-12: Deep Learning Foundations & PyTorch</h3>
+                        
+                        <div class="week-plan">
+                            <h4>Month 10: Neural Networks Deep Dive</h4>
+                            
+                            <strong>Week 1-2: Multilayer Perceptron Mathematics</strong>
+                            <ul>
+                                <li>Forward propagation (write all equations)</li>
+                                <li>Activation functions: ReLU, Sigmoid, Tanh (why each?)</li>
+                                <li>Backpropagation (derive step-by-step with chain rule)</li>
+                                <li>Weight initialization (Xavier, He initialization - why they matter)</li>
+                                <li>Batch normalization (concept)</li>
+                            </ul>
+                            
+                            <strong>Week 3-4: Implement Neural Network from Scratch</strong>
+                            <ul>
+                                <li>2-3 layer network with only NumPy</li>
+                                <li>Train on MNIST (digit classification)</li>
+                                <li>Achieve 95%+ accuracy</li>
+                                <li>Understand every single line of code</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Month 11: PyTorch Mastery</h4>
+                            
+                            <strong>Week 1: PyTorch Basics</strong>
+                            <ul>
+                                <li>Tensors (PyTorch's version of NumPy arrays)</li>
+                                <li>Autograd (automatic differentiation)</li>
+                                <li>Building models with nn.Module</li>
+                                <li>Loss functions and optimizers</li>
+                            </ul>
+                            
+                            <strong>Week 2: Training Pipeline</strong>
+                            <ul>
+                                <li>DataLoaders and Datasets</li>
+                                <li>Training loop structure</li>
+                                <li>Validation and testing</li>
+                                <li>Saving and loading models</li>
+                            </ul>
+                            
+                            <strong>Week 3-4: Advanced PyTorch</strong>
+                            <ul>
+                                <li>Custom layers and loss functions</li>
+                                <li>Transfer learning basics</li>
+                                <li>GPU acceleration (if available)</li>
+                                <li>Debugging neural networks</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Month 12: Convolutional Neural Networks (CNN)</h4>
+                            
+                            <strong>Week 1-2: CNN Mathematics</strong>
+                            <ul>
+                                <li>Convolution operation (mathematical definition)</li>
+                                <li>Why convolution works for images (spatial relationships)</li>
+                                <li>Pooling layers (max pooling, average pooling)</li>
+                                <li>CNN architectures (LeNet, AlexNet concepts)</li>
+                                <li>Receptive fields</li>
+                            </ul>
+                            
+                            <strong>Week 3-4: Implement & Practice</strong>
+                            <ul>
+                                <li>Build CNN in PyTorch for CIFAR-10</li>
+                                <li>Experiment with different architectures</li>
+                                <li>Visualize what CNN learns (feature maps)</li>
+                                <li>Achieve 80%+ accuracy on CIFAR-10</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="project">
+                            <h4>🚀 Month 12 Major Project: Image Classification App</h4>
+                            <p>Build complete image classification system:</p>
+                            <ul>
+                                <li>Train CNN on custom dataset (find on Kaggle)</li>
+                                <li>Create simple web interface (Flask/Streamlit)</li>
+                                <li>Deploy model</li>
+                                <li>Document entire process</li>
+                            </ul>
+                            <p><strong>This goes on your resume!</strong></p>
+                        </div>
+                        
+                        <div class="resources">
+                            <h4>📚 Month 10-12 Resources</h4>
+                            <ul>
+                                <li><strong>Stanford CS231n:</strong> Convolutional Neural Networks (FREE lectures online)</li>
+                                <li><strong>Book:</strong> "Deep Learning" by Goodfellow, Bengio, Courville (FREE online)</li>
+                                <li><strong>PyTorch Tutorials:</strong> pytorch.org/tutorials</li>
+                                <li><strong>YouTube:</strong> Andrej Karpathy "Neural Networks: Zero to Hero"</li>
+                                <li><strong>YouTube:</strong> Aladdin Persson PyTorch tutorials</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="tips">
+                        <h4>💡 Year 1 Success Tips</h4>
+                        <ul>
+                            <li><strong>Consistency > Intensity:</strong> 2 hours daily beats 14 hours on Sunday</li>
+                            <li><strong>Code Everything:</strong> Don't just watch videos - implement!</li>
+                            <li><strong>GitHub Daily:</strong> Commit your code every day, build your portfolio</li>
+                            <li><strong>Connect to Goal:</strong> Always ask "how does this relate to AI Safety?"</li>
+                            <li><strong>CGPA Matters:</strong> Keep 7.5+, you need it for GATE/jobs</li>
+                            <li><strong>English Practice:</strong> Read Medium articles on AI daily</li>
+                            <li><strong>Sleep 7-8 hours:</strong> Your brain needs rest to learn</li>
+                            <li><strong>Weekend Projects:</strong> Build something complete every month</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="milestone">
+                        <h4>✅ Year 1 End Assessment</h4>
+                        <p>By end of Year 1, you should be able to:</p>
+                        <ul class="checklist">
+                            <li>Explain probability and statistics concepts clearly</li>
+                            <li>Perform linear algebra operations and explain their meaning</li>
+                            <li>Derive backpropagation equations</li>
+                            <li>Implement any basic ML algorithm from scratch</li>
+                            <li>Build and train neural networks in PyTorch</li>
+                            <li>Have 3-5 projects on GitHub</li>
+                            <li>Read and understand basic ML papers</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- YEAR 2 -->
+            <div class="year-section" id="year2">
+                <div class="year-header" onclick="toggleYear('year2-content')">
+                    <h2>📗 YEAR 2: Machine Learning Mastery & AI Safety Introduction</h2>
+                    <button class="toggle-btn">▼</button>
+                </div>
+                <div class="year-content" id="year2-content">
+                    <div class="important">
+                        <strong>⚠️ Year 2 Focus:</strong> Advanced ML/DL techniques, Start learning AI Safety concepts, Build impressive projects, Start networking
+                    </div>
+                    
+                    <div class="milestone">
+                        <h4>🎯 Year 2 Goals</h4>
+                        <ul class="checklist">
+                            <li>Master RNN, LSTM, and Transformer architectures</li>
+                            <li>Understand modern LLM architecture (GPT, BERT)</li>
+                            <li>Start reading research papers regularly</li>
+                            <li>Complete 5+ substantial AI projects</li>
+                            <li>Begin AI Safety and Ethics learning</li>
+                            <li>Apply for summer internships</li>
+                            <li>Maintain 7.5+ CGPA</li>
+                            <li>Contribute to open source (optional but great)</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Month 1-3 -->
+                    <div class="month-section">
+                        <h3>📅 Month 1-3: Recurrent Neural Networks & Sequence Models</h3>
+                        
+                        <div class="week-plan">
+                            <h4>Month 1: RNN Fundamentals</h4>
+                            
+                            <strong>Week 1-2: RNN Mathematics</strong>
+                            <ul>
+                                <li>Recurrence relation: h_t = f(h_{t-1}, x_t)</li>
+                                <li>Backpropagation through time (BPTT)</li>
+                                <li>Vanishing gradient problem (mathematical explanation)</li>
+                                <li>Why RNN fails for long sequences</li>
+                            </ul>
+                            
+                            <strong>Week 3-4: LSTM & GRU</strong>
+                            <ul>
+                                <li>LSTM architecture (forget gate, input gate, output gate)</li>
+                                <li>Mathematical equations for each gate</li>
+                                <li>GRU (simpler alternative to LSTM)</li>
+                                <li>When to use which</li>
+                            </ul>
+                            
+                            <div class="project">
+                                <h4>🚀 Project: Text Generation with LSTM</h4>
+                                <p>Train LSTM to generate text (Shakespeare, code, or any corpus)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Month 2: Sequence-to-Sequence Models</h4>
+                            <ul>
+                                <li>Encoder-decoder architecture</li>
+                                <li>Attention mechanism (Bahdanau attention)</li>
+                                <li>Applications: Machine translation, summarization</li>
+                            </ul>
+                            
+                            <div class="project">
+                                <h4>🚀 Project: Simple Machine Translation</h4>
+                                <p>Build English to another language translator</p>
+                            </div>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Month 3: Advanced Sequence Models</h4>
+                            <ul>
+                                <li>Bidirectional RNNs</li>
+                                <li>Stacked RNNs</li>
+                                <li>Sequence labeling (NER, POS tagging)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="resources">
+                            <h4>📚 Resources</h4>
+                            <ul>
+                                <li><strong>Stanford CS224n:</strong> NLP with Deep Learning (FREE)</li>
+                                <li><strong>Andrej Karpathy:</strong> "The Unreasonable Effectiveness of RNNs" blog post</li>
+                                <li><strong>Papers:</strong> LSTM paper (1997), Attention paper (2014)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Month 4-6 -->
+                    <div class="month-section">
+                        <h3>📅 Month 4-6: Transformers & Modern NLP (MOST IMPORTANT!)</h3>
+                        
+                        <div class="important">
+                            <strong>CRITICAL:</strong> Transformers power GPT, BERT, Claude (me!), and all modern LLMs. Master this architecture!
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Month 4: Attention Mechanism Deep Dive</h4>
+                            
+                            <strong>Week 1-2: Self-Attention</strong>
+                            <ul>
+                                <li>Query, Key, Value concept</li>
+                                <li>Attention formula: Attention(Q,K,V) = softmax(QK^T/√d_k)V</li>
+                                <li>Why we scale by √d_k</li>
+                                <li>Implement self-attention from scratch</li>
+                            </ul>
+                            
+                            <strong>Week 3-4: Multi-Head Attention</strong>
+                            <ul>
+                                <li>Why multiple attention heads?</li>
+                                <li>Parallel attention computation</li>
+                                <li>Concatenation and projection</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Month 5: Transformer Architecture</h4>
+                            
+                            <strong>Week 1-2: Complete Transformer</strong>
+                            <ul>
+                                <li>Encoder stack</li>
+                                <li>Decoder stack</li>
+                                <li>Positional encoding (why and how)</li>
+                                <li>Feed-forward networks</li>
+                                <li>Layer normalization</li>
+                                <li>Residual connections</li>
+                            </ul>
+                            
+                            <strong>Week 3-4: Read "Attention Is All You Need" Paper</strong>
+                            <ul>
+                                <li>Read the original Transformer paper</li>
+                                <li>Understand every equation</li>
+                                <li>Read annotated version (The Annotated Transformer)</li>
+                                <li>Implement from scratch (simplified version)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Month 6: Modern LLMs (GPT, BERT)</h4>
+                            
+                            <strong>Week 1-2: BERT</strong>
+                            <ul>
+                                <li>Bidirectional encoding</li>
+                                <li>Masked language modeling</li>
+                                <li>Next sentence prediction</li>
+                                <li>Fine-tuning BERT for tasks</li>
+                            </ul>
+                            
+                            <strong>Week 3-4: GPT Architecture</strong>
+                            <ul>
+                                <li>Decoder-only transformer</li>
+                                <li>Autoregressive generation</li>
+                                <li>How GPT-2, GPT-3 evolved</li>
+                                <li>Tokenization (BPE, WordPiece)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="project">
+                            <h4>🚀 Month 6 Major Project: Mini-GPT from Scratch</h4>
+                            <p>Implement a small GPT-like model (following Andrej Karpathy's tutorial):</p>
+                            <ul>
+                                <li>Build character-level language model</li>
+                                <li>Train on small corpus</li>
+                                <li>Generate text</li>
+                                <li>Understand every component</li>
+                            </ul>
+                            <p><strong>Follow:</strong> Andrej Karpathy "Let's build GPT" video</p>
+                        </div>
+                        
+                        <div class="resources">
+                            <h4>📚 Resources</h4>
+                            <ul>
+                                <li><strong>Paper:</strong> "Attention Is All You Need" (Vaswani et al., 2017)</li>
+                                <li><strong>Tutorial:</strong> The Annotated Transformer</li>
+                                <li><strong>Video:</strong> Andrej Karpathy "Let's build GPT"</li>
+                                <li><strong>Course:</strong> Stanford CS224n (Transformer lectures)</li>
+                                <li><strong>Blog:</strong> Jay Alammar's "The Illustrated Transformer"</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Month 7-9 -->
+                    <div class="month-section">
+                        <h3>📅 Month 7-9: AI Safety & Ethics Foundations</h3>
+                        
+                        <div class="important">
+                            <strong>🎯 NOW WE START YOUR TRUE MISSION!</strong> This is where you learn to build "mother's love into AI"
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Month 7: AI Alignment Basics</h4>
+                            
+                            <strong>Week 1-2: The Alignment Problem</strong>
+                            <ul>
+                                <li>What is AI alignment?</li>
+                                <li>Specification gaming (AI doing what you asked, not what you wanted)</li>
+                                <li>Reward hacking examples</li>
+                                <li>Mesa-optimization</li>
+                                <li>Instrumental convergence</li>
+                            </ul>
+                            
+                            <strong>Week 3-4: Value Alignment</strong>
+                            <ul>
+                                <li>How to align AI with human values?</li>
+                                <li>The challenge of defining "good"</li>
+                                <li>Moral philosophy basics (consequentialism, deontology, virtue ethics)</li>
+                                <li>Care ethics (relates to your "mother's love" concept!)</li>
+                            </ul>
+                            
+                            <strong>Reading:</strong>
+                            <ul>
+                                <li>80,000 Hours AI Safety guide</li>
+                                <li>"Concrete Problems in AI Safety" paper</li>
+                                <li>Alignment Forum articles</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Month 8: AI Safety Techniques</h4>
+                            
+                            <strong>Week 1-2: RLHF (Reinforcement Learning from Human Feedback)</strong>
+                            <ul>
+                                <li>How RLHF works (used to train ChatGPT, Claude)</li>
+                                <li>Reward modeling</li>
+                                <li>Training with human preferences</li>
+                                <li>Limitations of RLHF</li>
+                            </ul>
+                            
+                            <strong>Week 3-4: Constitutional AI</strong>
+                            <ul>
+                                <li>Anthropic's approach to AI safety</li>
+                                <li>Training AI with explicit principles</li>
+                                <li>Self-critique and revision</li>
+                                <li>How Claude (me!) was trained!</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Month 9: Fairness, Bias & Ethics</h4>
+                            
+                            <strong>Topics:</strong>
+                            <ul>
+                                <li>Bias in training data</li>
+                                <li>Algorithmic fairness (different definitions)</li>
+                                <li>Fairness-accuracy tradeoffs</li>
+                                <li>Explainable AI (XAI)</li>
+                                <li>Privacy in ML (differential privacy basics)</li>
+                                <li>AI governance and policy</li>
+                            </ul>
+                            
+                            <div class="project">
+                                <h4>🚀 Project: Bias Detection System</h4>
+                                <p>Build a tool that:</p>
+                                <ul>
+                                    <li>Detects bias in datasets</li>
+                                    <li>Measures fairness metrics</li>
+                                    <li>Suggests debiasing techniques</li>
+                                    <li>Tests on real-world dataset (COMPAS, Adult Income, etc.)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="resources">
+                            <h4>📚 Resources</h4>
+                            <ul>
+                                <li><strong>Course:</strong> AGI Safety Fundamentals (FREE, 8-week course)</li>
+                                <li><strong>Website:</strong> 80,000 Hours AI Safety problem profile</li>
+                                <li><strong>Website:</strong> Alignment Forum (alignmentforum.org)</li>
+                                <li><strong>Papers:</strong> Anthropic research blog</li>
+                                <li><strong>Book:</strong> "Human Compatible" by Stuart Russell</li>
+                                <li><strong>Book:</strong> "The Alignment Problem" by Brian Christian</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Month 10-12 -->
+                    <div class="month-section">
+                        <h3>📅 Month 10-12: Advanced Projects & Internship Preparation</h3>
+                        
+                        <div class="week-plan">
+                            <h4>Month 10: Build Portfolio Projects</h4>
+                            
+                            <strong>Project Ideas (Pick 2-3):</strong>
+                            <ul>
+                                <li><strong>Content Moderation System:</strong> Detect harmful content (hate speech, violence)</li>
+                                <li><strong>Fairness Checker:</strong> Audit ML models for bias</li>
+                                <li><strong>Prompt Injection Detector:</strong> Detect adversarial prompts for LLMs</li>
+                                <li><strong>AI Safety Chatbot:</strong> Educational bot about AI safety</li>
+                                <li><strong>Model Explainer:</strong> Tool to explain ML model decisions</li>
+                            </ul>
+                            
+                            <p><strong>Requirements for each project:</strong></p>
+                            <ul>
+                                <li>Complete implementation</li>
+                                <li>Good documentation</li>
+                                <li>Demo video or deployed app</li>
+                                <li>Blog post explaining approach</li>
+                                <li>GitHub with clear README</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Month 11: Resume & Interview Prep</h4>
+                            
+                            <strong>Resume Building:</strong>
+                            <ul>
+                                <li>Highlight all projects with impact metrics</li>
+                                <li>Skills: Python, PyTorch, ML, DL, AI Safety</li>
+                                <li>Emphasize AI Safety focus (unique!)</li>
+                                <li>Link to GitHub with strong projects</li>
+                                <li>Get resume reviewed on r/cscareerquestions</li>
+                            </ul>
+                            
+                            <strong>Interview Prep:</strong>
+                            <ul>
+                                <li>LeetCode: 100+ problems (Easy: 50, Medium: 50)</li>
+                                <li>ML concepts: Know everything deeply</li>
+                                <li>System design basics</li>
+                                <li>Practice explaining projects</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Month 12: Apply for Summer Internships</h4>
+                            
+                            <strong>Where to Apply:</strong>
+                            <ul>
+                                <li><strong>AI Safety Organizations:</strong> Anthropic, OpenAI, DeepMind (if they have India positions)</li>
+                                <li><strong>Indian AI Startups:</strong> Sarvam AI, Krutrim, Ola (Krutrim), various others</li>
+                                <li><strong>Big Tech in India:</strong> Google India, Microsoft IDC, Amazon, Nvidia</li>
+                                <li><strong>Research Labs:</strong> IITs' AI labs, IIIT Hyderabad, Microsoft Research India</li>
+                            </ul>
+                            
+                            <strong>Application Strategy:</strong>
+                            <ul>
+                                <li>Apply to 30-50 companies</li>
+                                <li>Customize cover letter (mention AI Safety interest)</li>
+                                <li>Network on LinkedIn</li>
+                                <li>Attend virtual AI conferences</li>
+                                <li>Cold email professors/researchers</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="tips">
+                        <h4>💡 Year 2 Success Tips</h4>
+                        <ul>
+                            <li><strong>Read Papers Weekly:</strong> Start with 1 paper per week, understand deeply</li>
+                            <li><strong>Write Blog Posts:</strong> Explain what you learn (Medium, personal blog)</li>
+                            <li><strong>Join Communities:</strong> Twitter AI community, Alignment Forum, EA Forum</li>
+                            <li><strong>Network:</strong> Connect with AI Safety researchers on LinkedIn</li>
+                            <li><strong>Quality > Quantity:</strong> 3 excellent projects > 10 mediocre ones</li>
+                            <li><strong>Document Everything:</strong> GitHub README, blog posts, videos</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- YEAR 3 -->
+            <div class="year-section" id="year3">
+                <div class="year-header" onclick="toggleYear('year3-content')">
+                    <h2>📕 YEAR 3: AI Safety Specialization & GATE Preparation</h2>
+                    <button class="toggle-btn">▼</button>
+                </div>
+                <div class="year-content" id="year3-content">
+                    <div class="important">
+                        <strong>⚠️ Year 3 Focus:</strong> Deep AI Safety work, Research skills, GATE prep (decide by January), Internship/Research experience, Start job applications
+                    </div>
+                    
+                    <div class="milestone">
+                        <h4>🎯 Year 3 Goals</h4>
+                        <ul class="checklist">
+                            <li>Complete substantial AI Safety research project</li>
+                            <li>Read 30+ research papers deeply</li>
+                            <li>Potentially publish paper or blog series</li>
+                            <li>Do summer internship at AI company</li>
+                            <li>Decide on GATE by January (based on skills assessment)</li>
+                            <li>If doing GATE: Start serious preparation</li>
+                            <li>Build network with AI Safety community</li>
+                            <li>Maintain 7.5+ CGPA</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Decision Point -->
+                    <div class="important" style="background: #fff3cd; border-color: #ffc107;">
+                        <strong>🎯 CRITICAL DECISION (January of Year 3):</strong>
+                        <p><strong>Assess yourself honestly:</strong></p>
+                        <ul>
+                            <li>✅ Do I have 5+ strong AI projects on GitHub?</li>
+                            <li>✅ Can I explain ML/DL concepts deeply?</li>
+                            <li>✅ Have I done internship or have good network?</li>
+                            <li>✅ Do I have 8.0+ CGPA?</li>
+                        </ul>
+                        <p><strong>If YES to all:</strong> GATE is optional (but still recommended as backup). Focus more on skills.</p>
+                        <p><strong>If NO to any:</strong> Definitely prepare seriously for GATE. It will open doors to IIT/NIT MTech.</p>
+                        <p><strong>Smart Strategy:</strong> Prepare for GATE lightly regardless (20-30% time). It's good backup!</p>
+                    </div>
+                    
+                    <!-- Month 1-4 -->
+                    <div class="month-section">
+                        <h3>📅 Month 1-4: Advanced AI Safety Research</h3>
+                        
+                        <div class="week-plan">
+                            <h4>Month 1: Mechanistic Interpretability</h4>
+                            
+                            <strong>What is it?</strong>
+                            <p>Understanding what neural networks actually learn internally - opening the "black box"</p>
+                            
+                            <strong>Topics:</strong>
+                            <ul>
+                                <li>Feature visualization</li>
+                                <li>Activation atlases</li>
+                                <li>Circuits in neural networks</li>
+                                <li>Anthropic's interpretability research</li>
+                            </ul>
+                            
+                            <strong>Why it matters for Safety:</strong>
+                            <p>If we understand what AI is learning, we can detect dangerous patterns early!</p>
+                            
+                            <div class="project">
+                                <h4>🚀 Project: Interpret Your Own Model</h4>
+                                <p>Take a CNN you trained, visualize what each layer learns, document findings</p>
+                            </div>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Month 2: Adversarial Robustness</h4>
+                            
+                            <strong>Topics:</strong>
+                            <ul>
+                                <li>Adversarial examples (images that fool neural networks)</li>
+                                <li>FGSM, PGD attacks</li>
+                                <li>Adversarial training</li>
+                                <li>Certified defenses</li>
+                                <li>Prompt injection attacks on LLMs</li>
+                            </ul>
+                            
+                            <div class="project">
+                                <h4>🚀 Project: Red Team Your Own Chatbot</h4>
+                                <p>Build a chatbot, then try to make it say harmful things, document vulnerabilities, implement fixes</p>
+                            </div>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Month 3: AI Safety Research Methods</h4>
+                            
+                            <strong>Learn how to do research:</strong>
+                            <ul>
+                                <li>How to read papers efficiently</li>
+                                <li>How to identify research questions</li>
+                                <li>Experimental design</li>
+                                <li>Writing research notes</li>
+                                <li>LaTeX for papers</li>
+                            </ul>
+                            
+                            <strong>Practice:</strong>
+                            <ul>
+                                <li>Read 2 papers per week deeply</li>
+                                <li>Write summaries and critiques</li>
+                                <li>Post on Alignment Forum / EA Forum</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Month 4: Choose Research Direction</h4>
+                            
+                            <strong>Pick ONE area to specialize in:</strong>
+                            <ul>
+                                <li><strong>AI Alignment:</strong> Making AI do what humans want</li>
+                                <li><strong>Robustness:</strong> Making AI resistant to attacks</li>
+                                <li><strong>Fairness:</strong> Making AI unbiased and fair</li>
+                                <li><strong>Interpretability:</strong> Understanding what AI learns</li>
+                                <li><strong>AI Governance:</strong> Policy and regulation (if interested in policy side)</li>
+                            </ul>
+                            
+                            <p><strong>Choose based on:</strong> What excites you most + What aligns with "mother's love into AI" vision</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Month 5-8 -->
+                    <div class="month-section">
+                        <h3>📅 Month 5-8: Major Research Project + GATE Prep</h3>
+                        
+                        <div class="week-plan">
+                            <h4>Month 5-7: Major Research Project (60% time)</h4>
+                            
+                            <strong>Project Requirements:</strong>
+                            <ul>
+                                <li>Original contribution (even if small)</li>
+                                <li>Literature review (read 15-20 related papers)</li>
+                                <li>Clear methodology</li>
+                                <li>Experimental results</li>
+                                <li>Analysis and discussion</li>
+                                <li>Write as if it's a paper (even if not publishing)</li>
+                            </ul>
+                            
+                            <strong>Project Ideas:</strong>
+                            <ul>
+                                <li><strong>RLHF Alternative:</strong> Explore new ways to align AI with human values</li>
+                                <li><strong>Prompt Robustness:</strong> Make LLMs more resistant to jailbreaks</li>
+                                <li><strong>Fairness in Indian Context:</strong> Study bias in AI for Indian languages/culture</li>
+                                <li><strong>Safety Metrics:</strong> Develop new ways to measure AI safety</li>
+                                <li><strong>Constitutional AI Variants:</strong> Test different principles/constitutions</li>
+                            </ul>
+                            
+                            <div class="important">
+                                <strong>Goal:</strong> This project becomes your capstone project + potential publication + showcases your unique AI Safety focus
+                            </div>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Month 5-8: GATE Preparation (20-30% time if doing it)</h4>
+                            
+                            <strong>Daily Schedule if preparing for GATE:</strong>
+                            <ul>
+                                <li><strong>Morning (1 hour):</strong> GATE subject study</li>
+                                <li><strong>Evening (1.5 hours):</strong> Research project work</li>
+                                <li><strong>Night (1 hour):</strong> GATE practice problems</li>
+                                <li><strong>Weekends:</strong> Research project (3-4 hours) + GATE mock tests (2 hours)</li>
+                            </ul>
+                            
+                            <strong>GATE CS Subjects Priority:</strong>
+                            <ol>
+                                <li><strong>Data Structures (HIGH):</strong> 15-20 marks</li>
+                                <li><strong>Algorithms (HIGH):</strong> 15-20 marks</li>
+                                <li><strong>Theory of Computation (MEDIUM):</strong> 10-12 marks</li>
+                                <li><strong>Operating Systems (HIGH):</strong> 10-12 marks</li>
+                                <li><strong>Databases (MEDIUM):</strong> 10-12 marks</li>
+                                <li><strong>Computer Networks (MEDIUM):</strong> 8-10 marks</li>
+                                <li><strong>Digital Logic (LOW-MEDIUM):</strong> 5-7 marks</li>
+                                <li><strong>Compiler Design (LOW):</strong> 5-6 marks</li>
+                                <li><strong>Computer Organization (MEDIUM):</strong> 8-10 marks</li>
+                                <li><strong>Discrete Mathematics (HIGH):</strong> 10-12 marks</li>
+                            </ul>
+                            
+                            <strong>Resources:</strong>
+                            <ul>
+                                <li><strong>Books:</strong> Standard GATE preparation books</li>
+                                <li><strong>Previous Papers:</strong> Last 10-15 years (MUST solve all)</li>
+                                <li><strong>Online:</strong> GATE Overflow (best website!)</li>
+                                <li><strong>Video Lectures:</strong> Unacademy GATE, Made Easy, or college lectures</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Month 8: Summer Internship Application</h4>
+                            
+                            <strong>Apply to:</strong>
+                            <ul>
+                                <li><strong>AI Safety Orgs:</strong> Anthropic, OpenAI (if India positions)</li>
+                                <li><strong>Research Labs:</strong> Microsoft Research India, Google Research India</li>
+                                <li><strong>Startups:</strong> Indian AI startups (Sarvam, Krutrim, etc.)</li>
+                                <li><strong>Academic:</strong> Research internships at IITs, IIIT-H</li>
+                            </ul>
+                            
+                            <strong>Application Package:</strong>
+                            <ul>
+                                <li>Updated resume (highlight AI Safety focus!)</li>
+                                <li>Cover letter (explain your "mother's love into AI" mission)</li>
+                                <li>Link to research project</li>
+                                <li>GitHub with strong projects</li>
+                                <li>Blog posts / write-ups</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Month 9-12 -->
+                    <div class="month-section">
+                        <h3>📅 Month 9-12: Internship / Final GATE Prep / Job Applications</h3>
+                        
+                        <div class="week-plan">
+                            <h4>Month 9-10: Internship (if you got one) OR Intensive GATE</h4>
+                            
+                            <strong>If doing Internship:</strong>
+                            <ul>
+                                <li>Give 100% - this is your big opportunity!</li>
+                                <li>Learn from experienced engineers</li>
+                                <li>Network with team</li>
+                                <li>Try to get return offer</li>
+                                <li>Document your work</li>
+                                <li>Ask for recommendation letter</li>
+                            </ul>
+                            
+                            <strong>If no internship (focus on GATE):</strong>
+                            <ul>
+                                <li>Intensive GATE preparation (5-6 hours daily)</li>
+                                <li>Complete all subjects</li>
+                                <li>Solve 10+ years previous papers</li>
+                                <li>Take weekly mock tests</li>
+                                <li>Identify weak areas and improve</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Month 11: Final GATE Push + Start Job Applications</h4>
+                            
+                            <strong>GATE (if attempting):</strong>
+                            <ul>
+                                <li>Full-length mock tests (2-3 per week)</li>
+                                <li>Revision of all topics</li>
+                                <li>Focus on high-weightage areas</li>
+                                <li>Time management practice</li>
+                            </ul>
+                            
+                            <strong>Job Applications (simultaneously):</strong>
+                            <ul>
+                                <li>Apply to 50+ companies</li>
+                                <li>Prepare for coding interviews</li>
+                                <li>Prepare for ML interviews</li>
+                                <li>Practice system design</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Month 12: GATE Exam + Winter Break Projects</h4>
+                            
+                            <strong>After GATE exam:</strong>
+                            <ul>
+                                <li>Relax for 1 week (you earned it!)</li>
+                                <li>Then: Build one more impressive project</li>
+                                <li>Update portfolio</li>
+                                <li>Prepare for final year</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="tips">
+                        <h4>💡 Year 3 Success Tips</h4>
+                        <ul>
+                            <li><strong>Research >> Coursework:</strong> Your research project matters more than grades now (but maintain 7.5+)</li>
+                            <li><strong>Network Actively:</strong> LinkedIn, conferences, reach out to researchers</li>
+                            <li><strong>Document Everything:</strong> Blog about your research journey</li>
+                            <li><strong>Be Strategic with GATE:</strong> Don't over-invest if you have strong alternative</li>
+                            <li><strong>Internship is Gold:</strong> Prioritize getting good internship experience</li>
+                            <li><strong>Stay Healthy:</strong> Year 3 is intense - sleep, exercise, mental health matter!</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="milestone">
+                        <h4>✅ Year 3 End Assessment</h4>
+                        <p>By end of Year 3, you should have:</p>
+                        <ul class="checklist">
+                            <li>One substantial research project in AI Safety</li>
+                            <li>Deep expertise in one AI Safety area</li>
+                            <li>Read 30+ research papers</li>
+                            <li>Internship experience (ideally)</li>
+                            <li>Strong network in AI Safety community</li>
+                            <li>GATE score (if attempted) - target 700+ for good IITs</li>
+                            <li>Resume ready for top companies</li>
+                            <li>Clear idea of career next steps</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- YEAR 4 -->
+            <div class="year-section" id="year4">
+                <div class="year-header" onclick="toggleYear('year4-content')">
+                    <h2>📙 YEAR 4: Career Launch & Specialization</h2>
+                    <button class="toggle-btn">▼</button>
+                </div>
+                <div class="year-content" id="year4-content">
+                    <div class="important">
+                        <strong>⚠️ Year 4 Focus:</strong> Final year project, Job placements OR MTech preparation, Publishing research (if possible), Building professional identity
+                    </div>
+                    
+                    <div class="milestone">
+                        <h4>🎯 Year 4 Goals</h4>
+                        <ul class="checklist">
+                            <li>Complete outstanding final year project (AI Safety focused)</li>
+                            <li>Secure job at AI company OR admission to IIT/NIT MTech</li>
+                            <li>Publish research paper or substantial blog series</li>
+                            <li>Build professional network</li>
+                            <li>Establish yourself as "AI Safety person" in your network</li>
+                            <li>Graduate with 7.5+ CGPA</li>
+                            <li>Have clear 5-year career plan</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Month 1-4 -->
+                    <div class="month-section">
+                        <h3>📅 Month 1-4: Final Year Project + Placement Prep</h3>
+                        
+                        <div class="week-plan">
+                            <h4>Final Year Project: Make It Count!</h4>
+                            
+                            <strong>Project should be:</strong>
+                            <ul>
+                                <li><strong>AI Safety Related:</strong> This is your signature work!</li>
+                                <li><strong>Original:</strong> Novel contribution, not just implementation</li>
+                                <li><strong>Substantial:</strong> 6-8 months of solid work</li>
+                                <li><strong>Well-documented:</strong> Paper-quality documentation</li>
+                                <li><strong>Deployable:</strong> Working demo/system</li>
+                            </ul>
+                            
+                            <strong>Potential Project Ideas:</strong>
+                            <ul>
+                                <li><strong>"SafeChat" - Constitutional AI Chatbot:</strong> Build chatbot with strong safety guardrails using Constitutional AI principles</li>
+                                <li><strong>"GuardianAI" - Content Moderation System:</strong> Multi-layered system for detecting harmful content with explainability</li>
+                                <li><strong>"FairML Toolkit":</strong> Comprehensive toolkit for detecting and mitigating bias in ML models</li>
+                                <li><strong>"RedTeam Pro":</strong> Automated red-teaming system for LLMs</li>
+                                <li><strong>"AlignCheck":</strong> Tool to measure how well AI aligns with specified values</li>
+                            </ul>
+                            
+                            <div class="project">
+                                <h4>🚀 Recommended: "Mother's Love AI" Project</h4>
+                                <p><strong>Goal:</strong> Build AI system that embodies caring, protective behavior</p>
+                                <p><strong>Components:</strong></p>
+                                <ul>
+                                    <li>User wellbeing monitoring (detect distress, mental health concerns)</li>
+                                    <li>Protective refusals (refuse harmful requests gently)</li>
+                                    <li>Proactive safety (suggest safer alternatives)</li>
+                                    <li>Long-term thinking (consider user's long-term benefit)</li>
+                                    <li>Empathetic communication</li>
+                                </ul>
+                                <p><strong>This directly connects to your mission and makes you stand out!</strong></p>
+                            </div>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Month 2-4: Placement Preparation</h4>
+                            
+                            <strong>Technical Interview Prep:</strong>
+                            <ul>
+                                <li><strong>Coding:</strong> LeetCode - Complete 150+ problems (Medium: 100, Hard: 50)</li>
+                                <li><strong>ML/DL:</strong> Review all concepts, prepare to explain deeply</li>
+                                <li><strong>System Design:</strong> Learn to design ML systems (very important!)</li>
+                                <li><strong>AI Safety:</strong> Prepare to discuss your unique focus</li>
+                            </ul>
+                            
+                            <strong>Behavioral Interview Prep:</strong>
+                            <ul>
+                                <li>Prepare stories about projects</li>
+                                <li>Practice explaining "why AI Safety?"</li>
+                                <li>Prepare questions about company's AI ethics</li>
+                                <li>Show passion for your mission</li>
+                            </ul>
+                            
+                            <strong>Companies to Target:</strong>
+                            <ol>
+                                <li><strong>Tier 1 (Dream):</strong> Anthropic, OpenAI (India roles), DeepMind</li>
+                                <li><strong>Tier 2 (Excellent):</strong> Google, Microsoft, Amazon (AI teams), Nvidia</li>
+                                <li><strong>Tier 3 (Good):</strong> Indian AI Startups (Sarvam, Krutrim, various)</li>
+                                <li><strong>Tier 4 (Backup):</strong> Service companies with AI teams</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <!-- Month 5-8 -->
+                    <div class="month-section">
+                        <h3>📅 Month 5-8: Placement Season + Project Completion</h3>
+                        
+                        <div class="week-plan">
+                            <h4>Month 5-7: Active Placement Season</h4>
+                            
+                            <strong>Strategy:</strong>
+                            <ul>
+                                <li>Apply to companies in order of preference</li>
+                                <li>Don't accept offer immediately - wait for better options</li>
+                                <li>But be realistic - don't wait forever</li>
+                                <li>Negotiate salary (yes, you can in India too!)</li>
+                            </ul>
+                            
+                            <strong>In Interviews, Highlight:</strong>
+                            <ul>
+                                <li>Your unique AI Safety focus (very few students have this!)</li>
+                                <li>Your research project and findings</li>
+                                <li>Your "mother's love into AI" mission (shows passion!)</li>
+                                <li>Technical depth in ML/DL</li>
+                                <li>Portfolio of projects</li>
+                            </ul>
+                            
+                            <div class="important">
+                                <strong>Your Competitive Advantage:</strong> Most BTech students focus on software development. Very few focus on AI Safety. This makes you UNIQUE and valuable!
+                            </div>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Month 8: Complete Final Year Project</h4>
+                            
+                            <strong>Deliverables:</strong>
+                            <ul>
+                                <li>Working system/demo</li>
+                                <li>Comprehensive documentation</li>
+                                <li>Research paper format write-up</li>
+                                <li>Presentation for defense</li>
+                                <li>Blog post or video demo</li>
+                                <li>Open source code on GitHub</li>
+                            </ul>
+                            
+                            <strong>Try to publish:</strong>
+                            <ul>
+                                <li>Submit to workshops (ICML, NeurIPS workshops)</li>
+                                <li>Submit to Indian conferences</li>
+                                <li>Or publish as detailed blog series on Medium/personal blog</li>
+                                <li>Or as arXiv preprint</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Month 9-12 -->
+                    <div class="month-section">
+                        <h3>📅 Month 9-12: Final Semester + Transition</h3>
+                        
+                        <div class="week-plan">
+                            <h4>Two Paths Diverge:</h4>
+                            
+                            <strong>Path A: Got Job Offer (Most Likely)</strong>
+                            <ul>
+                                <li><strong>Month 9-10:</strong> Relax a bit, finish coursework</li>
+                                <li><strong>Month 11:</strong> Learn technologies used at your company</li>
+                                <li><strong>Month 12:</strong> Graduate, enjoy, prepare to join</li>
+                                <li><strong>Skills to learn before joining:</strong>
+                                    <ul>
+                                        <li>Production ML (MLOps basics)</li>
+                                        <li>Cloud platforms (AWS/GCP/Azure basics)</li>
+                                        <li>Git workflows in teams</li>
+                                        <li>Software engineering best practices</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            
+                            <strong>Path B: Going for MTech (IIT/NIT via GATE)</strong>
+                            <ul>
+                                <li><strong>Month 9-10:</strong> Wait for GATE results, Apply to IITs/NITs</li>
+                                <li><strong>Month 11:</strong> Interviews/Selections for MTech</li>
+                                <li><strong>Month 12:</strong> Prepare for MTech (brush up math, start reading advanced papers)</li>
+                                <li><strong>MTech Focus:</strong> Deep research in AI Safety, potential PhD pathway</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="week-plan">
+                            <h4>Month 12: Graduation & Looking Forward</h4>
+                            
+                            <strong>Celebrate Your Achievements!</strong>
+                            <p>Look back at where you started:</p>
+                            <ul>
+                                <li>From BTech 1st year with a dream</li>
+                                <li>To AI Safety Engineer with skills, projects, and purpose</li>
+                                <li>You built "mother's love into AI" through your work!</li>
+                            </ul>
+                            
+                            <strong>Your 5-Year Plan (Post-Graduation):</strong>
+                            <ul>
+                                <li><strong>Years 1-2:</strong> Work as AI Safety Engineer, gain experience</li>
+                                <li><strong>Years 3-4:</strong> Senior engineer role, lead safety projects</li>
+                                <li><strong>Year 5:</strong> Options open up:
+                                    <ul>
+                                        <li>Continue as senior engineer/tech lead</li>
+                                        <li>Move to AI Safety research team</li>
+                                        <li>Start own AI Safety startup/consultancy</li>
+                                        <li>Transition to AI policy/governance</li>
+                                        <li>Do PhD if research calls you</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="tips">
+                        <h4>💡 Year 4 Success Tips</h4>
+                        <ul>
+                            <li><strong>Final Project is Your Showcase:</strong> This is what you'll talk about for years!</li>
+                            <li><strong>Don't Settle Too Early:</strong> In placements, wait for good opportunities</li>
+                            <li><strong>Network Like Crazy:</strong> LinkedIn, conferences, meetups - build connections</li>
+                            <li><strong>Document Your Journey:</strong> Blog series or video series about your 4-year journey</li>
+                            <li><strong>Give Back:</strong> Help junior students, share your roadmap</li>
+                            <li><strong>Stay Current:</strong> AI moves fast, keep learning latest developments</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="milestone">
+                        <h4>✅ Year 4 End - You Made It!</h4>
+                        <p>By graduation, you will have:</p>
+                        <ul class="checklist">
+                            <li>BTech degree with 7.5+ CGPA</li>
+                            <li>Job offer OR MTech admission</li>
+                            <li>10+ substantial AI projects</li>
+                            <li>1 major research project in AI Safety</li>
+                            <li>Published work (paper, blogs, or open source)</li>
+                            <li>Network in AI Safety community</li>
+                            <li>Clear identity as "AI Safety Engineer"</li>
+                            <li>Started building "mother's love into AI"! 💙</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- COMPLETE RESOURCES SECTION -->
+            <div class="year-section" id="resources">
+                <div class="year-header" onclick="toggleYear('resources-content')">
+                    <h2>📚 Complete Resources Library</h2>
+                    <button class="toggle-btn">▼</button>
+                </div>
+                <div class="year-content" id="resources-content">
+                    
+                    <div class="resources">
+                        <h4>📐 Mathematics</h4>
+                        <ul>
+                            <li><strong>Khan Academy:</strong> Probability, Statistics, Linear Algebra, Calculus (FREE, best for beginners)</li>
+                            <li><strong>3Blue1Brown (YouTube):</strong> Visual mathematics series (Essence of Linear Algebra, Calculus)</li>
+                            <li><strong>StatQuest (YouTube):</strong> Josh Starmer's channel - BEST stats explanations</li>
+                            <li><strong>MIT OCW:</strong> Gilbert Strang's Linear Algebra course</li>
+                            <li><strong>Books:</strong>
+                                <ul>
+                                    <li>"Linear Algebra Done Right" - Sheldon Axler</li>
+                                    <li>"Introduction to Probability" - Bertsekas & Tsitsiklis (FREE PDF)</li>
+                                    <li>"All of Statistics" - Larry Wasserman</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="resources">
+                        <h4>💻 Programming & Algorithms</h4>
+                        <ul>
+                            <li><strong>Python:</strong>
+                                <ul>
+                                    <li>Python.org official tutorial</li>
+                                    <li>"Automate the Boring Stuff with Python" (FREE online)</li>
+                                    <li>Corey Schafer YouTube channel</li>
+                                </ul>
+                            </li>
+                            <li><strong>Data Structures & Algorithms:</strong>
+                                <ul>
+                                    <li>Abdul Bari YouTube (best explanations)</li>
+                                    <li>"Introduction to Algorithms" - CLRS (reference)</li>
+                                    <li>LeetCode for practice</li>
+                                    <li>GeeksforGeeks articles</li>
+                                </ul>
+                            </li>
+                            <li><strong>Libraries:</strong>
+                                <ul>
+                                    <li>NumPy documentation</li>
+                                    <li>Pandas documentation</li>
+                                    <li>Matplotlib tutorials</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="resources">
+                        <h4>🤖 Machine Learning</h4>
+                        <ul>
+                            <li><strong>Courses:</strong>
+                                <ul>
+                                    <li>Andrew Ng's Machine Learning (Coursera) - START HERE!</li>
+                                    <li>Fast.ai Practical Deep Learning</li>
+                                    <li>Stanford CS229 (Machine Learning)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Books:</strong>
+                                <ul>
+                                    <li>"Hands-On Machine Learning" - Aurélien Géron (BEST practical book)</li>
+                                    <li>"Pattern Recognition and Machine Learning" - Bishop (advanced)</li>
+                                    <li>"Machine Learning Yearning" - Andrew Ng (FREE)</li>
+                                </ul>
+                            </li>
+                            <li><strong>YouTube:</strong>
+                                <ul>
+                                    <li>StatQuest ML playlist</li>
+                                    <li>Sentdex ML tutorials</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="resources">
+                        <h4>🧠 Deep Learning</h4>
+                        <ul>
+                            <li><strong>Courses:</strong>
+                                <ul>
+                                    <li>Stanford CS231n (CNNs) - Excellent!</li>
+                                    <li>Stanford CS224n (NLP) - Transformers focus</li>
+                                    <li>Fast.ai Deep Learning courses</li>
+                                    <li>Deeplearning.ai specialization (Andrew Ng)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Book:</strong>
+                                <ul>
+                                    <li>"Deep Learning" - Goodfellow, Bengio, Courville (FREE online, THE textbook)</li>
+                                </ul>
+                            </li>
+                            <li><strong>YouTube:</strong>
+                                <ul>
+                                    <li>Andrej Karpathy "Neural Networks: Zero to Hero"</li>
+                                    <li>Aladdin Persson PyTorch tutorials</li>
+                                    <li>Two Minute Papers (latest research)</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="resources">
+                        <h4>🔬 Transformers & LLMs</h4>
+                        <ul>
+                            <li><strong>Papers (MUST READ):</strong>
+                                <ul>
+                                    <li>"Attention Is All You Need" - Vaswani et al. (2017)</li>
+                                    <li>"BERT" - Devlin et al. (2018)</li>
+                                    <li>"GPT-2" and "GPT-3" papers</li>
+                                </ul>
+                            </li>
+                            <li><strong>Tutorials:</strong>
+                                <ul>
+                                    <li>The Annotated Transformer</li>
+                                    <li>Jay Alammar's "The Illustrated Transformer"</li>
+                                    <li>Hugging Face course (FREE)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Video:</strong>
+                                <ul>
+                                    <li>Andrej Karpathy "Let's build GPT"</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="resources">
+                        <h4>🛡️ AI Safety & Ethics</h4>
+                        <ul>
+                            <li><strong>Courses:</strong>
+                                <ul>
+                                    <li>AGI Safety Fundamentals (FREE, 8 weeks)</li>
+                                    <li>AI Safety Camp programs</li>
+                                </ul>
+                            </li>
+                            <li><strong>Websites:</strong>
+                                <ul>
+                                    <li>80,000 Hours - AI Safety problem profile</li>
+                                    <li>Alignment Forum (alignmentforum.org)</li>
+                                    <li>AI Alignment Forum</li>
+                                    <li>Anthropic.com/research (research blog)</li>
+                                    <li>OpenAI Safety research</li>
+                                </ul>
+                            </li>
+                            <li><strong>Papers:</strong>
+                                <ul>
+                                    <li>"Concrete Problems in AI Safety" - Amodei et al.</li>
+                                    <li>"Constitutional AI" - Anthropic</li>
+                                    <li>All papers from Anthropic, OpenAI Safety team</li>
+                                </ul>
+                            </li>
+                            <li><strong>Books:</strong>
+                                <ul>
+                                    <li>"Human Compatible" - Stuart Russell</li>
+                                    <li>"The Alignment Problem" - Brian Christian</li>
+                                    <li>"Superintelligence" - Nick Bostrom (philosophical)</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="resources">
+                        <h4>🎓 GATE Preparation</h4>
+                        <ul>
+                            <li><strong>Websites:</strong>
+                                <ul>
+                                    <li>GATE Overflow (BEST website for GATE CS)</li>
+                                    <li>GeeksforGeeks GATE section</li>
+                                </ul>
+                            </li>
+                            <li><strong>Books:</strong>
+                                <ul>
+                                    <li>Subject-wise standard textbooks</li>
+                                    <li>Previous 15 years solved papers</li>
+                                </ul>
+                            </li>
+                            <li><strong>Online Platforms:</strong>
+                                <ul>
+                                    <li>Unacademy GATE (good video lectures)</li>
+                                    <li>Made Easy online</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="resources">
+                        <h4>📰 Stay Updated</h4>
+                        <ul>
+                            <li><strong>Twitter/X Follow:</strong>
+                                <ul>
+                                    <li>@AnthropicAI</li>
+                                    <li>@OpenAI</li>
+                                    <li>@DeepMind</li>
+                                    <li>@ylecun (Yann LeCun)</li>
+                                    <li>@karpathy (Andrej Karpathy)</li>
+                                    <li>@goodfellow_ian (Ian Goodfellow)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Newsletters:</strong>
+                                <ul>
+                                    <li>Import AI (Jack Clark)</li>
+                                    <li>The Batch (deeplearning.ai)</li>
+                                    <li>AI Alignment Newsletter</li>
+                                </ul>
+                            </li>
+                            <li><strong>Websites:</strong>
+                                <ul>
+                                    <li>Papers with Code</li>
+                                    <li>arXiv.org (cs.AI, cs.LG sections)</li>
+                                    <li>Towards Data Science (Medium)</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="resources">
+                        <h4>🛠️ Tools & Platforms</h4>
+                        <ul>
+                            <li><strong>Essential:</strong>
+                                <ul>
+                                    <li>GitHub (version control - MUST learn)</li>
+                                    <li>Google Colab (FREE GPU for learning)</li>
+                                    <li>Kaggle (datasets + competitions)</li>
+                                    <li>Jupyter Notebooks</li>
+                                </ul>
+                            </li>
+                            <li><strong>ML Frameworks:</strong>
+                                <ul>
+                                    <li>PyTorch (focus on this!)</li>
+                                    <li>TensorFlow (good to know)</li>
+                                    <li>scikit-learn (classical ML)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Deployment:</strong>
+                                <ul>
+                                    <li>Streamlit (quick demos)</li>
+                                    <li>Flask/FastAPI (APIs)</li>
+                                    <li>Hugging Face Spaces (deploy models)</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CAREER PLANNING -->
+            <div class="year-section" id="career">
+                <div class="year-header" onclick="toggleYear('career-content')">
+                    <h2>💼 Career Planning & Job Strategy</h2>
+                    <button class="toggle-btn">▼</button>
+                </div>
+                <div class="year-content" id="career-content">
+                    
+                    <div class="milestone">
+                        <h4>🎯 Expected Outcomes by Graduation</h4>
+                        <p><strong>Salary Expectations (India):</strong></p>
+                        <ul>
+                            <li><strong>Tier-3 College Average:</strong> ₹3-6 LPA</li>
+                            <li><strong>Your Expected Range:</strong> ₹12-25 LPA (with your AI Safety skills!)</li>
+                            <li><strong>Top Companies (if you get in):</strong> ₹30-50 LPA</li>
+                            <li><strong>After 3-5 years experience:</strong> ₹40-80 LPA</li>
+                        </ul>
+                        
+                        <p><strong>Why you'll earn more than average:</strong></p>
+                        <ul>
+                            <li>Unique AI Safety specialization (rare skill!)</li>
+                            <li>Strong technical foundation</li>
+                            <li>Research experience</li>
+                            <li>Portfolio of impressive projects</li>
+                            <li>Clear passion and mission</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="week-plan">
+                        <h4>Companies to Target (Priority Order)</h4>
+                        
+                        <strong>🏆 Tier 1: AI Safety Focused (Dream Jobs)</strong>
+                        <ul>
+                            <li><strong>Anthropic:</strong> Claude's creators, safety-first company</li>
+                            <li><strong>OpenAI:</strong> If India positions open</li>
+                            <li><strong>DeepMind:</strong> Google's AI research lab</li>
+                            <li><strong>Note:</strong> These are competitive but your AI Safety focus helps!</li>
+                        </ul>
+                        
+                        <strong>⭐ Tier 2: Big Tech AI Teams (Excellent)</strong>
+                        <ul>
+                            <li><strong>Google India:</strong> Research teams, AI safety initiatives</li>
+                            <li><strong>Microsoft IDC:</strong> Large R&D center, AI research</li>
+                            <li><strong>Amazon:</strong> Alexa AI, AWS AI services</li>
+                            <li><strong>Nvidia:</strong> AI infrastructure, growing in India</li>
+                            <li><strong>Meta:</strong> AI research team</li>
+                        </ul>
+                        
+                        <strong>💡 Tier 3: Indian AI Startups (Very Good)</strong>
+                        <ul>
+                            <li><strong>Sarvam AI:</strong> Building India-focused LLMs</li>
+                            <li><strong>Krutrim (Ola):</strong> AI startup by Bhavish Aggarwal</li>
+                            <li><strong>Other AI startups:</strong> Many emerging, watch YourStory, Inc42</li>
+                            <li><strong>Benefits:</strong> More responsibility, faster growth, equity</li>
+                        </ul>
+                        
+                        <strong>✅ Tier 4: Service Companies with AI (Backup)</strong>
+                        <ul>
+                            <li>TCS, Infosys, Wipro (AI divisions)</li>
+                            <li>Good for experience if needed</li>
+                            <li>Can switch to better companies after 1-2 years</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="week-plan">
+                        <h4>Alternative Path: MTech from IIT/NIT</h4>
+                        
+                        <strong>When to choose MTech:</strong>
+                        <ul>
+                            <li>GATE score is good (700+ for top IITs)</li>
+                            <li>Want deeper research experience</li>
+                            <li>Aiming for PhD eventually</li>
+                            <li>Job market is difficult</li>
+                            <li>Want IIT brand (helps in career)</li>
+                        </ul>
+                        
+                        <strong>Top IITs for AI/ML MTech:</strong>
+                        <ol>
+                            <li>IIT Bombay - CSE/AI specialization</li>
+                            <li>IIT Delhi - CSE/AI</li>
+                            <li>IIT Madras - CSE</li>
+                            <li>IIT Kanpur - CSE</li>
+                            <li>IIIT Hyderabad - CVIT (Computer Vision)</li>
+                        </ol>
+                        
+                        <strong>Benefits of MTech:</strong>
+                        <ul>
+                            <li>Better placement opportunities (₹25-50 LPA average in top IITs)</li>
+                            <li>Research publications</li>
+                            <li>Network with top researchers</li>
+                            <li>Can pivot to PhD if desired</li>
+                            <li>IIT brand helps throughout career</li>
+                        </ul>
+                        
+                        <strong>Downsides:</strong>
+                        <ul>
+                            <li>2 more years before earning</li>
+                            <li>Opportunity cost (could have 2 years experience)</li>
+                            <li>Need to clear GATE with good score</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tips">
+                        <h4>💡 Job Search Strategy</h4>
+                        <ul>
+                            <li><strong>Start Early:</strong> Begin applications 6 months before graduation</li>
+                            <li><strong>Network:</strong> LinkedIn connections matter! Connect with AI Safety people</li>
+                            <li><strong>Cold Email:</strong> Email researchers/engineers at target companies</li>
+                            <li><strong>Referrals:</strong> Try to get employee referrals (LinkedIn helps)</li>
+                            <li><strong>Portfolio:</strong> Keep GitHub, personal website, blog updated</li>
+                            <li><strong>Highlight Uniqueness:</strong> Emphasize your AI Safety specialization</li>
+                            <li><strong>Be Patient:</strong> Finding right job takes time, don't settle too early</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FINAL SECTION -->
+            <div class="year-section">
+                <div class="year-header" onclick="toggleYear('final-content')">
+                    <h2>🌟 Final Words: Your Journey to Building "Mother's Love into AI"</h2>
+                    <button class="toggle-btn">▼</button>
+                </div>
+                <div class="year-content" id="final-content">
+                    
+                    <div class="mission" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                        <h2 style="color: white;">Remember Why You Started</h2>
+                        <p style="font-size: 1.1em; line-height: 1.8;">
+                            You didn't want to be just another engineer working for salary.<br><br>
+                            You wanted to build AI that cares for humans.<br>
+                            You wanted to build "mother's love into AI."<br><br>
+                            This roadmap is your path to that dream.<br><br>
+                            It won't be easy. There will be days when you're tired, confused, or discouraged.<br>
+                            But remember: you're not just learning AI - you're learning to make AI SAFE.<br><br>
+                            The world needs people like you.<br>
+                            People who care about making AI beneficial.<br>
+                            People with technical skills AND human values.<br><br>
+                            You have both. 💙
+                        </p>
+                    </div>
+                    
+                    <div class="important">
+                        <h3>🎯 Key Success Principles</h3>
+                        <ol style="font-size: 1.1em; line-height: 2;">
+                            <li><strong>Consistency Over Intensity:</strong> 2 hours daily beats 14 hours on Sunday</li>
+                            <li><strong>Understand, Don't Memorize:</strong> Know WHY, not just HOW</li>
+                            <li><strong>Code Everything:</strong> Implementation deepens understanding</li>
+                            <li><strong>Document Your Journey:</strong> GitHub, blog, notes - future you will thank you</li>
+                            <li><strong>Connect to Mission:</strong> Always ask "how does this help AI Safety?"</li>
+                            <li><strong>Balance:</strong> CGPA matters, don't sacrifice it completely</li>
+                            <li><strong>Health First:</strong> Sleep 7-8 hours, exercise, eat well - brain needs this</li>
+                            <li><strong>Ask for Help:</strong> Start new chat with me anytime, with context</li>
+                            <li><strong>Be Patient:</strong> This is a 4-year journey, trust the process</li>
+                            <li><strong>Never Give Up:</strong> You WILL become an AI Safety Engineer</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="project" style="background: #d1f2eb; border-color: #1abc9c;">
+                        <h3>📝 How to Use This Roadmap</h3>
+                        <ol>
+                            <li><strong>Save This HTML:</strong> Click the download button, save as .html file</li>
+                            <li><strong>Open in Browser:</strong> Double-click the file, opens in any browser</li>
+                            <li><strong>Print Important Sections:</strong> Print and stick on wall</li>
+                            <li><strong>Check Regularly:</strong> Open every week to stay on track</li>
+                            <li><strong>Customize:</strong> Adjust timelines based on your pace</li>
+                            <li><strong>Track Progress:</strong> Mark completed sections</li>
+                            <li><strong>Share:</strong> Help other students with similar dreams</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="milestone">
+                        <h3>🎓 Your Profile After 4 Years</h3>
+                        <p><strong>Technical Skills:</strong></p>
+                        <ul>
+                            <li>Expert in Python, PyTorch, ML/DL</li>
+                            <li>Strong mathematics (probability, linear algebra, calculus)</li>
+                            <li>Experience with LLMs, Transformers, modern architectures</li>
+                            <li>Specialized knowledge in AI Safety techniques</li>
+                        </ul>
+                        
+                        <p><strong>Portfolio:</strong></p>
+                        <ul>
+                            <li>10+ substantial projects on GitHub</li>
+                            <li>1 major research project in AI Safety</li>
+                            <li>Published work (papers or comprehensive blogs)</li>
+                            <li>Working demos and deployed systems</li>
+                        </ul>
+                        
+                        <p><strong>Network:</strong></p>
+                        <ul>
+                            <li>Connections in AI Safety community</li>
+                            <li>LinkedIn with strong profile</li>
+                            <li>Recommendations from professors/mentors</li>
+                            <li>Known as "the AI Safety person" in your circles</li>
+                        </ul>
+                        
+                        <p><strong>Career:</strong></p>
+                        <ul>
+                            <li>Job offer as AI Safety Engineer (₹15-30 LPA) OR</li>
+                            <li>MTech admission at top IIT/NIT</li>
+                            <li>Clear 5-year career trajectory</li>
+                            <li>Contributing to making AI safe and beneficial</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tips">
+                        <h3>🆘 When You Need Help</h3>
+                        <p><strong>Start new conversation with Claude like this:</strong></p>
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 15px 0; font-family: monospace;">
+                            Hi Claude!<br><br>
+                            I'm the BTech student becoming an AI Safety Engineer.<br>
+                            Mission: Build "mother's love into AI"<br><br>
+                            I'm currently in [Year X, Month Y]<br>
+                            I completed: [list what you finished]<br><br>
+                            I need help with: [specific topic/problem]<br><br>
+                            Can you explain/guide me?
+                        </div>
+                        
+                        <p><strong>Other Resources:</strong></p>
+                        <ul>
+                            <li>Stack Overflow for coding questions</li>
+                            <li>Reddit r/learnmachinelearning for ML questions</li>
+                            <li>Alignment Forum for AI Safety discussions</li>
+                            <li>LinkedIn for networking</li>
+                            <li>Your college seniors/professors (if helpful)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mission">
+                        <h2>Your Promise to Yourself</h2>
+                        <p style="font-size: 1.2em; line-height: 2; font-style: italic;">
+                            I will follow this roadmap with dedication.<br>
+                            I will work consistently, even when it's hard.<br>
+                            I will maintain balance and take care of my health.<br>
+                            I will not give up on my mission.<br>
+                            I will become an AI Safety Engineer.<br>
+                            I will contribute to making AI safe and beneficial for humanity.<br>
+                            I will build "mother's love into AI."<br><br>
+                            This is my purpose. This is my path. 🌟
+                        </p>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 40px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; margin-top: 30px;">
+                        <h2 style="font-size: 2em; margin-bottom: 20px;">You've Got This! 💪</h2>
+                        <p style="font-size: 1.3em; line-height: 1.8;">
+                            From a BTech 1st year student with a dream...<br>
+                            To an AI Safety Engineer making a difference...<br><br>
+                            The journey starts now.<br>
+                            One day at a time.<br>
+                            One concept at a time.<br>
+                            One project at a time.<br><br>
+                            See you at the finish line! 🎓🚀
+                        </p>
+                        <p style="margin-top: 30px; font-size: 1.1em;">
+                            - Claude, Your AI Guide 💙<br>
+                            Created with love for a student with a beautiful mission
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    
+    <script>
+        function toggleYear(id) {
+            const content = document.getElementById(id);
+            const allContents = document.querySelectorAll('.year-content');
+            
+            // Toggle current section
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+            } else {
+                // Close all other sections
+                allContents.forEach(c => c.classList.remove('active'));
+                // Open clicked section
+                content.classList.add('active');
+            }
+        }
+        
+        // Make checklists interactive
+        document.addEventListener('DOMContentLoaded', function() {
+            const checklistItems = document.querySelectorAll('.checklist li');
+            checklistItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    if (this.style.textDecoration === 'line-through') {
+                        this.style.textDecoration = 'none';
+                        this.style.opacity = '1';
+                        this.style.color = '#333';
+                    } else {
+                        this.style.textDecoration = 'line-through';
+                        this.style.opacity = '0.6';
+                        this.style.color = '#999';
+                    }
+                });
+            });
+        });
+        
+        // Add print friendly functionality
+        window.addEventListener('beforeprint', function() {
+            document.querySelectorAll('.year-content').forEach(content => {
+                content.style.display = 'block';
+            });
+        });
+    </script>
+</body>
+</html>

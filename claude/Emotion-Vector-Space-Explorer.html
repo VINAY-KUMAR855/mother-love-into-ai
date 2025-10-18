@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Vector Space Explorer - Linear Algebra in AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .github-badge {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 25px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 25px;
+            font-size: 0.9em;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin: 20px 0 15px 0;
+            font-size: 1.3em;
+        }
+
+        .control-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .control-group {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .control-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+
+        .slider-container {
+            margin: 15px 0;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #e0e0e0;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            cursor: pointer;
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            cursor: pointer;
+            border: none;
+        }
+
+        .canvas-container {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        canvas {
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .vector-display {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid #43e97b;
+            font-family: 'Courier New', monospace;
+        }
+
+        .matrix-display {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #ff6b6b;
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #4CAF50;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 5px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .emotion-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 5px solid #667eea;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .emotion-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .emotion-card.active {
+            background: linear-gradient(135deg, #e0f7fa 0%, #e1f5fe 100%);
+            border-left: 5px solid #43e97b;
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 3px solid #4CAF50;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 12px 25px;
+            background: #e0e0e0;
+            border: none;
+            border-radius: 10px 10px 0 0;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .control-panel {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 1.8em;
+            }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .legend {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 Emotion Vector Space Explorer</h1>
+            <div class="subtitle">Understanding AI Emotions through Linear Algebra</div>
+            <div class="github-badge">📚 B.Tech 1st Year Project | Linear Algebra in AI Safety</div>
+            <p style="margin-top: 15px; font-size: 0.9em;">
+                Applying Vectors, Matrices, and Linear Transformations to Model Human Emotions
+            </p>
+        </header>
+
+        <div class="content">
+
+            <!-- PROJECT OVERVIEW -->
+            <div class="section">
+                <h2>📖 Project Overview</h2>
+                <p style="line-height: 1.8; margin-bottom: 15px;">
+                    This interactive tool demonstrates how <strong>Linear Algebra concepts</strong> are used in 
+                    <strong>AI emotion recognition systems</strong>. In AI safety and emotion-aware systems 
+                    (like building "mother's love" into AI), we represent emotions as vectors in a 
+                    mathematical space where we can:
+                </p>
+                <ul style="line-height: 2; margin-left: 30px;">
+                    <li><strong>Vectors:</strong> Represent emotions as multidimensional vectors</li>
+                    <li><strong>Vector Operations:</strong> Add, subtract, scale emotions (e.g., "happiness" + "excitement")</li>
+                    <li><strong>Linear Transformations:</strong> Transform emotions using matrices (e.g., calming transformation)</li>
+                    <li><strong>Linear Independence:</strong> Check if emotion dimensions are independent</li>
+                    <li><strong>Kernel/Null Space:</strong> Find neutral emotional states</li>
+                    <li><strong>Vector Spaces:</strong> Explore the complete emotion space</li>
+                </ul>
+
+                <div class="info-box">
+                    <strong>🎯 Real-World Application:</strong><br>
+                    In AI systems like emotion recognition, facial expression analysis, and sentiment analysis, 
+                    we use these exact mathematical concepts. For example, Word2Vec and emotion embeddings in 
+                    NLP use vector spaces where emotions/words are vectors, and relationships are geometric!
+                </div>
+
+                <div class="tip-box">
+                    <strong>💝 Connection to "Mother's Love in AI":</strong><br>
+                    A mother understands emotions in context - she can sense combinations of feelings 
+                    (scared + tired = needs comfort). By representing emotions as vectors, AI can understand 
+                    emotional nuance mathematically, just like a mother intuitively understands mixed emotions!
+                </div>
+            </div>
+
+            <!-- TABS -->
+            <div class="section">
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab('vectors')">1. Emotion Vectors</button>
+                    <button class="tab" onclick="switchTab('operations')">2. Vector Operations</button>
+                    <button class="tab" onclick="switchTab('transformations')">3. Linear Transformations</button>
+                    <button class="tab" onclick="switchTab('independence')">4. Linear Independence</button>
+                    <button class="tab" onclick="switchTab('applications')">5. AI Applications</button>
+                </div>
+
+                <!-- TAB 1: EMOTION VECTORS -->
+                <div id="vectors" class="tab-content active">
+                    <h2>📊 Emotion as Vectors in 2D Space</h2>
+                    <p style="margin-bottom: 20px;">
+                        In AI, we represent emotions as vectors with multiple dimensions. Here we use 2D 
+                        (Valence and Arousal) to visualize easily.
+                    </p>
+
+                    <div class="control-panel">
+                        <div class="control-group">
+                            <label>Choose or Create an Emotion:</label>
+                            <div id="emotionPresets"></div>
+                            <div style="margin-top: 20px;">
+                                <button class="btn btn-secondary" onclick="randomEmotion()">🎲 Random Emotion</button>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Custom Emotion Vector:</label>
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span>Valence (Negative ← → Positive)</span>
+                                    <span id="valenceValue">0.0</span>
+                                </div>
+                                <input type="range" id="valenceSlider" min="-100" max="100" value="0" 
+                                       oninput="updateCustomEmotion()">
+                            </div>
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span>Arousal (Calm ← → Excited)</span>
+                                    <span id="arousalValue">0.0</span>
+                                </div>
+                                <input type="range" id="arousalSlider" min="-100" max="100" value="0" 
+                                       oninput="updateCustomEmotion()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="canvas-container">
+                        <canvas id="vectorCanvas" width="600" height="600"></canvas>
+                        <div class="legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #667eea;"></div>
+                                <span>Current Emotion Vector</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #43e97b;"></div>
+                                <span>Basis Vectors (Axes)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vector-display">
+                        <h3>Vector Representation:</h3>
+                        <div id="vectorMath" style="font-size: 1.2em; margin-top: 10px;"></div>
+                        <div style="margin-top: 15px; color: #666;">
+                            <strong>Magnitude (Intensity):</strong> <span id="magnitude">0.00</span><br>
+                            <strong>Direction (Angle):</strong> <span id="angle">0.00°</span>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <strong>📚 Linear Algebra Concepts Used:</strong><br>
+                        • <strong>Vector:</strong> v = [valence, arousal]<br>
+                        • <strong>Magnitude:</strong> ||v|| = √(valence² + arousal²)<br>
+                        • <strong>Direction:</strong> θ = arctan(arousal/valence)<br>
+                        • <strong>Vector Space:</strong> All possible emotions form a 2D vector space ℝ²
+                    </div>
+                </div>
+
+                <!-- TAB 2: VECTOR OPERATIONS -->
+                <div id="operations" class="tab-content">
+                    <h2>➕ Vector Operations: Combining Emotions</h2>
+                    <p style="margin-bottom: 20px;">
+                        Just like in linear algebra, we can add, subtract, and scale emotion vectors!
+                    </p>
+
+                    <div class="control-panel">
+                        <div class="control-group">
+                            <label>Emotion 1:</label>
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span>Valence</span>
+                                    <span id="v1ValenceValue">50</span>
+                                </div>
+                                <input type="range" id="v1Valence" min="-100" max="100" value="50" 
+                                       oninput="updateVectorOperations()">
+                            </div>
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span>Arousal</span>
+                                    <span id="v1ArousalValue">50</span>
+                                </div>
+                                <input type="range" id="v1Arousal" min="-100" max="100" value="50" 
+                                       oninput="updateVectorOperations()">
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Emotion 2:</label>
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span>Valence</span>
+                                    <span id="v2ValenceValue">-50</span>
+                                </div>
+                                <input type="range" id="v2Valence" min="-100" max="100" value="-50" 
+                                       oninput="updateVectorOperations()">
+                            </div>
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span>Arousal</span>
+                                    <span id="v2ArousalValue">30</span>
+                                </div>
+                                <input type="range" id="v2Arousal" min="-100" max="100" value="30" 
+                                       oninput="updateVectorOperations()">
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Operation:</label>
+                            <select id="operationType" onchange="updateVectorOperations()" 
+                                    style="width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ddd;">
+                                <option value="add">Addition (v1 + v2)</option>
+                                <option value="subtract">Subtraction (v1 - v2)</option>
+                                <option value="scale">Scalar Multiplication (2 × v1)</option>
+                            </select>
+                            <div class="slider-container" id="scalarContainer" style="display: none;">
+                                <div class="slider-label">
+                                    <span>Scalar</span>
+                                    <span id="scalarValue">2.0</span>
+                                </div>
+                                <input type="range" id="scalarSlider" min="-30" max="30" value="20" 
+                                       oninput="updateVectorOperations()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="canvas-container">
+                        <canvas id="operationsCanvas" width="600" height="600"></canvas>
+                        <div class="legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #ff6b6b;"></div>
+                                <span>Emotion 1</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #4ecdc4;"></div>
+                                <span>Emotion 2</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #667eea;"></div>
+                                <span>Result</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vector-display" id="operationMath"></div>
+
+                    <div class="info-box">
+                        <strong>📚 Linear Algebra Operations:</strong><br>
+                        • <strong>Addition:</strong> v1 + v2 = [v1x + v2x, v1y + v2y]<br>
+                        • <strong>Subtraction:</strong> v1 - v2 = [v1x - v2x, v1y - v2y]<br>
+                        • <strong>Scalar Multiplication:</strong> c·v = [c·vx, c·vy]<br><br>
+                        
+                        <strong>🤖 AI Application:</strong> In sentiment analysis, we combine word emotion vectors 
+                        to understand sentence sentiment. "Happy" + "Excited" gives a combined positive emotion!
+                    </div>
+                </div>
+
+                <!-- TAB 3: LINEAR TRANSFORMATIONS -->
+                <div id="transformations" class="tab-content">
+                    <h2>🔄 Linear Transformations: Emotion Modulation</h2>
+                    <p style="margin-bottom: 20px;">
+                        In AI emotion regulation (like calming someone down), we use matrix transformations!
+                    </p>
+
+                    <div class="control-panel">
+                        <div class="control-group">
+                            <label>Input Emotion:</label>
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span>Valence</span>
+                                    <span id="inputValenceValue">70</span>
+                                </div>
+                                <input type="range" id="inputValence" min="-100" max="100" value="70" 
+                                       oninput="updateTransformation()">
+                            </div>
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span>Arousal</span>
+                                    <span id="inputArousalValue">80</span>
+                                </div>
+                                <input type="range" id="inputArousal" min="-100" max="100" value="80" 
+                                       oninput="updateTransformation()">
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Transformation Type:</label>
+                            <select id="transformationType" onchange="updateTransformation()" 
+                                    style="width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ddd;">
+                                <option value="calming">Calming (Reduce Arousal)</option>
+                                <option value="energizing">Energizing (Increase Arousal)</option>
+                                <option value="positive">Positive Shift (Increase Valence)</option>
+                                <option value="rotation">Rotation (Change Direction)</option>
+                                <option value="scaling">Scaling (Amplify/Dampen)</option>
+                                <option value="custom">Custom Matrix</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group" id="customMatrixInputs" style="display: none;">
+                            <label>Custom Transformation Matrix:</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-family: monospace;">
+                                <input type="number" id="m11" value="1" step="0.1" style="padding: 8px;">
+                                <input type="number" id="m12" value="0" step="0.1" style="padding: 8px;">
+                                <input type="number" id="m21" value="0" step="0.1" style="padding: 8px;">
+                                <input type="number" id="m22" value="1" step="0.1" style="padding: 8px;">
+                            </div>
+                            <button class="btn btn-secondary" onclick="updateTransformation()" 
+                                    style="margin-top: 10px; width: 100%;">Apply Custom Matrix</button>
+                        </div>
+                    </div>
+
+                    <div class="canvas-container">
+                        <canvas id="transformCanvas" width="600" height="600"></canvas>
+                        <div class="legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #ff6b6b;"></div>
+                                <span>Original Emotion</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #43e97b;"></div>
+                                <span>Transformed Emotion</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="matrix-display" id="transformationMath"></div>
+
+                    <div class="result-box" id="transformResult"></div>
+
+                    <div class="info-box">
+                        <strong>📚 Linear Transformation Concepts:</strong><br>
+                        • <strong>Transformation Matrix T:</strong> Transforms vectors from one space to another<br>
+                        • <strong>Matrix-Vector Multiplication:</strong> v' = T × v<br>
+                        • <strong>Kernel (Null Space):</strong> Emotions that transform to neutral (zero vector)<br>
+                        • <strong>Determinant:</strong> Measures how transformation changes "intensity"<br><br>
+                        
+                        <strong>🤖 AI Application:</strong> In emotion regulation AI (like therapeutic chatbots), 
+                        we apply transformations to guide users from negative to positive emotional states!
+                    </div>
+                </div>
+
+                <!-- TAB 4: LINEAR INDEPENDENCE -->
+                <div id="independence" class="tab-content">
+                    <h2>🔢 Linear Independence: Unique Emotion Dimensions</h2>
+                    <p style="margin-bottom: 20px;">
+                        Are our emotion dimensions (Valence, Arousal) truly independent? Let's check mathematically!
+                    </p>
+
+                    <div class="control-panel">
+                        <div class="control-group">
+                            <label>Emotion Vector 1:</label>
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span>Component 1</span>
+                                    <span id="indep1x">50</span>
+                                </div>
+                                <input type="range" id="indepV1x" min="-100" max="100" value="50" 
+                                       oninput="checkIndependence()">
+                            </div>
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span>Component 2</span>
+                                    <span id="indep1y">0</span>
+                                </div>
+                                <input type="range" id="indepV1y" min="-100" max="100" value="0" 
+                                       oninput="checkIndependence()">
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Emotion Vector 2:</label>
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span>Component 1</span>
+                                    <span id="indep2x">0</span>
+                                </div>
+                                <input type="range" id="indepV2x" min="-100" max="100" value="0" 
+                                       oninput="checkIndependence()">
+                            </div>
+                            <div class="slider-container">
+                                <div class="slider-label">
+                                    <span>Component 2</span>
+                                    <span id="indep2y">50</span>
+                                </div>
+                                <input type="range" id="indepV2y" min="-100" max="100" value="50" 
+                                       oninput="checkIndependence()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="canvas-container">
+                        <canvas id="independenceCanvas" width="600" height="600"></canvas>
+                    </div>
+
+                    <div class="result-box" id="independenceResult"></div>
+
+                    <div class="vector-display" id="independenceMath"></div>
+
+                    <div class="info-box">
+                        <strong>📚 Linear Independence:</strong><br>
+                        Vectors v1 and v2 are <strong>linearly independent</strong> if:<br>
+                        • No vector can be written as a scalar multiple of the other<br>
+                        • c1·v1 + c2·v2 = 0 only when c1 = c2 = 0<br>
+                        • Determinant of [v1 v2] ≠ 0<br><br>
+                        
+                        <strong>🤖 Why It Matters in AI:</strong><br>
+                        In emotion AI, we want independent dimensions! If Valence and Arousal were dependent, 
+                        one would be redundant. Independent dimensions give us the full emotional spectrum!
+                        This is crucial in dimensionality reduction (PCA) and feature selection in ML.
+                    </div>
+                </div>
+
+                <!-- TAB 5: AI APPLICATIONS -->
+                <div id="applications" class="tab-content">
+                    <h2>🤖 Real AI Applications</h2>
+                    
+                    <div class="info-box">
+                        <h3>Where This Math is Used in Real AI Systems:</h3>
+                    </div>
+
+                    <div class="control-group" style="margin: 20px 0;">
+                        <h3>1. Word2Vec & Emotion Embeddings</h3>
+                        <p style="line-height: 1.8;">
+                            In Natural Language Processing (NLP), words are represented as vectors in high-dimensional 
+                            space. Famous example: <code>King - Man + Woman ≈ Queen</code>
+                        </p>
+                        <div class="vector-display">
+                            <strong>Vector Operations on Words:</strong><br>
+                            happy = [0.8, 0.6] (positive, medium arousal)<br>
+                            sad = [-0.7, -0.3] (negative, low arousal)<br>
+                            happy - sad = [1.5, 0.9] (extreme positive difference)<br><br>
+                            
+                            This is used in: Chatbots, Sentiment Analysis, Emotion Recognition
+                        </div>
+                    </div>
+
+                    <div class="control-group" style="margin: 20px 0;">
+                        <h3>2. Facial Expression Recognition</h3>
+                        <p style="line-height: 1.8;">
+                            AI systems (like emotion detection in video calls) use linear algebra to transform 
+                            facial features into emotion vectors.
+                        </p>
+                        <div class="vector-display">
+                            <strong>Pipeline:</strong><br>
+                            1. Extract facial landmarks (68 points) → Vectors<br>
+                            2. Apply PCA (Principal Component Analysis) → Matrix transformation<br>
+                            3. Classify into emotion space → Vector classification<br>
+                            4. Map to emotion categories → Vector nearest neighbor<br><br>
+                            
+                            Companies using this: Affectiva, Microsoft Azure Emotion API, Amazon Rekognition
+                        </div>
+                    </div>
+
+                    <div class="control-group" style="margin: 20px 0;">
+                        <h3>3. Recommendation Systems (Netflix, YouTube)</h3>
+                        <p style="line-height: 1.8;">
+                            User preferences and content are vectors. Recommendations = Vector similarity!
+                        </p>
+                        <div class="vector-display">
+                            <strong>Example:</strong><br>
+                            User preference vector: [comedy: 0.9, action: 0.6, drama: 0.3]<br>
+                            Movie 1 vector: [comedy: 0.8, action: 0.2, drama: 0.1]<br>
+                            Movie 2 vector: [comedy: 0.1, action: 0.9, drama: 0.8]<br><br>
+                            
+                            Cosine similarity (dot product) tells which movie to recommend!
+                        </div>
+                    </div>
+
+                    <div class="control-group" style="margin: 20px 0;">
+                        <h3>4. Neural Networks</h3>
+                        <p style="line-height: 1.8;">
+                            Every layer in a neural network is a linear transformation (matrix multiplication) 
+                            followed by activation!
+                        </p>
+                        <div class="matrix-display">
+<pre>Layer output = Activation(W × input + b)
+                ↑              ↑
+           Activation    Matrix transformation!
+
+Where:
+W = Weight matrix (learned during training)
+input = Input vector
+b = Bias vector
+</pre>
+                        </div>
+                    </div>
+
+                    <div class="tip-box">
+                        <h3>💝 Building "Mother's Love" into AI:</h3>
+                        <p style="line-height: 1.8;">
+                            A mother understands emotions in context and nuance. By using vector spaces:<br><br>
+                            
+                            • <strong>Contextual Understanding:</strong> Emotion vectors can represent mixed feelings 
+                            (scared + tired = needs extra comfort)<br>
+                            
+                            • <strong>Emotional Intelligence:</strong> Transformations model how to respond 
+                            (apply calming transformation to anxious state)<br>
+                            
+                            • <strong>Empathy Modeling:</strong> Vector similarity measures emotional distance 
+                            ("I understand how you feel" = similar emotion vectors)<br>
+                            
+                            • <strong>Adaptive Response:</strong> Linear transformations model how to guide someone 
+                            from negative to positive state<br><br>
+                            
+                            This is the mathematical foundation of emotionally intelligent AI! 🌟
+                        </p>
+                    </div>
+
+                    <div class="result-box">
+                        <h3>🎓 Next Steps for Your Learning:</h3>
+                        <ol style="line-height: 2; margin-top: 10px;">
+                            <li>Study <strong>Principal Component Analysis (PCA)</strong> - dimensionality reduction</li>
+                            <li>Learn <strong>Eigenvalues & Eigenvectors</strong> - crucial for understanding transformations</li>
+                            <li>Explore <strong>Singular Value Decomposition (SVD)</strong> - used in recommendation systems</li>
+                            <li>Understand <strong>Gradient Descent</strong> - optimization in neural networks</li>
+                            <li>Practice with <strong>NumPy/PyTorch</strong> - implement these in code!</li>
+                        </ol>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- GITHUB INSTRUCTIONS -->
+            <div class="section">
+                <h2>📦 GitHub Upload Instructions</h2>
+                
+                <div class="tip-box">
+                    <h3>How to Upload This Project to GitHub:</h3>
+                    <ol style="line-height: 2; margin-top: 10px;">
+                        <li>Save this file as <code>index.html</code></li>
+                        <li>Create a new repository on GitHub: "Emotion-Vector-Space-Explorer"</li>
+                        <li>Add a README.md with:
+                            <ul style="margin-top: 10px; margin-left: 20px;">
+                                <li>Project title and description</li>
+                                <li>Your name and "B.Tech 1st Year - Linear Algebra Project"</li>
+                                <li>Concepts demonstrated (vectors, matrices, transformations, etc.)</li>
+                                <li>How to run (just open index.html in browser)</li>
+                                <li>Future improvements you plan</li>
+                            </ul>
+                        </li>
+                        <li>Push to GitHub</li>
+                        <li>Enable GitHub Pages in repository settings</li>
+                        <li>Share the live link: <code>https://yourusername.github.io/Emotion-Vector-Space-Explorer/</code></li>
+                    </ol>
+                </div>
+
+                <div class="result-box">
+                    <strong>💡 README.md Template:</strong>
+                    <div class="matrix-display">
+<pre># 🧠 Emotion Vector Space Explorer
+
+**Linear Algebra in AI Emotion Recognition**
+
+## 📚 Project Overview
+Interactive visualization demonstrating how Linear Algebra concepts 
+are applied in AI emotion recognition and sentiment analysis systems.
+
+## 🎯 Concepts Demonstrated
+- Vectors & Vector Spaces
+- Vector Operations (Addition, Subtraction, Scalar Multiplication)
+- Linear Transformations using Matrices
+- Linear Independence
+- Kernel/Null Space
+- Real-world AI Applications
+
+## 🛠️ Technologies Used
+- HTML5 Canvas for visualization
+- Vanilla JavaScript for calculations
+- Linear Algebra mathematics
+
+## 🚀 How to Run
+Simply open `index.html` in any modern web browser. No installation needed!
+
+## 👨‍🎓 Author
+[Your Name] - B.Tech 1st Year Student
+Goal: Building AI Safety Systems with Emotional Intelligence
+
+## 🔮 Future Enhancements
+- [ ] 3D emotion space visualization
+- [ ] Real-time facial expression integration
+- [ ] More transformation types
+- [ ] Export emotion data
+
+## 📝 License
+MIT License - Feel free to learn and modify!
+</pre>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <footer>
+            <h3>🎓 Linear Algebra Concepts Demonstrated</h3>
+            <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin: 20px 0;">
+                <div>✓ Vectors</div>
+                <div>✓ Vector Operations</div>
+                <div>✓ Vector Spaces</div>
+                <div>✓ Linear Transformations</div>
+                <div>✓ Matrices</div>
+                <div>✓ Linear Independence</div>
+                <div>✓ Kernel/Null Space</div>
+            </div>
+            <p style="margin-top: 20px;">
+                Made with ❤️ by a B.Tech 1st Year Student | Goal: AI Safety Engineering
+            </p>
+            <p style="margin-top: 10px; font-size: 0.9em; opacity: 0.8;">
+                Applying Mathematics to Build Emotionally Intelligent AI Systems
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // ==================== GLOBAL VARIABLES ====================
+        const predefinedEmotions = {
+            'Happy': { valence: 80, arousal: 60, color: '#FFD700' },
+            'Sad': { valence: -70, arousal: -40, color: '#4169E1' },
+            'Angry': { valence: -60, arousal: 80, color: '#DC143C' },
+            'Calm': { valence: 40, arousal: -60, color: '#90EE90' },
+            'Anxious': { valence: -30, arousal: 70, color: '#FF8C00' },
+            'Excited': { valence: 70, arousal: 90, color: '#FF1493' },
+            'Bored': { valence: -20, arousal: -80, color: '#808080' },
+            'Content': { valence: 60, arousal: -30, color: '#87CEEB' }
+        };
+
+        let currentEmotion = { valence: 0, arousal: 0 };
+
+        // ==================== TAB SWITCHING ====================
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Deactivate all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Activate selected tab
+            event.target.classList.add('active');
+            
+            // Initialize the canvas for the selected tab
+            if (tabName === 'vectors') {
+                drawVectorCanvas();
+            } else if (tabName === 'operations') {
+                updateVectorOperations();
+            } else if (tabName === 'transformations') {
+                updateTransformation();
+            } else if (tabName === 'independence') {
+                checkIndependence();
+            }
+        }
+
+        // ==================== INITIALIZE ====================
+        function init() {
+            // Create emotion preset buttons
+            const presetContainer = document.getElementById('emotionPresets');
+            Object.keys(predefinedEmotions).forEach(name => {
+                const card = document.createElement('div');
+                card.className = 'emotion-card';
+                card.innerHTML = `<strong>${name}</strong>`;
+                card.onclick = () => selectEmotion(name);
+                presetContainer.appendChild(card);
+            });
+
+            // Initialize first tab
+            drawVectorCanvas();
+            
+            // Set up transformation type change listener
+            document.getElementById('transformationType').addEventListener('change', (e) => {
+                document.getElementById('customMatrixInputs').style.display = 
+                    e.target.value === 'custom' ? 'block' : 'none';
+            });
+
+            // Set up operation type change listener
+            document.getElementById('operationType').addEventListener('change', (e) => {
+                document.getElementById('scalarContainer').style.display = 
+                    e.target.value === 'scale' ? 'block' : 'none';
+            });
+        }
+
+        // ==================== VECTOR CANVAS (TAB 1) ====================
+        function drawVectorCanvas() {
+            const canvas = document.getElementById('vectorCanvas');
+            const ctx = canvas.getContext('2d');
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const scale = 2.5;
+
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw grid
+            ctx.strokeStyle = '#e0e0e0';
+            ctx.lineWidth = 1;
+            for (let i = -100; i <= 100; i += 20) {
+                // Vertical lines
+                ctx.beginPath();
+                ctx.moveTo(centerX + i * scale, 0);
+                ctx.lineTo(centerX + i * scale, canvas.height);
+                ctx.stroke();
+                
+                // Horizontal lines
+                ctx.beginPath();
+                ctx.moveTo(0, centerY + i * scale);
+                ctx.lineTo(canvas.width, centerY + i * scale);
+                ctx.stroke();
+            }
+
+            // Draw axes
+            ctx.strokeStyle = '#43e97b';
+            ctx.lineWidth = 2;
+            
+            // X-axis (Valence)
+            ctx.beginPath();
+            ctx.moveTo(0, centerY);
+            ctx.lineTo(canvas.width, centerY);
+            ctx.stroke();
+            
+            // Y-axis (Arousal)
+            ctx.beginPath();
+            ctx.moveTo(centerX, 0);
+            ctx.lineTo(centerX, canvas.height);
+            ctx.stroke();
+
+            // Draw axis labels
+            ctx.fillStyle = '#333';
+            ctx.font = '14px Arial';
+            ctx.fillText('Valence (+)', canvas.width - 80, centerY - 10);
+            ctx.fillText('Arousal (+)', centerX + 10, 20);
+            ctx.fillText('Negative', 10, centerY - 10);
+            ctx.fillText('Calm', centerX + 10, canvas.height - 10);
+
+            // Draw emotion vector
+            const x = currentEmotion.valence * scale;
+            const y = -currentEmotion.arousal * scale; // Negative because canvas Y is inverted
+
+            ctx.strokeStyle = '#667eea';
+            ctx.fillStyle = '#667eea';
+            ctx.lineWidth = 3;
+            
+            // Draw arrow
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.lineTo(centerX + x, centerY + y);
+            ctx.stroke();
+
+            // Draw arrowhead
+            const angle = Math.atan2(y, x);
+            const arrowLength = 15;
+            ctx.beginPath();
+            ctx.moveTo(centerX + x, centerY + y);
+            ctx.lineTo(
+                centerX + x - arrowLength * Math.cos(angle - Math.PI / 6),
+                centerY + y - arrowLength * Math.sin(angle - Math.PI / 6)
+            );
+            ctx.lineTo(
+                centerX + x - arrowLength * Math.cos(angle + Math.PI / 6),
+                centerY + y - arrowLength * Math.sin(angle + Math.PI / 6)
+            );
+            ctx.closePath();
+            ctx.fill();
+
+            // Draw point
+            ctx.beginPath();
+            ctx.arc(centerX + x, centerY + y, 6, 0, 2 * Math.PI);
+            ctx.fill();
+
+            // Update vector display
+            updateVectorDisplay();
+        }
+
+        function updateVectorDisplay() {
+            const magnitude = Math.sqrt(
+                currentEmotion.valence ** 2 + currentEmotion.arousal ** 2
+            ).toFixed(2);
+            
+            const angleRad = Math.atan2(currentEmotion.arousal, currentEmotion.valence);
+            const angleDeg = (angleRad * 180 / Math.PI).toFixed(2);
+
+            document.getElementById('vectorMath').innerHTML = `
+                <strong>v</strong> = [${currentEmotion.valence.toFixed(1)}, ${currentEmotion.arousal.toFixed(1)}]
+            `;
+            
+            document.getElementById('magnitude').textContent = magnitude;
+            document.getElementById('angle').textContent = angleDeg + '°';
+        }
+
+        function selectEmotion(name) {
+            const emotion = predefinedEmotions[name];
+            currentEmotion = { valence: emotion.valence, arousal: emotion.arousal };
+            
+            document.getElementById('valenceSlider').value = emotion.valence;
+            document.getElementById('arousalSlider').value = emotion.arousal;
+            document.getElementById('valenceValue').textContent = (emotion.valence / 100).toFixed(1);
+            document.getElementById('arousalValue').textContent = (emotion.arousal / 100).toFixed(1);
+            
+            // Highlight selected card
+            document.querySelectorAll('.emotion-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            drawVectorCanvas();
+        }
+
+        function updateCustomEmotion() {
+            const valence = parseFloat(document.getElementById('valenceSlider').value);
+            const arousal = parseFloat(document.getElementById('arousalSlider').value);
+            
+            currentEmotion = { valence, arousal };
+            
+            document.getElementById('valenceValue').textContent = (valence / 100).toFixed(1);
+            document.getElementById('arousalValue').textContent = (arousal / 100).toFixed(1);
+            
+            drawVectorCanvas();
+        }
+
+        function randomEmotion() {
+            const valence = Math.random() * 200 - 100;
+            const arousal = Math.random() * 200 - 100;
+            
+            currentEmotion = { valence, arousal };
+            
+            document.getElementById('valenceSlider').value = valence;
+            document.getElementById('arousalSlider').value = arousal;
+            document.getElementById('valenceValue').textContent = (valence / 100).toFixed(1);
+            document.getElementById('arousalValue').textContent = (arousal / 100).toFixed(1);
+            
+            drawVectorCanvas();
+        }
+
+        // ==================== VECTOR OPERATIONS (TAB 2) ====================
+        function updateVectorOperations() {
+            const v1x = parseFloat(document.getElementById('v1Valence').value);
+            const v1y = parseFloat(document.getElementById('v1Arousal').value);
+            const v2x = parseFloat(document.getElementById('v2Valence').value);
+            const v2y = parseFloat(document.getElementById('v2Arousal').value);
+            
+            document.getElementById('v1ValenceValue').textContent = v1x.toFixed(0);
+            document.getElementById('v1ArousalValue').textContent = v1y.toFixed(0);
+            document.getElementById('v2ValenceValue').textContent = v2x.toFixed(0);
+            document.getElementById('v2ArousalValue').textContent = v2y.toFixed(0);
+
+            const operation = document.getElementById('operationType').value;
+            let resultX, resultY, operationText;
+
+            if (operation === 'add') {
+                resultX = v1x + v2x;
+                resultY = v1y + v2y;
+                operationText = `
+                    <h3>Vector Addition:</h3>
+                    v1 + v2 = [${v1x}, ${v1y}] + [${v2x}, ${v2y}]<br>
+                    = [${v1x} + ${v2x}, ${v1y} + ${v2y}]<br>
+                    = <strong>[${resultX}, ${resultY}]</strong>
+                `;
+            } else if (operation === 'subtract') {
+                resultX = v1x - v2x;
+                resultY = v1y - v2y;
+                operationText = `
+                    <h3>Vector Subtraction:</h3>
+                    v1 - v2 = [${v1x}, ${v1y}] - [${v2x}, ${v2y}]<br>
+                    = [${v1x} - ${v2x}, ${v1y} - ${v2y}]<br>
+                    = <strong>[${resultX}, ${resultY}]</strong>
+                `;
+            } else {
+                const scalar = parseFloat(document.getElementById('scalarSlider').value) / 10;
+                document.getElementById('scalarValue').textContent = scalar.toFixed(1);
+                resultX = scalar * v1x;
+                resultY = scalar * v1y;
+                operationText = `
+                    <h3>Scalar Multiplication:</h3>
+                    ${scalar.toFixed(1)} × v1 = ${scalar.toFixed(1)} × [${v1x}, ${v1y}]<br>
+                    = [${scalar.toFixed(1)} × ${v1x}, ${scalar.toFixed(1)} × ${v1y}]<br>
+                    = <strong>[${resultX.toFixed(1)}, ${resultY.toFixed(1)}]</strong>
+                `;
+            }
+
+            document.getElementById('operationMath').innerHTML = operationText;
+            
+            // Draw operations canvas
+            drawOperationsCanvas(v1x, v1y, v2x, v2y, resultX, resultY, operation);
+        }
+
+        function drawOperationsCanvas(v1x, v1y, v2x, v2y, rx, ry, operation) {
+            const canvas = document.getElementById('operationsCanvas');
+            const ctx = canvas.getContext('2d');
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const scale = 2.5;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw grid and axes (same as before)
+            ctx.strokeStyle = '#e0e0e0';
+            ctx.lineWidth = 1;
+            for (let i = -100; i <= 100; i += 20) {
+                ctx.beginPath();
+                ctx.moveTo(centerX + i * scale, 0);
+                ctx.lineTo(centerX + i * scale, canvas.height);
+                ctx.stroke();
+                
+                ctx.beginPath();
+                ctx.moveTo(0, centerY + i * scale);
+                ctx.lineTo(canvas.width, centerY + i * scale);
+                ctx.stroke();
+            }
+
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, centerY);
+            ctx.lineTo(canvas.width, centerY);
+            ctx.moveTo(centerX, 0);
+            ctx.lineTo(centerX, canvas.height);
+            ctx.stroke();
+
+            // Draw vectors
+            if (operation !== 'scale') {
+                // Draw v1
+                drawArrow(ctx, centerX, centerY, centerX + v1x * scale, centerY - v1y * scale, '#ff6b6b', 3);
+                
+                // Draw v2
+                drawArrow(ctx, centerX, centerY, centerX + v2x * scale, centerY - v2y * scale, '#4ecdc4', 3);
+            } else {
+                // For scalar multiplication, just show v1
+                drawArrow(ctx, centerX, centerY, centerX + v1x * scale, centerY - v1y * scale, '#ff6b6b', 3);
+            }
+
+            // Draw result
+            drawArrow(ctx, centerX, centerY, centerX + rx * scale, centerY - ry * scale, '#667eea', 4);
+        }
+
+        function drawArrow(ctx, fromX, fromY, toX, toY, color, width) {
+            ctx.strokeStyle = color;
+            ctx.fillStyle = color;
+            ctx.lineWidth = width;
+            
+            ctx.beginPath();
+            ctx.moveTo(fromX, fromY);
+            ctx.lineTo(toX, toY);
+            ctx.stroke();
+
+            const angle = Math.atan2(toY - fromY, toX - fromX);
+            const arrowLength = 12;
+            
+            ctx.beginPath();
+            ctx.moveTo(toX, toY);
+            ctx.lineTo(
+                toX - arrowLength * Math.cos(angle - Math.PI / 6),
+                toY - arrowLength * Math.sin(angle - Math.PI / 6)
+            );
+            ctx.lineTo(
+                toX - arrowLength * Math.cos(angle + Math.PI / 6),
+                toY - arrowLength * Math.sin(angle + Math.PI / 6)
+            );
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        // ==================== LINEAR TRANSFORMATIONS (TAB 3) ====================
+        function updateTransformation() {
+            const inputX = parseFloat(document.getElementById('inputValence').value);
+            const inputY = parseFloat(document.getElementById('inputArousal').value);
+            
+            document.getElementById('inputValenceValue').textContent = inputX.toFixed(0);
+            document.getElementById('inputArousalValue').textContent = inputY.toFixed(0);
+
+            const type = document.getElementById('transformationType').value;
+            let matrix = [[1, 0], [0, 1]]; // Identity matrix
+            let description = '';
+
+            if (type === 'calming') {
+                matrix = [[1, 0], [0, 0.3]]; // Reduce arousal
+                description = 'Calming Transformation (Reduce Arousal by 70%)';
+            } else if (type === 'energizing') {
+                matrix = [[1, 0], [0, 2]]; // Increase arousal
+                description = 'Energizing Transformation (Double Arousal)';
+            } else if (type === 'positive') {
+                matrix = [[1.5, 0], [0, 1]]; // Increase valence
+                description = 'Positive Shift (Increase Valence by 50%)';
+            } else if (type === 'rotation') {
+                const angle = Math.PI / 4; // 45 degrees
+                matrix = [
+                    [Math.cos(angle), -Math.sin(angle)],
+                    [Math.sin(angle), Math.cos(angle)]
+                ];
+                description = 'Rotation Transformation (45° counterclockwise)';
+            } else if (type === 'scaling') {
+                matrix = [[1.5, 0], [0, 1.5]]; // Amplify
+                description = 'Scaling Transformation (Amplify by 1.5x)';
+            } else if (type === 'custom') {
+                matrix = [
+                    [parseFloat(document.getElementById('m11').value), 
+                     parseFloat(document.getElementById('m12').value)],
+                    [parseFloat(document.getElementById('m21').value), 
+                     parseFloat(document.getElementById('m22').value)]
+                ];
+                description = 'Custom Transformation Matrix';
+            }
+
+            // Apply transformation: v' = T × v
+            const outputX = matrix[0][0] * inputX + matrix[0][1] * inputY;
+            const outputY = matrix[1][0] * inputX + matrix[1][1] * inputY;
+
+            // Calculate determinant
+            const det = matrix[0][0] * matrix[1][1] - matrix[0][1] * matrix[1][0];
+
+            // Display transformation
+            document.getElementById('transformationMath').innerHTML = `
+<strong>${description}</strong>
+
+Transformation Matrix T:
+┌                    ┐
+│ ${matrix[0][0].toFixed(2)}    ${matrix[0][1].toFixed(2)} │
+│ ${matrix[1][0].toFixed(2)}    ${matrix[1][1].toFixed(2)} │
+└                    ┘
+
+Matrix-Vector Multiplication:
+v' = T × v
+
+┌                    ┐   ┌      ┐   ┌         ┐
+│ ${matrix[0][0].toFixed(2)}    ${matrix[0][1].toFixed(2)} │ × │ ${inputX.toFixed(0)} │ = │ ${outputX.toFixed(1)} │
+│ ${matrix[1][0].toFixed(2)}    ${matrix[1][1].toFixed(2)} │   │ ${inputY.toFixed(0)} │   │ ${outputY.toFixed(1)} │
+└                    ┘   └      ┘   └         ┘
+
+Calculation:
+v'x = ${matrix[0][0].toFixed(2)} × ${inputX.toFixed(0)} + ${matrix[0][1].toFixed(2)} × ${inputY.toFixed(0)} = ${outputX.toFixed(1)}
+v'y = ${matrix[1][0].toFixed(2)} × ${inputX.toFixed(0)} + ${matrix[1][1].toFixed(2)} × ${inputY.toFixed(0)} = ${outputY.toFixed(1)}
+
+<strong>Result: v' = [${outputX.toFixed(1)}, ${outputY.toFixed(1)}]</strong>
+            `;
+
+            document.getElementById('transformResult').innerHTML = `
+                <strong>Transformation Results:</strong><br>
+                Original Emotion: [${inputX.toFixed(0)}, ${inputY.toFixed(0)}]<br>
+                Transformed Emotion: [${outputX.toFixed(1)}, ${outputY.toFixed(1)}]<br>
+                Determinant (Scale Factor): ${det.toFixed(2)}<br>
+                ${det === 0 ? '<span style="color: red;">⚠️ Transformation collapses dimension!</span>' : ''}
+                ${det < 0 ? '<span style="color: orange;">⚠️ Transformation reverses orientation!</span>' : ''}
+            `;
+
+            // Draw transformation canvas
+            drawTransformCanvas(inputX, inputY, outputX, outputY);
+        }
+
+        function drawTransformCanvas(ix, iy, ox, oy) {
+            const canvas = document.getElementById('transformCanvas');
+            const ctx = canvas.getContext('2d');
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const scale = 2;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw grid and axes
+            ctx.strokeStyle = '#e0e0e0';
+            ctx.lineWidth = 1;
+            for (let i = -150; i <= 150; i += 30) {
+                ctx.beginPath();
+                ctx.moveTo(centerX + i * scale, 0);
+                ctx.lineTo(centerX + i * scale, canvas.height);
+                ctx.stroke();
+                
+                ctx.beginPath();
+                ctx.moveTo(0, centerY + i * scale);
+                ctx.lineTo(canvas.width, centerY + i * scale);
+                ctx.stroke();
+            }
+
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, centerY);
+            ctx.lineTo(canvas.width, centerY);
+            ctx.moveTo(centerX, 0);
+            ctx.lineTo(centerX, canvas.height);
+            ctx.stroke();
+
+            // Draw original vector
+            drawArrow(ctx, centerX, centerY, centerX + ix * scale, centerY - iy * scale, '#ff6b6b', 3);
+            
+            // Draw transformed vector
+            drawArrow(ctx, centerX, centerY, centerX + ox * scale, centerY - oy * scale, '#43e97b', 4);
+        }
+
+        // ==================== LINEAR INDEPENDENCE (TAB 4) ====================
+        function checkIndependence() {
+            const v1x = parseFloat(document.getElementById('indepV1x').value);
+            const v1y = parseFloat(document.getElementById('indepV1y').value);
+            const v2x = parseFloat(document.getElementById('indepV2x').value);
+            const v2y = parseFloat(document.getElementById('indepV2y').value);
+            
+            document.getElementById('indep1x').textContent = v1x.toFixed(0);
+            document.getElementById('indep1y').textContent = v1y.toFixed(0);
+            document.getElementById('indep2x').textContent = v2x.toFixed(0);
+            document.getElementById('indep2y').textContent = v2y.toFixed(0);
+
+            // Calculate determinant
+            const det = v1x * v2y - v1y * v2x;
+            const isIndependent = Math.abs(det) > 0.1; // Small threshold for floating point
+
+            // Check if one is scalar multiple of other
+            let isScalarMultiple = false;
+            let scalar = 0;
+            if (v1x !== 0 && v2x !== 0) {
+                scalar = v2x / v1x;
+                if (Math.abs(v2y - scalar * v1y) < 0.1) {
+                    isScalarMultiple = true;
+                }
+            }
+
+            document.getElementById('independenceResult').innerHTML = `
+                <h3>${isIndependent ? '✅ Vectors are Linearly INDEPENDENT!' : '❌ Vectors are Linearly DEPENDENT!'}</h3>
+                <p style="margin-top: 10px; font-size: 1.1em;">
+                    ${isIndependent ? 
+                    'These vectors span a 2D space. They are NOT scalar multiples of each other. They form a valid basis!' : 
+                    'These vectors are scalar multiples or one/both are zero. They lie on the same line and only span a 1D space!'}
+                </p>
+                ${isScalarMultiple ? `<p style="margin-top: 10px; color: #ff6b6b;">v2 ≈ ${scalar.toFixed(2)} × v1</p>` : ''}
+            `;
+
+            document.getElementById('independenceMath').innerHTML = `
+                <h3>Linear Independence Test:</h3>
+                
+                <strong>Method 1: Determinant Test</strong><br>
+                For vectors v1 = [${v1x}, ${v1y}] and v2 = [${v2x}, ${v2y}]<br><br>
+                
+                Form matrix: [v1 v2] = ┌          ┐<br>
+                                        │ ${v1x}   ${v2x} │<br>
+                                        │ ${v1y}   ${v2y} │<br>
+                                        └          ┘<br><br>
+                
+                Calculate determinant:<br>
+                det = (${v1x})(${v2y}) - (${v1y})(${v2x})<br>
+                det = ${(v1x * v2y).toFixed(1)} - ${(v1y * v2x).toFixed(1)}<br>
+                <strong>det = ${det.toFixed(2)}</strong><br><br>
+                
+                <strong>Result:</strong> ${Math.abs(det) > 0.1 ? 
+                'det ≠ 0 → Vectors are INDEPENDENT ✓' : 
+                'det = 0 → Vectors are DEPENDENT ✗'}<br><br>
+                
+                <strong>Method 2: Linear Combination Test</strong><br>
+                c1·v1 + c2·v2 = 0 only has solution c1 = c2 = 0?<br>
+                ${isIndependent ? 'YES → Independent' : 'NO → Dependent (infinite solutions exist)'}
+            `;
+
+            // Draw independence canvas
+            drawIndependenceCanvas(v1x, v1y, v2x, v2y, isIndependent);
+        }
+
+        function drawIndependenceCanvas(v1x, v1y, v2x, v2y, independent) {
+            const canvas = document.getElementById('independenceCanvas');
+            const ctx = canvas.getContext('2d');
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const scale = 2.5;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw grid and axes
+            ctx.strokeStyle = '#e0e0e0';
+            ctx.lineWidth = 1;
+            for (let i = -100; i <= 100; i += 20) {
+                ctx.beginPath();
+                ctx.moveTo(centerX + i * scale, 0);
+                ctx.lineTo(centerX + i * scale, canvas.height);
+                ctx.stroke();
+                
+                ctx.beginPath();
+                ctx.moveTo(0, centerY + i * scale);
+                ctx.lineTo(canvas.width, centerY + i * scale);
+                ctx.stroke();
+            }
+
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, centerY);
+            ctx.lineTo(canvas.width, centerY);
+            ctx.moveTo(centerX, 0);
+            ctx.lineTo(centerX, canvas.height);
+            ctx.stroke();
+
+            // Draw span regions if independent
+            if (independent && v1x !== 0 && v2x !== 0) {
+                ctx.fillStyle = 'rgba(102, 126, 234, 0.1)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                ctx.font = '16px Arial';
+                ctx.fillStyle = '#667eea';
+                ctx.fillText('Span: All of ℝ²', centerX - 50, 30);
+            }
+
+            // Draw vectors
+            drawArrow(ctx, centerX, centerY, centerX + v1x * scale, centerY - v1y * scale, '#ff6b6b', 4);
+            drawArrow(ctx, centerX, centerY, centerX + v2x * scale, centerY - v2y * scale, '#4ecdc4', 4);
+
+            // Draw labels
+            ctx.fillStyle = '#ff6b6b';
+            ctx.font = 'bold 16px Arial';
+            ctx.fillText('v1', centerX + v1x * scale + 10, centerY - v1y * scale - 10);
+            
+            ctx.fillStyle = '#4ecdc4';
+            ctx.fillText('v2', centerX + v2x * scale + 10, centerY - v2y * scale - 10);
+        }
+
+        // ==================== INITIALIZE ON LOAD ====================
+        window.onload = init;
+    </script>
+</body>
+</html>

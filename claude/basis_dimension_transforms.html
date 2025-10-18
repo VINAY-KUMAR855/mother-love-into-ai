@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basis, Dimension & Linear Transformations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #16a085;
+        }
+        .definition {
+            background-color: #e8f4f8;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            margin: 15px 0;
+        }
+        .example {
+            background-color: #fff9e6;
+            padding: 15px;
+            border-left: 4px solid #f39c12;
+            margin: 15px 0;
+        }
+        .important {
+            background-color: #ffe6e6;
+            padding: 15px;
+            border-left: 4px solid #e74c3c;
+            margin: 15px 0;
+        }
+        .intuition {
+            background-color: #e8f8f5;
+            padding: 15px;
+            border-left: 4px solid #1abc9c;
+            margin: 15px 0;
+        }
+        .ai-connection {
+            background-color: #f0e6ff;
+            padding: 15px;
+            border-left: 4px solid #9b59b6;
+            margin: 15px 0;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        .theorem {
+            background-color: #fff3e0;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #ff9800;
+            border-radius: 5px;
+        }
+        ul {
+            margin: 10px 0;
+        }
+        li {
+            margin: 8px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 10px;
+        }
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+        .matrix {
+            font-family: monospace;
+            display: inline-block;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Basis, Dimension & Linear Transformations</h1>
+        <p><strong>Advanced Linear Algebra for AI Safety Engineers</strong></p>
+        
+        <hr>
+        
+        <h2>📚 Part 1: LINEAR INDEPENDENCE - The Foundation</h2>
+        
+        <div class="intuition">
+            <h3>💡 Why Start Here?</h3>
+            <p>Before understanding BASIS, we need to understand LINEAR INDEPENDENCE. It's like asking: "Do these vectors give us NEW information, or are they redundant?"</p>
+        </div>
+
+        <div class="definition">
+            <h3>Definition: Linear Independence</h3>
+            <p>Vectors v₁, v₂, ..., vₖ are <strong>linearly independent</strong> if the ONLY solution to:</p>
+            <p style="text-align: center;"><strong>c₁v₁ + c₂v₂ + ... + cₖvₖ = 0</strong></p>
+            <p>is c₁ = c₂ = ... = cₖ = 0 (the trivial solution)</p>
+            <br>
+            <p>If there are other solutions (non-trivial), the vectors are <strong>linearly dependent</strong>.</p>
+        </div>
+
+        <div class="intuition">
+            <h3>💡 Intuition:</h3>
+            <p><strong>Independent:</strong> No vector can be written as a combination of others. Each brings NEW direction.</p>
+            <p><strong>Dependent:</strong> At least one vector is redundant - it can be made from the others.</p>
+            <p><strong>Think of it as:</strong> Independent vectors are like independent thoughts - none is just a rehash of the others!</p>
+        </div>
+
+        <div class="example">
+            <h3>Example 1: Testing Independence in ℝ²</h3>
+            <p><strong>Vectors:</strong> v₁ = (1, 2), v₂ = (3, 4)</p>
+            <p><strong>Test:</strong> Solve c₁(1, 2) + c₂(3, 4) = (0, 0)</p>
+            <p>This gives us:</p>
+            <ul>
+                <li>c₁ + 3c₂ = 0</li>
+                <li>2c₁ + 4c₂ = 0</li>
+            </ul>
+            <p>From first equation: c₁ = -3c₂</p>
+            <p>Substitute: 2(-3c₂) + 4c₂ = -6c₂ + 4c₂ = -2c₂ = 0</p>
+            <p>So c₂ = 0, which means c₁ = 0</p>
+            <p><strong>Result: INDEPENDENT! ✓</strong> Only trivial solution exists.</p>
+        </div>
+
+        <div class="example">
+            <h3>Example 2: Dependent Vectors</h3>
+            <p><strong>Vectors:</strong> v₁ = (1, 2), v₂ = (2, 4)</p>
+            <p>Notice: v₂ = 2·v₁ (obvious dependency!)</p>
+            <p><strong>Test:</strong> c₁(1, 2) + c₂(2, 4) = (0, 0)</p>
+            <p>Try c₁ = 2, c₂ = -1:</p>
+            <p>2(1, 2) + (-1)(2, 4) = (2, 4) + (-2, -4) = (0, 0) ✓</p>
+            <p><strong>Result: DEPENDENT! ✗</strong> Non-trivial solution exists.</p>
+        </div>
+
+        <div class="important">
+            <h3>🎯 Quick Tests for Independence:</h3>
+            <ol>
+                <li><strong>Visual Test (ℝ² or ℝ³):</strong> Are vectors parallel? If yes → dependent</li>
+                <li><strong>Zero Vector Test:</strong> If one vector is 0 → automatically dependent</li>
+                <li><strong>More vectors than dimensions:</strong> 3 vectors in ℝ² → must be dependent</li>
+                <li><strong>Matrix Test:</strong> Put vectors as columns. If determinant ≠ 0 → independent</li>
+            </ol>
+        </div>
+
+        <div class="ai-connection">
+            <h3>🤖 AI Connection: Feature Independence</h3>
+            <p><strong>In Machine Learning:</strong></p>
+            <ul>
+                <li><strong>Independent features</strong> = each gives unique information</li>
+                <li><strong>Dependent features</strong> = redundant (like having both "height in cm" and "height in inches")</li>
+                <li><strong>Feature selection:</strong> Remove dependent features to reduce model complexity</li>
+                <li><strong>Multicollinearity:</strong> When features are dependent, it confuses models!</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h2>📚 Part 2: BASIS - The Coordinate System</h2>
+
+        <div class="definition">
+            <h3>Definition: Basis</h3>
+            <p>A <strong>basis</strong> for a vector space V is a set of vectors that:</p>
+            <ol>
+                <li><strong>Spans V</strong> - can build any vector in V</li>
+                <li><strong>Is linearly independent</strong> - no redundancy</li>
+            </ol>
+            <p>Think: <strong>Minimum complete set of building blocks!</strong></p>
+        </div>
+
+        <div class="intuition">
+            <h3>💡 Intuition:</h3>
+            <p>A basis is like a coordinate system - it's the MINIMAL set of vectors you need to describe everything in your space.</p>
+            <p><strong>Analogy:</strong> Like GPS coordinates. You need latitude AND longitude (2 independent directions) to specify any location on Earth. That's a basis for Earth's surface!</p>
+        </div>
+
+        <div class="example">
+            <h3>Example 3: Standard Basis for ℝ²</h3>
+            <p><strong>Standard Basis:</strong> e₁ = (1, 0), e₂ = (0, 1)</p>
+            <p><strong>Check Span:</strong> Any vector (x, y) = x·(1, 0) + y·(0, 1) ✓</p>
+            <p><strong>Check Independence:</strong> c₁(1, 0) + c₂(0, 1) = (0, 0) only when c₁ = c₂ = 0 ✓</p>
+            <p><strong>Result: Valid basis!</strong></p>
+            <p>This is why we write vectors as (x, y) - we're using this standard basis implicitly!</p>
+        </div>
+
+        <div class="example">
+            <h3>Example 4: Different Basis for ℝ²</h3>
+            <p><strong>Basis:</strong> b₁ = (1, 1), b₂ = (1, -1)</p>
+            <p><strong>Check Span:</strong> Can we make (5, 3)?</p>
+            <p>c₁(1, 1) + c₂(1, -1) = (5, 3)</p>
+            <p>c₁ + c₂ = 5</p>
+            <p>c₁ - c₂ = 3</p>
+            <p>Solving: c₁ = 4, c₂ = 1</p>
+            <p>So (5, 3) = 4(1, 1) + 1(1, -1) ✓ Can span!</p>
+            <p><strong>Check Independence:</strong> Not parallel, so independent ✓</p>
+            <p><strong>Result: This is ALSO a valid basis!</strong></p>
+            <p><em>Key insight: Bases are NOT unique! Many different bases exist for the same space.</em></p>
+        </div>
+
+        <div class="example">
+            <h3>Example 5: Standard Basis for ℝ³</h3>
+            <p><strong>Standard Basis:</strong></p>
+            <ul>
+                <li>e₁ = (1, 0, 0) - points along x-axis</li>
+                <li>e₂ = (0, 1, 0) - points along y-axis</li>
+                <li>e₃ = (0, 0, 1) - points along z-axis</li>
+            </ul>
+            <p>Any vector (x, y, z) = x·e₁ + y·e₂ + z·e₃</p>
+            <p><strong>These are the "coordinates" we use every day in 3D space!</strong></p>
+        </div>
+
+        <div class="theorem">
+            <h3>⭐ Important Theorem:</h3>
+            <p>If a vector space V has a basis with n vectors, then:</p>
+            <ul>
+                <li><strong>EVERY basis of V has exactly n vectors</strong></li>
+                <li>Any set with more than n vectors is dependent</li>
+                <li>Any set with fewer than n vectors can't span V</li>
+            </ul>
+            <p>This is why dimension is well-defined!</p>
+        </div>
+
+        <div class="example">
+            <h3>Example 6: Basis for Subspace</h3>
+            <p><strong>Subspace:</strong> W = {(x, y, z) | x + y + z = 0} in ℝ³</p>
+            <p>What's a basis for W?</p>
+            <p><strong>Solution:</strong> We need vectors satisfying x + y + z = 0</p>
+            <p>Try: b₁ = (1, -1, 0) → 1 + (-1) + 0 = 0 ✓</p>
+            <p>Try: b₂ = (1, 0, -1) → 1 + 0 + (-1) = 0 ✓</p>
+            <p><strong>Are they independent?</strong> Not parallel, so yes ✓</p>
+            <p><strong>Do they span W?</strong> Any (x, y, z) with x+y+z=0 can be written as combination ✓</p>
+            <p><strong>Basis: {(1, -1, 0), (1, 0, -1)}</strong></p>
+            <p>This subspace is 2-dimensional!</p>
+        </div>
+
+        <div class="ai-connection">
+            <h3>🤖 AI Connection: Representation Learning</h3>
+            <p><strong>Word Embeddings (Word2Vec, GloVe):</strong></p>
+            <ul>
+                <li>Words are vectors in high-dimensional space (e.g., ℝ³⁰⁰)</li>
+                <li>The basis defines what "dimensions" mean (gender, royalty, time, etc.)</li>
+                <li><strong>Learned basis</strong> captures semantic relationships</li>
+                <li>"King" - "Man" + "Woman" = "Queen" works because of good basis!</li>
+            </ul>
+            <p><strong>Principal Component Analysis (PCA):</strong></p>
+            <ul>
+                <li>Finds the BEST basis for your data</li>
+                <li>New basis vectors point in directions of maximum variance</li>
+                <li>Reduces dimensionality while keeping important information</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h2>📚 Part 3: DIMENSION - Measuring Space</h2>
+
+        <div class="definition">
+            <h3>Definition: Dimension</h3>
+            <p>The <strong>dimension</strong> of a vector space V is the number of vectors in any basis for V.</p>
+            <p><strong>Notation:</strong> dim(V)</p>
+            <p><strong>Key fact:</strong> ALL bases of V have the SAME number of vectors!</p>
+        </div>
+
+        <div class="intuition">
+            <h3>💡 Intuition:</h3>
+            <p>Dimension = "How many independent directions exist in this space?"</p>
+            <p>Or: "How many numbers do I need to specify a position?"</p>
+            <ul>
+                <li><strong>1D (line):</strong> Need 1 number (position along line)</li>
+                <li><strong>2D (plane):</strong> Need 2 numbers (x and y)</li>
+                <li><strong>3D (space):</strong> Need 3 numbers (x, y, and z)</li>
+            </ul>
+        </div>
+
+        <div class="example">
+            <h3>Example 7: Common Dimensions</h3>
+            <table>
+                <tr>
+                    <th>Vector Space</th>
+                    <th>Dimension</th>
+                    <th>Basis Example</th>
+                </tr>
+                <tr>
+                    <td>ℝ²</td>
+                    <td>2</td>
+                    <td>{(1,0), (0,1)}</td>
+                </tr>
+                <tr>
+                    <td>ℝ³</td>
+                    <td>3</td>
+                    <td>{(1,0,0), (0,1,0), (0,0,1)}</td>
+                </tr>
+                <tr>
+                    <td>ℝⁿ</td>
+                    <td>n</td>
+                    <td>n standard basis vectors</td>
+                </tr>
+                <tr>
+                    <td>{0} (zero space)</td>
+                    <td>0</td>
+                    <td>∅ (empty set)</td>
+                </tr>
+                <tr>
+                    <td>Line through origin in ℝ³</td>
+                    <td>1</td>
+                    <td>{one direction vector}</td>
+                </tr>
+                <tr>
+                    <td>Plane through origin in ℝ³</td>
+                    <td>2</td>
+                    <td>{two non-parallel vectors}</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="example">
+            <h3>Example 8: Dimension of Polynomial Space</h3>
+            <p><strong>Space:</strong> P₂ = {a + bx + cx² | a, b, c ∈ ℝ}</p>
+            <p>(All polynomials of degree ≤ 2)</p>
+            <p><strong>Basis:</strong> {1, x, x²}</p>
+            <p><strong>Check:</strong></p>
+            <ul>
+                <li>Independent? Yes! No polynomial is a combination of others</li>
+                <li>Spans? Yes! Any a + bx + cx² = a·1 + b·x + c·x²</li>
+            </ul>
+            <p><strong>Dimension: dim(P₂) = 3</strong></p>
+            <p><em>Even though polynomials don't look like vectors, they form a 3D vector space!</em></p>
+        </div>
+
+        <div class="example">
+            <h3>Example 9: Dimension of Matrix Space</h3>
+            <p><strong>Space:</strong> M₂ₓ₂ = all 2×2 matrices</p>
+            <p><strong>Basis:</strong></p>
+            <div style="text-align: center;">
+                <p>E₁₁ = [1 0; 0 0], E₁₂ = [0 1; 0 0]</p>
+                <p>E₂₁ = [0 0; 1 0], E₂₂ = [0 0; 0 1]</p>
+            </div>
+            <p><strong>Any matrix:</strong> [a b; c d] = a·E₁₁ + b·E₁₂ + c·E₂₁ + d·E₂₂</p>
+            <p><strong>Dimension: dim(M₂ₓ₂) = 4</strong></p>
+        </div>
+
+        <div class="theorem">
+            <h3>⭐ Dimension Theorem:</h3>
+            <p>If V is a vector space with dim(V) = n, then:</p>
+            <ol>
+                <li>Any set of n linearly independent vectors is a basis</li>
+                <li>Any set of n vectors that spans V is a basis</li>
+                <li>Any set with more than n vectors is dependent</li>
+                <li>Any set with fewer than n vectors cannot span V</li>
+            </ol>
+        </div>
+
+        <div class="ai-connection">
+            <h3>🤖 AI Connection: High-Dimensional Spaces</h3>
+            <p><strong>Deep Learning Reality:</strong></p>
+            <ul>
+                <li><strong>Image (28×28 grayscale):</strong> 784-dimensional vector!</li>
+                <li><strong>GPT-3 embeddings:</strong> 12,288 dimensions</li>
+                <li><strong>Large language models:</strong> Work in spaces with millions of dimensions</li>
+            </ul>
+            <p><strong>The Curse of Dimensionality:</strong></p>
+            <ul>
+                <li>In high dimensions, everything is "far apart"</li>
+                <li>Need exponentially more data as dimension increases</li>
+                <li>This is why dimensionality reduction (PCA, t-SNE) is crucial!</li>
+            </ul>
+            <p><strong>Manifold Hypothesis:</strong></p>
+            <ul>
+                <li>Real-world data (images, text) lives on LOW-dimensional manifolds</li>
+                <li>Even though image is 784D, actual meaningful variations are much lower!</li>
+                <li>AI learns to find these lower-dimensional structures</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h2>📚 Part 4: LINEAR TRANSFORMATIONS - Functions Between Spaces</h2>
+
+        <div class="definition">
+            <h3>Definition: Linear Transformation</h3>
+            <p>A <strong>linear transformation</strong> T: V → W is a function between vector spaces that preserves:</p>
+            <ol>
+                <li><strong>Addition:</strong> T(u + v) = T(u) + T(v)</li>
+                <li><strong>Scalar multiplication:</strong> T(c·v) = c·T(v)</li>
+            </ol>
+            <p>Or combined: <strong>T(c₁v₁ + c₂v₂) = c₁T(v₁) + c₂T(v₂)</strong></p>
+        </div>
+
+        <div class="intuition">
+            <h3>💡 Intuition:</h3>
+            <p>A linear transformation is a "nice" function that:</p>
+            <ul>
+                <li><strong>Preserves structure</strong> - lines stay lines, origin stays origin</li>
+                <li><strong>Preserves operations</strong> - can transform before or after combining</li>
+                <li><strong>No weird behavior</strong> - no bending, breaking, or tearing</li>
+            </ul>
+            <p><strong>Think of it as:</strong> A systematic way to map one space to another without breaking the vector space rules!</p>
+        </div>
+
+        <div class="example">
+            <h3>Example 10: Rotation in ℝ²</h3>
+            <p><strong>Transformation:</strong> Rotate every vector by 90° counterclockwise</p>
+            <p><strong>Formula:</strong> T(x, y) = (-y, x)</p>
+            <p><strong>Check linearity:</strong></p>
+            <p>T((x₁, y₁) + (x₂, y₂)) = T(x₁+x₂, y₁+y₂) = (-(y₁+y₂), x₁+x₂)</p>
+            <p>T(x₁, y₁) + T(x₂, y₂) = (-y₁, x₁) + (-y₂, x₂) = (-(y₁+y₂), x₁+x₂) ✓</p>
+            <p><strong>Result: Linear! ✓</strong></p>
+            <p><strong>Examples:</strong></p>
+            <ul>
+                <li>T(1, 0) = (0, 1) - x-axis to y-axis</li>
+                <li>T(0, 1) = (-1, 0) - y-axis to negative x-axis</li>
+                <li>T(3, 4) = (-4, 3)</li>
+            </ul>
+        </div>
+
+        <div class="example">
+            <h3>Example 11: Scaling Transformation</h3>
+            <p><strong>Transformation:</strong> Scale all vectors by factor k</p>
+            <p><strong>Formula:</strong> T(x, y) = (kx, ky)</p>
+            <p><strong>This is linear!</strong> Stretches/shrinks space uniformly.</p>
+            <p><strong>Examples:</strong></p>
+            <ul>
+                <li>k = 2: doubles all vectors</li>
+                <li>k = 0.5: halves all vectors</li>
+                <li>k = -1: reflects through origin</li>
+            </ul>
+        </div>
+
+        <div class="example">
+            <h3>Example 12: Projection onto x-axis</h3>
+            <p><strong>Transformation:</strong> Project every vector onto x-axis</p>
+            <p><strong>Formula:</strong> T(x, y) = (x, 0)</p>
+            <p><strong>Check:</strong></p>
+            <ul>
+                <li>T((x₁, y₁) + (x₂, y₂)) = T(x₁+x₂, y₁+y₂) = (x₁+x₂, 0)</li>
+                <li>T(x₁, y₁) + T(x₂, y₂) = (x₁, 0) + (x₂, 0) = (x₁+x₂, 0) ✓</li>
+            </ul>
+            <p><strong>Linear! ✓</strong></p>
+            <p><strong>Visual:</strong> Every point drops straight down to x-axis</p>
+        </div>
+
+        <div class="important">
+            <h3>⚠️ Non-Linear Transformations:</h3>
+            <p><strong>Example 1:</strong> T(x, y) = (x + 1, y)</p>
+            <p>Why not linear? T(0, 0) = (1, 0) ≠ (0, 0)</p>
+            <p><em>Linear transformations MUST map origin to origin!</em></p>
+            
+            <p><strong>Example 2:</strong> T(x, y) = (x², y)</p>
+            <p>Why not linear? T(2·(1, 0)) = T(2, 0) = (4, 0)</p>
+            <p>But 2·T(1, 0) = 2·(1, 0) = (2, 0) ≠ (4, 0)</p>
+            <p><em>Squaring is not linear!</em></p>
+        </div>
+
+        <div class="theorem">
+            <h3>⭐ Matrix Representation Theorem:</h3>
+            <p>Every linear transformation T: ℝⁿ → ℝᵐ can be represented as matrix multiplication!</p>
+            <p><strong>T(v) = Av</strong></p>
+            <p>Where A is an m×n matrix.</p>
+            <p><strong>How to find matrix A:</strong></p>
+            <ol>
+                <li>Apply T to each standard basis vector</li>
+                <li>Make these results the COLUMNS of A</li>
+            </ol>
+        </div>
+
+        <div class="example">
+            <h3>Example 13: Finding the Matrix</h3>
+            <p><strong>Transformation:</strong> T(x, y) = (2x + y, 3x - y)</p>
+            <p><strong>Step 1:</strong> Apply to basis vectors</p>
+            <ul>
+                <li>T(1, 0) = (2·1 + 0, 3·1 - 0) = (2, 3)</li>
+                <li>T(0, 1) = (2·0 + 1, 3·0 - 1) = (1, -1)</li>
+            </ul>
+            <p><strong>Step 2:</strong> Make matrix from these columns</p>
+            <p style="text-align: center;">A = [2  1]</p>
+            <p style="text-align: center;">&nbsp;&nbsp;&nbsp;&nbsp;[3 -1]</p>
+            <p><strong>Verify:</strong> T(x, y) = A[x; y] = [2  1][x] = [2x + y]</p>
+            <p style="text-align: center;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[3 -1][y]&nbsp;&nbsp;&nbsp;[3x - y] ✓</p>
+        </div>
+
+        <div class="example">
+            <h3>Example 14: Composition of Transformations</h3>
+            <p><strong>T₁:</strong> Rotate 90°, matrix A = [0 -1; 1 0]</p>
+            <p><strong>T₂:</strong> Scale by 2, matrix B = [2 0; 0 2]</p>
+            <p><strong>Composition:</strong> T₂(T₁(v)) = B(Av) = (BA)v</p>
+            <p><strong>Result matrix:</strong> BA = [2 0][0 -1] = [0 -2]</p>
+            <p style="text-align: center;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[0 2][1  0]&nbsp;&nbsp;&nbsp;[2  0]</p>
+            <p><strong>This rotates 90° then doubles!</strong></p>
+        </div>
+
+        <div class="ai-connection">
+            <h3>🤖 AI Connection: Neural Networks ARE Linear Transformations!</h3>
+            <p><strong>Each layer in a neural network:</strong></p>
+            <ul>
+                <li><strong>Linear part:</strong> Matrix multiplication (Wx + b)</li>
+                <li><strong>Non-linear part:</strong> Activation function (ReLU, sigmoid, etc.)</li>
+            </ul>
+            <p><strong>Why both?</strong></p>
+            <ul>
+                <li>Only linear → can only learn linear relationships</li>
+                <li>Activation functions → add non-linearity → can learn complex patterns!</li>
+            </ul>
+            
+            <p><strong>Example: Simple Neural Network Layer</strong></p>
+            <p>Input: x ∈ ℝ⁴ (4 features)</p>
+            <p>Output: y ∈ ℝ³ (3 neurons)</p>
+            <p>Linear transformation: y = Wx where W is 3×4 matrix</p>
+            <p>Then apply ReLU: output = max(0, y)</p>
+            
+            <p><strong>Convolutional Neural Networks (CNNs):</strong></p>
+            <ul>
+                <li>Convolution = linear transformation with special structure</li>
+                <li>Each filter is a small linear transformation</li>
+                <li>Learns transformations that detect edges, textures, objects</li>
+            </ul>
+
+            <p><strong>Attention Mechanism (Transformers):</strong></p>
+            <ul>
+                <li>Query, Key, Value are all linear transformations!</li>
+                <li>Q = W_Q × input, K = W_K × input, V = W_V × input</li>
+                <li>These transformations project embeddings into "attention space"</li>
+            </ul>
+
+            <p><strong>Transfer Learning:</strong></p>
+            <ul>
+                <li>Pre-trained model learns good linear transformations</li>
+                <li>These transformations map raw data to meaningful features</li>
+                <li>Fine-tuning = adjusting these transformation matrices</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h2>🔑 Key Properties of Linear Transformations</h2>
+
+        <div class="definition">
+            <h3>1. Kernel (Null Space)</h3>
+            <p><strong>Ker(T) = {v ∈ V | T(v) = 0}</strong></p>
+            <p>All vectors that get mapped to zero.</p>
+            <p><strong>Property:</strong> Ker(T) is a SUBSPACE of V</p>
+        </div>
+
+        <div class="example">
+            <h3>Example 15: Finding the Kernel</h3>
+            <p><strong>Transformation:</strong> T(x, y, z) = (x + y, 2x + 2y)</p>
+            <p><strong>Find Ker(T):</strong> Solve T(x, y, z) = (0, 0)</p>
+            <p>x + y = 0 → y = -x</p>
+            <p>2x + 2y = 0 → y = -x (same equation!)</p>
+            <p>z can be anything</p>
+            <p><strong>Ker(T) = {(x, -x, z) | x, z ∈ ℝ} = {x(1, -1, 0) + z(0, 0, 1)}</strong></p>
+            <p><strong>This is a 2D subspace (plane) in ℝ³!</strong></p>
+        </div>
+
+        <div class="definition">
+            <h3>2. Image (Range)</h3>
+            <p><strong>Im(T) = {T(v) | v ∈ V}</strong></p>
+            <p>All possible outputs of T.</p>
+            <p><strong>Property:</strong> Im(T) is a SUBSPACE of W</p>
+        </div>
+
+        <div class="example">
+            <h3>Example 16: Finding the Image</h3>
+            <p><strong>Transformation:</strong> T(x, y) = (x, 0) (projection onto x-axis)</p>
+            <p><strong>Im(T):</strong> All vectors of form (a, 0) where a ∈ ℝ</p>
+            <p><strong>Im(T) = {(a, 0) | a ∈ ℝ} = x-axis</strong></p>
+            <p><strong>This is a 1D subspace (line) in ℝ²!</strong></p>
+        </div>
+
+        <div class="theorem">
+            <h3>⭐ Rank-Nullity Theorem:</h3>
+            <p>For linear transformation T: V → W:</p>
+            <p style="text-align: center; font-size: 1.2em;"><strong>dim(V) = dim(Ker(T)) + dim(Im(T))</strong></p>
+            <p><strong>In words:</strong> Input dimension = dimension lost + dimension preserved</p>
+            <p>Also written as: <strong>dim(V) = nullity(T) + rank(T)</strong></p>
+        </div>
+
+        <div class="example">
+            <h3>Example 17: Rank-Nullity in Action</h3>
+            <p><strong>Transformation:</strong> T: ℝ³ → ℝ² where T(x, y, z) = (x + y, x + y)</p>
+            <p><strong>Find dimensions:</strong></p>
+            <ul>
+                <li>dim(ℝ³) = 3 (input space)</li>
+                <li>Ker(T): Solve (x + y, x + y) = (0, 0) → x = -y, z free</li>
+                <li>dim(Ker(T)) = 2 (plane: y = -x, z free)</li>
+                <li>By Rank-Nullity: dim(Im(T)) = 3 - 2 = 1</li>
+            </ul>
+            <p><strong>Check:</strong> Im(T) = {(a, a) | a ∈ ℝ} = line y = x</p>
+            <p>dim(Im(T)) = 1 ✓</p>
+        </div>
+
+        <div class="ai-connection">
+            <h3>🤖 AI Connection: Dimensionality & Information</h3>
+            <p><strong>Autoencoders:</strong></p>
+            <ul>
+                <li><strong>Encoder:</strong> Linear transformation ℝⁿ → ℝᵏ (k << n)</li>
+                <li><strong>Bottleneck:</strong> Forces compression to k dimensions</li>
+                <li><strong>Decoder:</strong> Linear transformation ℝᵏ → ℝⁿ</li>
+                <li><strong>Ker(Encoder):</strong> Information lost in compression</li>
+                <li><strong>Im(Encoder):</strong> The learned representation space</li>
+            </ul>
+
+            <p><strong>Feature Extraction:</strong></p>
+            <ul>
+                <li>CNN layers progressively reduce spatial dimensions</li>
+                <li>Each layer = linear transformation changing dimension</li>
+                <li>Rank tells us effective dimensionality of learned features</li>
+            </ul>
+
+            <p><strong>Singular Value Decomposition (SVD):</strong></p>
+            <ul>
+                <li>Decomposes any linear transformation into rotation + scaling + rotation</li>
+                <li>Used in: recommender systems, image compression, PCA</li>
+                <li>Rank = number of non-zero singular values</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h2>🎯 Special Types of Linear Transformations</h2>
+
+        <div class="definition">
+            <h3>1. Injective (One-to-One)</h3>
+            <p>T is injective if T(u) = T(v) implies u = v</p>
+            <p><strong>Equivalent to:</strong> Ker(T) = {0} (only zero maps to zero)</p>
+            <p><strong>Meaning:</strong> No information loss!</p>
+        </div>
+
+        <div class="definition">
+            <h3>2. Surjective (Onto)</h3>
+            <p>T is surjective if Im(T) = W (every output is hit)</p>
+            <p><strong>Equivalent to:</strong> dim(Im(T)) = dim(W)</p>
+            <p><strong>Meaning:</strong> Full coverage of output space!</p>
+        </div>
+
+        <div class="definition">
+            <h3>3. Isomorphism (Bijective)</h3>
+            <p>T is an isomorphism if it's BOTH injective AND surjective</p>
+            <p><strong>Means:</strong> Perfect 1-1 correspondence, fully invertible!</p>
+            <p><strong>Key fact:</strong> V and W are isomorphic ⟺ dim(V) = dim(W)</p>
+        </div>
+
+        <div class="example">
+            <h3>Example 18: Classification</h3>
+            <p><strong>T₁: ℝ² → ℝ²</strong> where T₁(x, y) = (x, 0)</p>
+            <ul>
+                <li>Injective? No! T₁(1, 5) = T₁(1, 3) = (1, 0)</li>
+                <li>Surjective? No! Cannot reach (0, 1)</li>
+                <li><strong>Neither injective nor surjective</strong></li>
+            </ul>
+
+            <p><strong>T₂: ℝ² → ℝ²</strong> where T₂(x, y) = (x + y, x - y)</p>
+            <ul>
+                <li>Matrix: [1  1; 1 -1], determinant = -2 ≠ 0</li>
+                <li>Injective? Yes! (invertible matrix)</li>
+                <li>Surjective? Yes! (can reach all ℝ²)</li>
+                <li><strong>Isomorphism! ✓</strong></li>
+            </ul>
+        </div>
+
+        <div class="ai-connection">
+            <h3>🤖 AI Connection: Invertibility & Generation</h3>
+            <p><strong>Generative Models:</strong></p>
+            <ul>
+                <li><strong>VAE Encoder:</strong> Not injective (many inputs → same latent)</li>
+                <li><strong>VAE Decoder:</strong> Not injective (same latent → distribution of outputs)</li>
+                <li><strong>GAN Generator:</strong> Tries to be surjective over data distribution</li>
+            </ul>
+
+            <p><strong>Normalizing Flows:</strong></p>
+            <ul>
+                <li>Uses INVERTIBLE transformations (isomorphisms!)</li>
+                <li>Can compute exact likelihoods</li>
+                <li>Each layer must preserve dimension and be invertible</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h2>🧮 Practical Computations</h2>
+
+        <div class="example">
+            <h3>Example 19: Complete Analysis</h3>
+            <p><strong>Given matrix:</strong> A = [1 2 3; 4 5 6]</p>
+            <p>This represents T: ℝ³ → ℝ²</p>
+
+            <p><strong>1. Find Ker(T):</strong> Solve Av = 0</p>
+            <p>[1 2 3][x]   [0]</p>
+            <p>[4 5 6][y] = [0]</p>
+            <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[z]</p>
+            <p>Row reduce: x + 2y + 3z = 0</p>
+            <p>Let y = s, z = t (free variables)</p>
+            <p>x = -2s - 3t</p>
+            <p><strong>Ker(T) = {s(-2, 1, 0) + t(-3, 0, 1) | s, t ∈ ℝ}</strong></p>
+            <p>dim(Ker(T)) = 2</p>
+
+            <p><strong>2. Find Im(T):</strong></p>
+            <p>Columns of A span the image</p>
+            <p>Im(T) = Span{(1, 4), (2, 5), (3, 6)}</p>
+            <p>Check: (3, 6) = 3(1, 4) - (2, 5) → dependent!</p>
+            <p>Im(T) = Span{(1, 4), (2, 5)}</p>
+            <p>dim(Im(T)) = 2 = ℝ² (entire output space!)</p>
+
+            <p><strong>3. Verify Rank-Nullity:</strong></p>
+            <p>dim(ℝ³) = 3 = dim(Ker(T)) + dim(Im(T)) = 2 + 2 ✗</p>
+            <p>Wait! Let me recalculate...</p>
+            <p>Actually, (2,5) is NOT independent from (1,4) and (3,6)</p>
+            <p>Proper rank = 2, so dim(Im(T)) = 2</p>
+            <p>dim(Ker(T)) = 1</p>
+            <p>3 = 1 + 2 ✓</p>
+
+            <p><strong>4. Properties:</strong></p>
+            <ul>
+                <li>Injective? No (kernel not zero)</li>
+                <li>Surjective? Yes (image = ℝ²)</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h2>🎓 Connecting to AI Safety - The Big Picture</h2>
+
+        <div class="ai-connection">
+            <h3>🤖 How This ALL Relates to "Mother's Love in AI"</h3>
+            
+            <p><strong>1. Understanding Representation Spaces (Basis & Dimension):</strong></p>
+            <ul>
+                <li>AI models learn representations in high-dimensional spaces</li>
+                <li>Understanding what dimensions mean helps us interpret AI decisions</li>
+                <li>Example: Does the model have a "harm" dimension? A "care" dimension?</li>
+                <li><strong>Safety insight:</strong> We can detect bias by examining learned basis vectors</li>
+            </ul>
+
+            <p><strong>2. Controllable Transformations (Linear Transformations):</strong></p>
+            <ul>
+                <li>We can steer AI behavior by applying transformations to embeddings</li>
+                <li>Example: "Make the model more cautious" = apply specific linear transformation</li>
+                <li><strong>Safety insight:</strong> Linear probes can detect deception or harmful intent</li>
+            </ul>
+
+            <p><strong>3. Information Preservation (Kernel & Image):</strong></p>
+            <ul>
+                <li>What information does the model lose? (kernel)</li>
+                <li>What can the model express? (image)</li>
+                <li><strong>Safety insight:</strong> If "human welfare" is in the kernel, the model can't represent it!</li>
+            </ul>
+
+            <p><strong>4. Alignment Through Geometry:</strong></p>
+            <ul>
+                <li>Human values might form a subspace in the model's representation</li>
+                <li>We can project model outputs onto this "value subspace"</li>
+                <li>Distance from value subspace = measure of misalignment</li>
+                <li><strong>This is how we might build "mother's love" - as geometric constraints!</strong></li>
+            </ul>
+
+            <p><strong>Real Research Areas:</strong></p>
+            <ul>
+                <li><strong>Mechanistic Interpretability:</strong> Finding basis vectors that represent concepts</li>
+                <li><strong>Activation Steering:</strong> Using linear transformations to guide behavior</li>
+                <li><strong>Representation Engineering:</strong> Modifying internal representations safely</li>
+                <li><strong>Value Learning:</strong> Learning transformations that preserve human values</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h2>✍️ Practice Problems</h2>
+
+        <div class="example">
+            <h3>Problem 1: Testing Independence</h3>
+            <p>Are these vectors linearly independent?</p>
+            <p>v₁ = (1, 2, 3), v₂ = (0, 1, 2), v₃ = (1, 3, 5)</p>
+            <p><strong>Hint:</strong> Check if v₃ = av₁ + bv₂</p>
+        </div>
+
+        <div class="example">
+            <h3>Problem 2: Finding a Basis</h3>
+            <p>Find a basis for W = {(x, y, z) | 2x - y + z = 0}</p>
+            <p><strong>Hint:</strong> Express one variable in terms of the others, use free variables</p>
+        </div>
+
+        <div class="example">
+            <h3>Problem 3: Dimension</h3>
+            <p>What is the dimension of P₃ (polynomials of degree ≤ 3)?</p>
+            <p><strong>Hint:</strong> What's a basis? {1, x, x², x³}</p>
+        </div>
+
+        <div class="example">
+            <h3>Problem 4: Linear Transformation</h3>
+            <p>Is T(x, y) = (x² + y, 2y) linear?</p>
+            <p><strong>Hint:</strong> Check if T(cv) = cT(v)</p>
+        </div>
+
+        <div class="example">
+            <h3>Problem 5: Matrix from Transformation</h3>
+            <p>Find the matrix for T(x, y) = (3x - y, x + 2y)</p>
+            <p><strong>Hint:</strong> Apply T to (1,0) and (0,1), use as columns</p>
+        </div>
+
+        <div class="example">
+            <h3>Problem 6: Kernel and Image</h3>
+            <p>For T(x, y, z) = (x - y, x - y), find:</p>
+            <ul>
+                <li>Ker(T)</li>
+                <li>Im(T)</li>
+                <li>Verify Rank-Nullity Theorem</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h2>📖 Quick Reference Summary</h2>
+
+        <table>
+            <tr>
+                <th>Concept</th>
+                <th>Key Idea</th>
+                <th>Test/Formula</th>
+            </tr>
+            <tr>
+                <td><strong>Linear Independence</strong></td>
+                <td>No redundancy</td>
+                <td>c₁v₁ + ... + cₖvₖ = 0 only if all cᵢ = 0</td>
+            </tr>
+            <tr>
+                <td><strong>Basis</strong></td>
+                <td>Minimal spanning set</td>
+                <td>Independent + Spans</td>
+            </tr>
+            <tr>
+                <td><strong>Dimension</strong></td>
+                <td>Number of basis vectors</td>
+                <td>dim(V) = size of any basis</td>
+            </tr>
+            <tr>
+                <td><strong>Linear Transform</strong></td>
+                <td>Structure-preserving map</td>
+                <td>T(u+v) = T(u)+T(v), T(cv) = cT(v)</td>
+            </tr>
+            <tr>
+                <td><strong>Kernel</strong></td>
+                <td>What maps to zero</td>
+                <td>Ker(T) = {v | T(v) = 0}</td>
+            </tr>
+            <tr>
+                <td><strong>Image</strong></td>
+                <td>All possible outputs</td>
+                <td>Im(T) = {T(v) | v ∈ V}</td>
+            </tr>
+            <tr>
+                <td><strong>Rank-Nullity</strong></td>
+                <td>Dimension conservation</td>
+                <td>dim(V) = dim(Ker) + dim(Im)</td>
+            </tr>
+        </table>
+
+        <hr>
+
+        <div style="background-color: #d5f4e6; padding: 20px; border-radius: 5px; margin-top: 30px;">
+            <h3>🎓 Your Journey Continues!</h3>
+            <p><strong>You've now covered the core of Linear Algebra!</strong></p>
+            <p>These concepts are the foundation for:</p>
+            <ul>
+                <li>✅ Understanding neural network architectures</li>
+                <li>✅ Implementing ML algorithms from scratch</li>
+                <li>✅ Debugging model behavior through geometry</li>
+                <li>✅ Researching AI alignment and safety</li>
+            </ul>
+            
+            <p><strong>Next Steps in Your AI Safety Journey:</strong></p>
+            <ol>
+                <li><strong>Eigenvalues & Eigenvectors:</strong> Understand stable directions in transformations</li>
+                <li><strong>Orthogonality & Projections:</strong> Foundation for optimization</li>
+                <li><strong>SVD & Matrix Factorizations:</strong> Core of modern ML</li>
+                <li><strong>Gradient Descent:</strong> How AI learns (uses all this linear algebra!)</li>
+            </ol>
+
+            <p><em>"Building mother's love into AI requires understanding the mathematical spaces where AI thinks and learns. You're building that understanding step by step. Keep going, future AI Safety Engineer!" 💙🚀</em></p>
+            
+            <p><strong>Remember:</strong> Every concept here shows up in real AI systems. When you're training a model, you're computing transformations. When you're interpreting outputs, you're analyzing subspaces. When you're ensuring safety, you're constraining dimensions. <strong>This is your foundation!</strong></p>
+        </div>
+    </div>
+</body>
+</html>

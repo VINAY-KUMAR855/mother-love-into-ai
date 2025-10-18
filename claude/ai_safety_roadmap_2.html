@@ -1,0 +1,2612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Journey to Build Compassionate AI - 4 Year Roadmap</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.3em;
+            position: relative;
+            z-index: 1;
+            opacity: 0.95;
+        }
+
+        .goal-banner {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .year-section {
+            margin-bottom: 40px;
+            border: 3px solid #667eea;
+            border-radius: 15px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .year-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .year-header:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            transform: translateX(5px);
+        }
+
+        .year-header h2 {
+            font-size: 2em;
+            display: flex;
+            align-items: center;
+        }
+
+        .toggle-icon {
+            font-size: 1.5em;
+            transition: transform 0.3s ease;
+        }
+
+        .year-header.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .year-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .year-content.active {
+            max-height: 10000px;
+        }
+
+        .semester {
+            margin: 20px;
+            border-left: 5px solid #667eea;
+            padding-left: 20px;
+        }
+
+        .semester h3 {
+            color: #2a5298;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f0f4ff;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .semester h3:hover {
+            background: #e0e9ff;
+            transform: translateX(5px);
+        }
+
+        .semester-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .semester-content.active {
+            max-height: 8000px;
+        }
+
+        .month-block {
+            background: #fafbff;
+            margin: 15px 0;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .month-block h4 {
+            color: #764ba2;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .week {
+            background: white;
+            margin: 12px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid #28a745;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .week h5 {
+            color: #28a745;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .topic {
+            margin: 10px 0;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .topic:hover {
+            background: #e9ecef;
+            transform: translateX(3px);
+        }
+
+        .topic-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .topic-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .topic-content.active {
+            max-height: 2000px;
+        }
+
+        .subtopic {
+            margin: 8px 0;
+            padding-left: 20px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .subtopic input[type="checkbox"] {
+            margin-right: 10px;
+            margin-top: 4px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .subtopic label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .time-estimate {
+            background: #17a2b8;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .project-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .project-box h4 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .project-box ul {
+            margin-left: 20px;
+        }
+
+        .project-box li {
+            margin: 8px 0;
+        }
+
+        .resource-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+
+        .resource-box h5 {
+            color: #155724;
+            margin-bottom: 8px;
+        }
+
+        .resource-box a {
+            color: #155724;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .resource-box a:hover {
+            text-decoration: underline;
+        }
+
+        .milestone {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+
+        .milestone h5 {
+            color: #856404;
+            font-size: 1.2em;
+            margin-bottom: 8px;
+        }
+
+        .icon {
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .progress-tracker {
+            background: #e7f3ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .progress-tracker h4 {
+            color: #2a5298;
+            margin-bottom: 15px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            min-width: 150px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-box h3 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 5px;
+        }
+
+        .stat-box p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        footer h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #f093fb;
+        }
+
+        footer p {
+            font-size: 1.2em;
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+
+        .quote-box {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            font-style: italic;
+            font-size: 1.3em;
+            border-left: 5px solid #f093fb;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+
+            .year-header h2 {
+                font-size: 1.5em;
+            }
+        }
+
+        .note-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 6px;
+        }
+
+        .note-box strong {
+            color: #e65100;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Your Journey to Build Compassionate AI</h1>
+            <p>A Complete 4-Year Roadmap from Beginner to AI Safety Researcher</p>
+            <p style="margin-top: 15px; font-size: 1.1em;">B.Tech CSE (AI) • 2024-2028</p>
+        </header>
+
+        <div class="goal-banner">
+            🎯 MISSION: Build AI Systems That Embody Mother's Love - Caring, Protective, and Human-Centered 💝
+        </div>
+
+        <div class="content">
+            <!-- Overview Section -->
+            <div class="progress-tracker">
+                <h4>📊 Your 4-Year Journey at a Glance</h4>
+                <div class="stats">
+                    <div class="stat-box">
+                        <h3>1,095</h3>
+                        <p>Study Hours</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>50+</h3>
+                        <p>Projects</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>15+</h3>
+                        <p>Major Topics</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>∞</h3>
+                        <p>Impact</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <strong>⏰ Study Schedule:</strong> 3 hours/day on weekdays (15 hours/week) + 6 hours on weekends (21 hours/week total)
+                <br><strong>📅 Timeline:</strong> 4 years (8 semesters)
+                <br><strong>🎓 Starting Point:</strong> Python, NumPy, Pandas, Matplotlib, Seaborn already mastered ✅
+            </div>
+
+            <!-- YEAR 1 -->
+            <div class="year-section">
+                <div class="year-header" onclick="toggleYear(this)">
+                    <h2><span class="icon">📘</span>YEAR 1: Foundation Building (2024-2025)</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="year-content">
+                    <!-- Semester 1 -->
+                    <div class="semester">
+                        <h3 onclick="toggleSemester(this)">
+                            <span>Semester 1: Mathematics & AI Fundamentals</span>
+                            <span class="toggle-icon">▼</span>
+                        </h3>
+                        <div class="semester-content">
+                            <!-- Month 1-2 -->
+                            <div class="month-block">
+                                <h4><span class="icon">📅</span>Month 1-2: Linear Algebra Mastery</h4>
+                                
+                                <div class="week">
+                                    <h5>Week 1-2: Vectors & Matrices</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>📐 Linear Algebra Foundations</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="la1">
+                                                <label for="la1">Vectors: geometric interpretation, operations, dot product</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="la2">
+                                                <label for="la2">Matrices: definition, operations, transpose</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="la3">
+                                                <label for="la3">Matrix multiplication and why order matters (for neural networks)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="la4">
+                                                <label for="la4">Identity matrix, inverse matrix</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="la5">
+                                                <label for="la5">Linear combinations and span</label>
+                                            </div>
+                                            <div class="resource-box">
+                                                <h5>📚 Resources:</h5>
+                                                <p>• 3Blue1Brown: "Essence of Linear Algebra" (Episodes 1-5)</p>
+                                                <p>• Khan Academy: Linear Algebra (Vectors and Spaces)</p>
+                                                <p>• Practice: 20 problems on matrix operations</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="week">
+                                    <h5>Week 3-4: Linear Transformations & Applications</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>🔄 Linear Transformations</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="la6">
+                                                <label for="la6">What is a linear transformation? (geometric view)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="la7">
+                                                <label for="la7">Matrices as transformations</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="la8">
+                                                <label for="la8">Determinant: what it means geometrically</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="la9">
+                                                <label for="la9">Eigenvalues and eigenvectors (intuitive understanding)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="la10">
+                                                <label for="la10">Connection to neural networks: each layer is a transformation</label>
+                                            </div>
+                                            <div class="resource-box">
+                                                <h5>📚 Resources:</h5>
+                                                <p>• 3Blue1Brown: Episodes 6-10</p>
+                                                <p>• Implement matrix operations in Python from scratch</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="project-box">
+                                        <h4><span class="icon">💻</span>Mini Project: Matrix Operations Library</h4>
+                                        <ul>
+                                            <li>Build your own matrix class in Python (without NumPy)</li>
+                                            <li>Implement: addition, multiplication, transpose, determinant</li>
+                                            <li>Visualize transformations using Matplotlib</li>
+                                            <li>Time: 6 hours</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Month 3-4 -->
+                            <div class="month-block">
+                                <h4><span class="icon">📅</span>Month 3-4: Calculus for AI</h4>
+                                
+                                <div class="week">
+                                    <h5>Week 5-6: Derivatives & Gradients</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>📈 Differential Calculus</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="calc1">
+                                                <label for="calc1">What is a derivative? (rate of change, slope)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="calc2">
+                                                <label for="calc2">Derivative rules: power, product, chain rule</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="calc3">
+                                                <label for="calc3">Partial derivatives (for multivariable functions)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="calc4">
+                                                <label for="calc4">Gradient: direction of steepest ascent</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="calc5">
+                                                <label for="calc5">Why this matters: Gradient Descent in ML</label>
+                                            </div>
+                                            <div class="resource-box">
+                                                <h5>📚 Resources:</h5>
+                                                <p>• 3Blue1Brown: "Essence of Calculus"</p>
+                                                <p>• Khan Academy: Differential Calculus</p>
+                                                <p>• Practice: derivatives of common functions</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="week">
+                                    <h5>Week 7-8: Optimization & Applications</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>⚡ Optimization</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="calc6">
+                                                <label for="calc6">Finding minima and maxima using derivatives</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="calc7">
+                                                <label for="calc7">Second derivative test</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="calc8">
+                                                <label for="calc8">Gradient descent algorithm (step-by-step)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="calc9">
+                                                <label for="calc9">Learning rate and convergence</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="calc10">
+                                                <label for="calc10">Implement gradient descent from scratch</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="project-box">
+                                        <h4><span class="icon">💻</span>Project: Gradient Descent Visualizer</h4>
+                                        <ul>
+                                            <li>Implement gradient descent algorithm from scratch</li>
+                                            <li>Visualize optimization on different functions</li>
+                                            <li>Experiment with learning rates</li>
+                                            <li>Time: 8 hours</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Month 5 -->
+                            <div class="month-block">
+                                <h4><span class="icon">📅</span>Month 5: Probability & Statistics Foundations</h4>
+                                
+                                <div class="week">
+                                    <h5>Week 9-10: Probability Theory</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>🎲 Probability Basics</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="prob1">
+                                                <label for="prob1">Basic probability: events, outcomes, sample space</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="prob2">
+                                                <label for="prob2">Conditional probability and Bayes' theorem</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="prob3">
+                                                <label for="prob3">Random variables (discrete and continuous)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="prob4">
+                                                <label for="prob4">Probability distributions: uniform, normal, binomial</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="prob5">
+                                                <label for="prob5">Expected value and variance</label>
+                                            </div>
+                                            <div class="resource-box">
+                                                <h5>📚 Resources:</h5>
+                                                <p>• Khan Academy: Probability</p>
+                                                <p>• StatQuest (YouTube): Probability basics</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="week">
+                                    <h5>Week 11-12: Statistics for ML</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>📊 Statistical Concepts</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="stat1">
+                                                <label for="stat1">Mean, median, mode, standard deviation</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="stat2">
+                                                <label for="stat2">Correlation and causation</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="stat3">
+                                                <label for="stat3">Hypothesis testing basics</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="stat4">
+                                                <label for="stat4">Central Limit Theorem (intuition)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="stat5">
+                                                <label for="stat5">Sampling and bias in data collection</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Month 6 -->
+                            <div class="month-block">
+                                <h4><span class="icon">📅</span>Month 6: Introduction to Machine Learning</h4>
+                                
+                                <div class="week">
+                                    <h5>Week 13-14: ML Fundamentals</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>🤖 What is Machine Learning?</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="ml1">
+                                                <label for="ml1">Difference: AI vs ML vs Deep Learning</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="ml2">
+                                                <label for="ml2">Types: Supervised, Unsupervised, Reinforcement Learning</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="ml3">
+                                                <label for="ml3">Training vs Testing data</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="ml4">
+                                                <label for="ml4">Overfitting and Underfitting</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="ml5">
+                                                <label for="ml5">Bias-Variance tradeoff</label>
+                                            </div>
+                                            <div class="resource-box">
+                                                <h5>📚 Resources:</h5>
+                                                <p>• Course: "Machine Learning Specialization" by Andrew Ng (Start)</p>
+                                                <p>• StatQuest: Machine Learning basics</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="week">
+                                    <h5>Week 15-16: First ML Algorithm - Linear Regression</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>📉 Linear Regression</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="lr1">
+                                                <label for="lr1">The idea: fitting a line to data</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="lr2">
+                                                <label for="lr2">Cost function (Mean Squared Error)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="lr3">
+                                                <label for="lr3">Gradient descent for linear regression</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="lr4">
+                                                <label for="lr4">Implement from scratch (without sklearn)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="lr5">
+                                                <label for="lr5">Evaluate: R-squared, MSE, RMSE</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="project-box">
+                                        <h4><span class="icon">💻</span>Project: Linear Regression from Scratch</h4>
+                                        <ul>
+                                            <li>Build linear regression without libraries</li>
+                                            <li>Use only NumPy for calculations</li>
+                                            <li>Test on real dataset (housing prices)</li>
+                                            <li>Visualize the fitted line</li>
+                                            <li>Time: 10 hours</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="milestone">
+                                <h5>🎯 Semester 1 Milestone</h5>
+                                <p>✅ Mathematics foundation completed</p>
+                                <p>✅ First ML algorithm implemented from scratch</p>
+                                <p>✅ Understanding of how ML actually works</p>
+                                <p>✅ 3 mini projects completed</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Semester 2 -->
+                    <div class="semester">
+                        <h3 onclick="toggleSemester(this)">
+                            <span>Semester 2: Classical Machine Learning</span>
+                            <span class="toggle-icon">▼</span>
+                        </h3>
+                        <div class="semester-content">
+                            <!-- Month 7-8 -->
+                            <div class="month-block">
+                                <h4><span class="icon">📅</span>Month 7-8: Classification Algorithms</h4>
+                                
+                                <div class="week">
+                                    <h5>Week 17-18: Logistic Regression</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>🎯 Logistic Regression</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="log1">
+                                                <label for="log1">Binary classification problem</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="log2">
+                                                <label for="log2">Sigmoid function (logistic function)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="log3">
+                                                <label for="log3">Log loss (cross-entropy) cost function</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="log4">
+                                                <label for="log4">Gradient descent for logistic regression</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="log5">
+                                                <label for="log5">Evaluation: accuracy, precision, recall, F1-score, ROC-AUC</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="log6">
+                                                <label for="log6">Implement from scratch</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="week">
+                                    <h5>Week 19-20: Decision Trees & Random Forests</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>🌳 Tree-based Methods</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="tree1">
+                                                <label for="tree1">Decision tree algorithm (ID3, CART)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="tree2">
+                                                <label for="tree2">Entropy and Information Gain</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="tree3">
+                                                <label for="tree3">Gini impurity</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="tree4">
+                                                <label for="tree4">Pruning to prevent overfitting</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="tree5">
+                                                <label for="tree5">Ensemble methods: Bagging and Random Forest</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="tree6">
+                                                <label for="tree6">Implement basic decision tree from scratch</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="project-box">
+                                        <h4><span class="icon">💻</span>Project: Emotion Classifier (Text-based)</h4>
+                                        <ul>
+                                            <li>Build classifier to detect emotions in text (happy, sad, angry, neutral)</li>
+                                            <li>Use decision trees and random forests</li>
+                                            <li>Dataset: Twitter sentiment dataset</li>
+                                            <li>Compare performance of different algorithms</li>
+                                            <li><strong>🎯 First step toward empathetic AI!</strong></li>
+                                            <li>Time: 12 hours</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Month 9 -->
+                            <div class="month-block">
+                                <h4><span class="icon">📅</span>Month 9: Advanced Classification & Clustering</h4>
+                                
+                                <div class="week">
+                                    <h5>Week 21-22: Support Vector Machines & K-Nearest Neighbors</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>⚔️ SVM & KNN</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="svm1">
+                                                <label for="svm1">K-Nearest Neighbors: intuition and implementation</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="svm2">
+                                                <label for="svm2">Support Vector Machines: maximum margin classifier</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="svm3">
+                                                <label for="svm3">Kernel trick (intuition)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="svm4">
+                                                <label for="svm4">When to use which algorithm</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="week">
+                                    <h5>Week 23-24: Unsupervised Learning - K-Means Clustering</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>🔍 Clustering</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="km1">
+                                                <label for="km1">Unsupervised learning concept</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="km2">
+                                                <label for="km2">K-Means algorithm step-by-step</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="km3">
+                                                <label for="km3">Choosing K (elbow method)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="km4">
+                                                <label for="km4">Hierarchical clustering</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="km5">
+                                                <label for="km5">Implement K-Means from scratch</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Month 10-11 -->
+                            <div class="month-block">
+                                <h4><span class="icon">📅</span>Month 10-11: Data Structures & Algorithms for AI</h4>
+                                
+                                <div class="week">
+                                    <h5>Week 25-28: Essential DSA</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>💾 Data Structures</span>
+                                            <span class="time-estimate">30 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="dsa1">
+                                                <label for="dsa1">Arrays and Linked Lists (review)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="dsa2">
+                                                <label for="dsa2">Stacks and Queues</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="dsa3">
+                                                <label for="dsa3">Trees (Binary Trees, BST)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="dsa4">
+                                                <label for="dsa4">Graphs: representation, traversal (BFS, DFS)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="dsa5">
+                                                <label for="dsa5">Hash Tables (for fast lookups in AI)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="dsa6">
+                                                <label for="dsa6">Time & Space Complexity (Big O notation)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="dsa7">
+                                                <label for="dsa7">Sorting algorithms: Quick Sort, Merge Sort</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="dsa8">
+                                                <label for="dsa8">Dynamic Programming basics</label>
+                                            </div>
+                                            <div class="resource-box">
+                                                <h5>📚 Resources:</h5>
+                                                <p>• LeetCode: Solve 50 Easy + 20 Medium problems</p>
+                                                <p>• Book: "Grokking Algorithms" (visual and easy)</p>
+                                                <p>• Focus: Graphs (for neural networks), Trees (for decision trees)</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Month 12 -->
+                            <div class="month-block">
+                                <h4><span class="icon">📅</span>Month 12: Feature Engineering & Model Evaluation</h4>
+                                
+                                <div class="week">
+                                    <h5>Week 29-30: Feature Engineering</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>🔧 Feature Engineering</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="fe1">
+                                                <label for="fe1">What are features in ML?</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="fe2">
+                                                <label for="fe2">Handling missing data</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="fe3">
+                                                <label for="fe3">Encoding categorical variables (one-hot, label encoding)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="fe4">
+                                                <label for="fe4">Feature scaling: normalization vs standardization</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="fe5">
+                                                <label for="fe5">Feature selection techniques</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="fe6">
+                                                <label for="fe6">Dimensionality reduction: PCA (Principal Component Analysis)</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="week">
+                                    <h5>Week 31-32: Model Evaluation & Cross-Validation</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>📊 Model Evaluation</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="eval1">
+                                                <label for="eval1">Train-Test split</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="eval2">
+                                                <label for="eval2">K-Fold Cross Validation</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="eval3">
+                                                <label for="eval3">Confusion Matrix deep dive</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="eval4">
+                                                <label for="eval4">Precision, Recall, F1-Score (when to use what)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="eval5">
+                                                <label for="eval5">ROC curve and AUC</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="eval6">
+                                                <label for="eval6">Handling imbalanced datasets</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="project-box">
+                                        <h4><span class="icon">💻</span>Major Project: Mental Health Chatbot (v1.0)</h4>
+                                        <ul>
+                                            <li>Build a basic chatbot that detects mental health concerns from text</li>
+                                            <li>Classify user input into categories: depression, anxiety, stress, normal</li>
+                                            <li>Use best performing ML algorithm from what you've learned</li>
+                                            <li>Provide appropriate empathetic responses for each category</li>
+                                            <li>Dataset: Mental health conversations dataset</li>
+                                            <li><strong>🎯 This is your compassionate AI prototype!</strong></li>
+                                            <li>Time: 20 hours</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="milestone">
+                                <h5>🎯 Year 1 Complete!</h5>
+                                <p>✅ Classical ML algorithms mastered</p>
+                                <p>✅ Mathematics for AI completed</p>
+                                <p>✅ DSA foundations solid</p>
+                                <p>✅ First empathetic chatbot built</p>
+                                <p>✅ Ready for Deep Learning!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- YEAR 2 -->
+            <div class="year-section">
+                <div class="year-header" onclick="toggleYear(this)">
+                    <h2><span class="icon">📗</span>YEAR 2: Deep Learning & NLP (2025-2026)</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="year-content">
+                    <!-- Semester 3 -->
+                    <div class="semester">
+                        <h3 onclick="toggleSemester(this)">
+                            <span>Semester 3: Neural Networks & Deep Learning</span>
+                            <span class="toggle-icon">▼</span>
+                        </h3>
+                        <div class="semester-content">
+                            <!-- Month 13-14 -->
+                            <div class="month-block">
+                                <h4><span class="icon">📅</span>Month 13-14: Neural Networks Fundamentals</h4>
+                                
+                                <div class="week">
+                                    <h5>Week 33-34: Introduction to Neural Networks</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>🧠 Neural Network Basics</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="nn1">
+                                                <label for="nn1">Biological neuron vs artificial neuron</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="nn2">
+                                                <label for="nn2">Perceptron: the simplest neural network</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="nn3">
+                                                <label for="nn3">Activation functions: Sigmoid, Tanh, ReLU (why we need them)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="nn4">
+                                                <label for="nn4">Forward propagation step-by-step</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="nn5">
+                                                <label for="nn5">Multi-layer Perceptron (MLP) architecture</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="nn6">
+                                                <label for="nn6">Implement single neuron from scratch</label>
+                                            </div>
+                                            <div class="resource-box">
+                                                <h5>📚 Resources:</h5>
+                                                <p>• 3Blue1Brown: "Neural Networks" series</p>
+                                                <p>• Course: "Deep Learning Specialization" by Andrew Ng (Start)</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="week">
+                                    <h5>Week 35-36: Backpropagation</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>🔄 Backpropagation Algorithm</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="bp1">
+                                                <label for="bp1">Chain rule of calculus (review)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="bp2">
+                                                <label for="bp2">Computational graph</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="bp3">
+                                                <label for="bp3">Backpropagation intuition: how networks learn</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="bp4">
+                                                <label for="bp4">Gradient calculation for each layer</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="bp5">
+                                                <label for="bp5">Weight updates using gradient descent</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="bp6">
+                                                <label for="bp6">Implement backpropagation from scratch (2-layer network)</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="project-box">
+                                        <h4><span class="icon">💻</span>Project: Neural Network from Scratch</h4>
+                                        <ul>
+                                            <li>Build a 2-layer neural network without TensorFlow/PyTorch</li>
+                                            <li>Use only NumPy</li>
+                                            <li>Train on MNIST (handwritten digits)</li>
+                                            <li>Visualize learning process</li>
+                                            <li>Time: 15 hours</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Month 15-16 -->
+                            <div class="month-block">
+                                <h4><span class="icon">📅</span>Month 15-16: Deep Learning Frameworks & Techniques</h4>
+                                
+                                <div class="week">
+                                    <h5>Week 37-38: TensorFlow/Keras or PyTorch</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>🔥 Deep Learning Frameworks</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="fw1">
+                                                <label for="fw1">Choose: PyTorch (recommended for research) or TensorFlow</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="fw2">
+                                                <label for="fw2">Tensors and tensor operations</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="fw3">
+                                                <label for="fw3">Building models with Sequential API</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="fw4">
+                                                <label for="fw4">Custom layers and models</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="fw5">
+                                                <label for="fw5">Training loop: forward, loss, backward, update</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="fw6">
+                                                <label for="fw6">GPU acceleration basics</label>
+                                            </div>
+                                            <div class="resource-box">
+                                                <h5>📚 Resources:</h5>
+                                                <p>• PyTorch tutorials (official website)</p>
+                                                <p>• Fast.ai: Practical Deep Learning for Coders</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="week">
+                                    <h5>Week 39-40: Regularization & Optimization</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>⚙️ Training Deep Networks</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="opt1">
+                                                <label for="opt1">Dropout: preventing overfitting</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="opt2">
+                                                <label for="opt2">L1 and L2 regularization</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="opt3">
+                                                <label for="opt3">Batch Normalization</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="opt4">
+                                                <label for="opt4">Optimizers: SGD, Adam, RMSprop (when to use each)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="opt5">
+                                                <label for="opt5">Learning rate scheduling</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="opt6">
+                                                <label for="opt6">Hyperparameter tuning strategies</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Month 17-18 -->
+                            <div class="month-block">
+                                <h4><span class="icon">📅</span>Month 17-18: Convolutional Neural Networks (CNN)</h4>
+                                
+                                <div class="week">
+                                    <h5>Week 41-44: CNN Architecture & Applications</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>🖼️ Computer Vision with CNNs</span>
+                                            <span class="time-estimate">30 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="cnn1">
+                                                <label for="cnn1">Why CNNs for images?</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="cnn2">
+                                                <label for="cnn2">Convolution operation (filters/kernels)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="cnn3">
+                                                <label for="cnn3">Pooling layers (max pooling, average pooling)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="cnn4">
+                                                <label for="cnn4">CNN architecture: Conv → ReLU → Pool → FC</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="cnn5">
+                                                <label for="cnn5">Famous architectures: LeNet, AlexNet, VGG, ResNet (concepts)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="cnn6">
+                                                <label for="cnn6">Transfer Learning: using pre-trained models</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="cnn7">
+                                                <label for="cnn7">Image classification, object detection (basics)</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="project-box">
+                                        <h4><span class="icon">💻</span>Project: Facial Emotion Recognition</h4>
+                                        <ul>
+                                            <li>Build CNN to detect emotions from facial expressions</li>
+                                            <li>Classify: Happy, Sad, Angry, Surprised, Neutral, Fear</li>
+                                            <li>Dataset: FER2013 or CK+ dataset</li>
+                                            <li>Use transfer learning (VGG or ResNet)</li>
+                                            <li><strong>🎯 Critical for compassionate AI - understanding human emotions!</strong></li>
+                                            <li>Time: 20 hours</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="milestone">
+                                <h5>🎯 Semester 3 Milestone</h5>
+                                <p>✅ Deep Learning fundamentals mastered</p>
+                                <p>✅ Built neural networks from scratch</p>
+                                <p>✅ CNN for emotion recognition completed</p>
+                                <p>✅ Framework proficiency (PyTorch/TensorFlow)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Semester 4 -->
+                    <div class="semester">
+                        <h3 onclick="toggleSemester(this)">
+                            <span>Semester 4: Natural Language Processing (NLP)</span>
+                            <span class="toggle-icon">▼</span>
+                        </h3>
+                        <div class="semester-content">
+                            <!-- Month 19-20 -->
+                            <div class="month-block">
+                                <h4><span class="icon">📅</span>Month 19-20: NLP Fundamentals</h4>
+                                
+                                <div class="week">
+                                    <h5>Week 45-46: Text Processing & Traditional NLP</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>📝 NLP Basics</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="nlp1">
+                                                <label for="nlp1">Tokenization, stemming, lemmatization</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="nlp2">
+                                                <label for="nlp2">Stop words removal</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="nlp3">
+                                                <label for="nlp3">Bag of Words (BoW)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="nlp4">
+                                                <label for="nlp4">TF-IDF (Term Frequency-Inverse Document Frequency)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="nlp5">
+                                                <label for="nlp5">N-grams</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="nlp6">
+                                                <label for="nlp6">Part-of-Speech (POS) tagging</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="nlp7">
+                                                <label for="nlp7">Named Entity Recognition (NER)</label>
+                                            </div>
+                                            <div class="resource-box">
+                                                <h5>📚 Resources:</h5>
+                                                <p>• NLTK and spaCy libraries</p>
+                                                <p>• Course: "NLP Specialization" by deeplearning.ai</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="week">
+                                    <h5>Week 47-48: Word Embeddings</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>🔤 Word Embeddings</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="we1">
+                                                <label for="we1">Why word embeddings? (words as vectors)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="we2">
+                                                <label for="we2">Word2Vec: CBOW and Skip-gram</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="we3">
+                                                <label for="we3">GloVe (Global Vectors)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="we4">
+                                                <label for="we4">Using pre-trained embeddings</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="we5">
+                                                <label for="we5">Visualizing embeddings with t-SNE</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Month 21-22 -->
+                            <div class="month-block">
+                                <h4><span class="icon">📅</span>Month 21-22: Recurrent Neural Networks (RNN)</h4>
+                                
+                                <div class="week">
+                                    <h5>Week 49-50: RNN & LSTM</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>🔁 Sequence Models</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="rnn1">
+                                                <label for="rnn1">Why RNNs for sequential data?</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="rnn2">
+                                                <label for="rnn2">RNN architecture and forward propagation</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="rnn3">
+                                                <label for="rnn3">Vanishing gradient problem</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="rnn4">
+                                                <label for="rnn4">LSTM (Long Short-Term Memory) architecture</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="rnn5">
+                                                <label for="rnn5">GRU (Gated Recurrent Unit)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="rnn6">
+                                                <label for="rnn6">Bidirectional RNNs</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="week">
+                                    <h5>Week 51-52: Sequence-to-Sequence & Attention</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>👁️ Attention Mechanism</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="att1">
+                                                <label for="att1">Encoder-Decoder architecture</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="att2">
+                                                <label for="att2">Sequence-to-Sequence models</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="att3">
+                                                <label for="att3">Attention mechanism: the big idea</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="att4">
+                                                <label for="att4">Self-attention</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="att5">
+                                                <label for="att5">Applications: machine translation, text summarization</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="project-box">
+                                        <h4><span class="icon">💻</span>Project: Empathetic Response Generator</h4>
+                                        <ul>
+                                            <li>Build LSTM-based model that generates empathetic responses</li>
+                                            <li>Input: User's emotional statement</li>
+                                            <li>Output: Caring, context-appropriate response</li>
+                                            <li>Dataset: EmpatheticDialogues dataset</li>
+                                            <li><strong>🎯 Core component of compassionate AI!</strong></li>
+                                            <li>Time: 25 hours</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Month 23-24 -->
+                            <div class="month-block">
+                                <h4><span class="icon">📅</span>Month 23-24: Transformers & Modern NLP</h4>
+                                
+                                <div class="week">
+                                    <h5>Week 53-56: Transformer Architecture</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>⚡ Transformers</span>
+                                            <span class="time-estimate">30 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="trans1">
+                                                <label for="trans1">"Attention is All You Need" paper (overview)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="trans2">
+                                                <label for="trans2">Multi-head attention</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="trans3">
+                                                <label for="trans3">Positional encoding</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="trans4">
+                                                <label for="trans4">Transformer encoder and decoder</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="trans5">
+                                                <label for="trans5">BERT: bidirectional encoder representations</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="trans6">
+                                                <label for="trans6">GPT (Generative Pre-trained Transformer) architecture</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="trans7">
+                                                <label for="trans7">Fine-tuning pre-trained models</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="trans8">
+                                                <label for="trans8">Hugging Face Transformers library</label>
+                                            </div>
+                                            <div class="resource-box">
+                                                <h5>📚 Resources:</h5>
+                                                <p>• "The Illustrated Transformer" (blog post)</p>
+                                                <p>• Hugging Face course (free)</p>
+                                                <p>• Implement attention mechanism from scratch</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="project-box">
+                                        <h4><span class="icon">💻</span>Major Project: Mental Health Support Chatbot v2.0</h4>
+                                        <ul>
+                                            <li>Upgrade your Year 1 chatbot with Transformer architecture</li>
+                                            <li>Use BERT for emotion detection</li>
+                                            <li>Use GPT-2 (fine-tuned) for empathetic response generation</li>
+                                            <li>Add context awareness (remember conversation history)</li>
+                                            <li>Implement safety filters (crisis detection)</li>
+                                            <li><strong>🎯 Advanced compassionate AI system!</strong></li>
+                                            <li>Time: 30 hours</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="milestone">
+                                <h5>🎯 Year 2 Complete!</h5>
+                                <p>✅ Deep Learning mastered (CNNs, RNNs, Transformers)</p>
+                                <p>✅ NLP expertise gained</p>
+                                <p>✅ Modern architectures (BERT, GPT) understood</p>
+                                <p>✅ Advanced empathetic chatbot built</p>
+                                <p>✅ Ready for AI Safety and Ethics specialization!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- YEAR 3 -->
+            <div class="year-section">
+                <div class="year-header" onclick="toggleYear(this)">
+                    <h2><span class="icon">📙</span>YEAR 3: AI Safety, Ethics & Alignment (2026-2027)</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="year-content">
+                    <!-- Semester 5 -->
+                    <div class="semester">
+                        <h3 onclick="toggleSemester(this)">
+                            <span>Semester 5: AI Safety & Value Alignment</span>
+                            <span class="toggle-icon">▼</span>
+                        </h3>
+                        <div class="semester-content">
+                            <!-- Month 25-26 -->
+                            <div class="month-block">
+                                <h4><span class="icon">📅</span>Month 25-26: AI Safety Fundamentals</h4>
+                                
+                                <div class="week">
+                                    <h5>Week 57-58: Introduction to AI Safety</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>🛡️ AI Safety Basics</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="safety1">
+                                                <label for="safety1">What is AI Safety? Why it matters</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="safety2">
+                                                <label for="safety2">Types of AI risks: near-term vs long-term</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="safety3">
+                                                <label for="safety3">Specification gaming (reward hacking)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="safety4">
+                                                <label for="safety4">Goal misalignment</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="safety5">
+                                                <label for="safety5">Robustness and adversarial examples</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="safety6">
+                                                <label for="safety6">Distributional shift</label>
+                                            </div>
+                                            <div class="resource-box">
+                                                <h5>📚 Resources:</h5>
+                                                <p>• Book: "Human Compatible" by Stuart Russell</p>
+                                                <p>• Robert Miles YouTube channel (all videos)</p>
+                                                <p>• AGI Safety Fundamentals course (free)</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="week">
+                                    <h5>Week 59-60: Value Alignment Problem</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>🎯 Value Alignment</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="align1">
+                                                <label for="align1">The alignment problem: making AI care about what we care about</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="align2">
+                                                <label for="align2">Reward modeling</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="align3">
+                                                <label for="align3">Inverse Reinforcement Learning (IRL)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="align4">
+                                                <label for="align4">Learning from human feedback</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="align5">
+                                                <label for="align5">Cooperative Inverse Reinforcement Learning (CIRL)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="align6">
+                                                <label for="align6"><strong>🎯 How to encode "care" and "compassion" as values</strong></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Month 27-28 -->
+                            <div class="month-block">
+                                <h4><span class="icon">📅</span>Month 27-28: Reinforcement Learning & RLHF</h4>
+                                
+                                <div class="week">
+                                    <h5>Week 61-62: Reinforcement Learning Fundamentals</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>🎮 Reinforcement Learning</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="rl1">
+                                                <label for="rl1">Markov Decision Process (MDP)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="rl2">
+                                                <label for="rl2">States, actions, rewards, policy</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="rl3">
+                                                <label for="rl3">Value functions: V(s) and Q(s,a)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="rl4">
+                                                <label for="rl4">Q-Learning algorithm</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="rl5">
+                                                <label for="rl5">Deep Q-Networks (DQN)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="rl6">
+                                                <label for="rl6">Policy Gradient methods</label>
+                                            </div>
+                                            <div class="resource-box">
+                                                <h5>📚 Resources:</h5>
+                                                <p>• Sutton & Barto: "Reinforcement Learning" (book)</p>
+                                                <p>• David Silver's RL course (YouTube)</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="week">
+                                    <h5>Week 63-64: RLHF (Reinforcement Learning from Human Feedback)</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>🤝 RLHF (How ChatGPT Learns)</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="rlhf1">
+                                                <label for="rlhf1">Why human feedback? (reward function is hard to specify)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="rlhf2">
+                                                <label for="rlhf2">Three steps: Supervised fine-tuning, Reward modeling, RL optimization</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="rlhf3">
+                                                <label for="rlhf3">PPO (Proximal Policy Optimization)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="rlhf4">
+                                                <label for="rlhf4">How ChatGPT was trained with RLHF</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="rlhf5">
+                                                <label for="rlhf5"><strong>🎯 Teaching AI to be helpful, harmless, and honest</strong></label>
+                                            </div>
+                                            <div class="resource-box">
+                                                <h5>📚 Resources:</h5>
+                                                <p>• "Training language models to follow instructions with human feedback" (InstructGPT paper)</p>
+                                                <p>• Hugging Face TRL (Transformer Reinforcement Learning) library</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="project-box">
+                                        <h4><span class="icon">💻</span>Project: RLHF for Compassionate Responses</h4>
+                                        <ul>
+                                            <li>Train a language model to generate compassionate responses using RLHF</li>
+                                            <li>Collect human feedback on response quality (empathy, helpfulness)</li>
+                                            <li>Train reward model based on feedback</li>
+                                            <li>Optimize policy with PPO</li>
+                                            <li><strong>🎯 Teaching AI to be caring through reinforcement!</strong></li>
+                                            <li>Time: 30 hours</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Month 29-30 -->
+                            <div class="month-block">
+                                <h4><span class="icon">📅</span>Month 29-30: AI Ethics & Fairness</h4>
+                                
+                                <div class="week">
+                                    <h5>Week 65-66: Fairness in Machine Learning</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>⚖️ Fairness & Bias</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="fair1">
+                                                <label for="fair1">Types of bias: historical, representation, measurement</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="fair2">
+                                                <label for="fair2">Protected attributes (race, gender, age, etc.)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="fair3">
+                                                <label for="fair3">Fairness metrics: demographic parity, equalized odds, calibration</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="fair4">
+                                                <label for="fair4">Impossibility theorems in fairness</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="fair5">
+                                                <label for="fair5">Bias mitigation: pre-processing, in-processing, post-processing</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="fair6">
+                                                <label for="fair6">Tools: AI Fairness 360 (IBM), Fairlearn (Microsoft)</label>
+                                            </div>
+                                            <div class="resource-box">
+                                                <h5>📚 Resources:</h5>
+                                                <p>• "Fairness and Machine Learning" book (free online)</p>
+                                                <p>• Google's "Machine Learning Fairness" course</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="week">
+                                    <h5>Week 67-68: Explainable AI (XAI)</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>🔍 Explainability</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="xai1">
+                                                <label for="xai1">Why explainability matters (trust, accountability, debugging)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="xai2">
+                                                <label for="xai2">Intrinsically interpretable models (linear, trees)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="xai3">
+                                                <label for="xai3">Post-hoc explanation methods</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="xai4">
+                                                <label for="xai4">LIME (Local Interpretable Model-agnostic Explanations)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="xai5">
+                                                <label for="xai5">SHAP (SHapley Additive exPlanations)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="xai6">
+                                                <label for="xai6">Attention visualization for NLP</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="xai7">
+                                                <label for="xai7">Grad-CAM for CNNs</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="project-box">
+                                        <h4><span class="icon">💻</span>Project: Fairness Audit Tool</h4>
+                                        <ul>
+                                            <li>Build tool to audit ML models for bias</li>
+                                            <li>Test models across different demographic groups</li>
+                                            <li>Generate fairness reports with visualizations</li>
+                                            <li>Implement bias mitigation techniques</li>
+                                            <li>Use AI Fairness 360 and SHAP</li>
+                                            <li>Time: 20 hours</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="milestone">
+                                <h5>🎯 Semester 5 Milestone</h5>
+                                <p>✅ AI Safety fundamentals mastered</p>
+                                <p>✅ Value alignment techniques learned</p>
+                                <p>✅ RLHF implementation completed</p>
+                                <p>✅ Fairness and explainability tools mastered</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Semester 6 -->
+                    <div class="semester">
+                        <h3 onclick="toggleSemester(this)">
+                            <span>Semester 6: Affective Computing & Human-Centered AI</span>
+                            <span class="toggle-icon">▼</span>
+                        </h3>
+                        <div class="semester-content">
+                            <!-- Month 31-32 -->
+                            <div class="month-block">
+                                <h4><span class="icon">📅</span>Month 31-32: Affective Computing (Emotion AI)</h4>
+                                
+                                <div class="week">
+                                    <h5>Week 69-70: Emotion Recognition</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>😊 Emotion AI</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="emo1">
+                                                <label for="emo1">Introduction to Affective Computing</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="emo2">
+                                                <label for="emo2">Emotion theories: basic emotions vs dimensional models</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="emo3">
+                                                <label for="emo3">Multimodal emotion recognition: text, audio, facial, physiological</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="emo4">
+                                                <label for="emo4">Speech emotion recognition</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="emo5">
+                                                <label for="emo5">Physiological signals (heart rate, skin conductance)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="emo6">
+                                                <label for="emo6"><strong>🎯 Fusion models: combining multiple modalities</strong></label>
+                                            </div>
+                                            <div class="resource-box">
+                                                <h5>📚 Resources:</h5>
+                                                <p>• Research papers from Affective Computing journal</p>
+                                                <p>• MIT Media Lab: Affective Computing group publications</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="week">
+                                    <h5>Week 71-72: Empathy & Theory of Mind in AI</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>💝 Empathy Modeling</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="emp1">
+                                                <label for="emp1">What is empathy? Cognitive vs affective empathy</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="emp2">
+                                                <label for="emp2">Theory of Mind (understanding others' mental states)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="emp3">
+                                                <label for="emp3">Computational models of empathy</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="emp4">
+                                                <label for="emp4">Empathetic dialogue generation</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="emp5">
+                                                <label for="emp5">Context-aware response generation</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="emp6">
+                                                <label for="emp6"><strong>🎯 Modeling "care": protective behavior, prioritizing wellbeing</strong></label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="project-box">
+                                        <h4><span class="icon">💻</span>Project: Multimodal Empathy System</h4>
+                                        <ul>
+                                            <li>Build system that detects emotions from text + voice + facial expressions</li>
+                                            <li>Fusion model combining all three modalities</li>
+                                            <li>Generate context-aware empathetic responses</li>
+                                            <li>Test empathy quality with human evaluation</li>
+                                            <li><strong>🎯 Advanced compassionate AI with multimodal understanding!</strong></li>
+                                            <li>Time: 35 hours</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Month 33-34 -->
+                            <div class="month-block">
+                                <h4><span class="icon">📅</span>Month 33-34: Human-AI Interaction & Design</h4>
+                                
+                                <div class="week">
+                                    <h5>Week 73-74: Human-Computer Interaction (HCI)</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>👥 HCI Principles</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="hci1">
+                                                <label for="hci1">User-centered design</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="hci2">
+                                                <label for="hci2">Usability principles</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="hci3">
+                                                <label for="hci3">Trust in AI systems</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="hci4">
+                                                <label for="hci4">Conversational UI design</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="hci5">
+                                                <label for="hci5">Designing for vulnerable users (elderly, children, mental health)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="hci6">
+                                                <label for="hci6">Evaluation methods: user studies, A/B testing</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="week">
+                                    <h5>Week 75-76: Conversational AI & Dialogue Systems</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>💬 Dialogue Systems</span>
+                                            <span class="time-estimate">15 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="dial1">
+                                                <label for="dial1">Task-oriented vs open-domain dialogue</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="dial2">
+                                                <label for="dial2">Dialogue state tracking</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="dial3">
+                                                <label for="dial3">Context management</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="dial4">
+                                                <label for="dial4">Persona-based dialogue (consistent personality)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="dial5">
+                                                <label for="dial5">Safety in conversational AI (avoiding harmful outputs)</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Month 35-36 -->
+                            <div class="month-block">
+                                <h4><span class="icon">📅</span>Month 35-36: Research Skills & Paper Reading</h4>
+                                
+                                <div class="week">
+                                    <h5>Week 77-80: Research Methodology</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>🔬 Research Skills</span>
+                                            <span class="time-estimate">30 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="res1">
+                                                <label for="res1">How to read research papers effectively</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="res2">
+                                                <label for="res2">Literature review techniques</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="res3">
+                                                <label for="res3">Identifying research gaps</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="res4">
+                                                <label for="res4">Experimental design and hypothesis testing</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="res5">
+                                                <label for="res5">Writing research papers (structure, clarity)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="res6">
+                                                <label for="res6">Read 20 papers on: AI Safety, Affective Computing, Empathetic AI</label>
+                                            </div>
+                                            <div class="resource-box">
+                                                <h5>📚 Key Papers to Read:</h5>
+                                                <p>• "Human Compatible" concepts (Stuart Russell)</p>
+                                                <p>• "Concrete Problems in AI Safety" (Amodei et al.)</p>
+                                                <p>• "Towards Empathetic Open-domain Conversation Models"</p>
+                                                <p>• Papers on RLHF, value alignment, care ethics in AI</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="project-box">
+                                        <h4><span class="icon">💻</span>Internship / Research Project</h4>
+                                        <ul>
+                                            <li><strong>Summer of Year 3: Apply for internships!</strong></li>
+                                            <li>Target: AI Safety labs (OpenAI, Anthropic, DeepMind)</li>
+                                            <li>Or: Research internships at universities</li>
+                                            <li>Or: AI ethics startups (Credo AI, Arthur AI)</li>
+                                            <li>Or: Independent research project with a professor</li>
+                                            <li>Focus: AI alignment, empathetic AI, or fairness</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="milestone">
+                                <h5>🎯 Year 3 Milestone</h5>
+                                <p>✅ AI Safety & Alignment specialization complete</p>
+                                <p>✅ Affective Computing mastered</p>
+                                <p>✅ Human-centered AI design understood</p>
+                                <p>✅ Research skills developed</p>
+                                <p>✅ 20+ research papers read</p>
+                                <p>✅ Internship/research experience gained</p>
+                                <p>✅ Ready for final year research project!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- YEAR 4 -->
+            <div class="year-section">
+                <div class="year-header" onclick="toggleYear(this)">
+                    <h2><span class="icon">📕</span>YEAR 4: Research, Specialization & Career (2027-2028)</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="year-content">
+                    <!-- Semester 7 -->
+                    <div class="semester">
+                        <h3 onclick="toggleSemester(this)">
+                            <span>Semester 7: Final Year Research Project</span>
+                            <span class="toggle-icon">▼</span>
+                        </h3>
+                        <div class="semester-content">
+                            <div class="month-block">
+                                <h4><span class="icon">📅</span>Month 37-42: Major Research Project</h4>
+                                
+                                <div class="project-box">
+                                    <h4><span class="icon">🎓</span>Final Year Project: Compassionate AI System</h4>
+                                    <p><strong>Choose ONE of these research directions:</strong></p>
+                                    
+                                    <h5 style="margin-top: 15px; color: white;">Option 1: Value-Aligned Empathetic AI</h5>
+                                    <ul>
+                                        <li>Research question: "How can we align AI systems with human values of care and compassion?"</li>
+                                        <li>Build AI system that prioritizes human wellbeing in all decisions</li>
+                                        <li>Implement value alignment using RLHF with care-focused reward modeling</li>
+                                        <li>Test system's protective behavior in various scenarios</li>
+                                        <li>Evaluate: Does it make caring decisions? Does it respect autonomy?</li>
+                                    </ul>
+
+                                    <h5 style="margin-top: 15px; color: white;">Option 2: Multimodal Mental Health Support System</h5>
+                                    <ul>
+                                        <li>Research question: "Can AI provide effective, empathetic mental health support?"</li>
+                                        <li>Build comprehensive system: emotion detection + empathetic response + crisis detection</li>
+                                        <li>Multimodal: text, voice, facial expressions</li>
+                                        <li>Safety mechanisms: detect suicidal ideation, connect to human counselors</li>
+                                        <li>User study with real participants (with ethics approval)</li>
+                                    </ul>
+
+                                    <h5 style="margin-top: 15px; color: white;">Option 3: Fairness-First AI Development Framework</h5>
+                                    <ul>
+                                        <li>Research question: "How can we build fairness into AI from the ground up?"</li>
+                                        <li>Develop framework for building fair, compassionate AI systems</li>
+                                        <li>Automated bias detection and mitigation</li>
+                                        <li>Test on multiple domains (hiring, lending, healthcare)</li>
+                                        <li>Compare fairness metrics across different approaches</li>
+                                    </ul>
+
+                                    <h5 style="margin-top: 15px; color: white;">Option 4: Theory of Mind in AI Assistants</h5>
+                                    <ul>
+                                        <li>Research question: "Can AI develop theory of mind to better understand and help humans?"</li>
+                                        <li>Build AI that models user's mental state, goals, and needs</li>
+                                        <li>Proactive assistance (anticipate needs like a caring parent)</li>
+                                        <li>Personalization based on emotional state and context</li>
+                                        <li>Evaluate: accuracy of mental state inference, helpfulness of proactive actions</li>
+                                    </ul>
+
+                                    <p style="margin-top: 20px;"><strong>Timeline: 6 months</strong></p>
+                                    <ul>
+                                        <li>Month 1-2: Literature review, proposal finalization</li>
+                                        <li>Month 3-4: System development</li>
+                                        <li>Month 5: Experimentation and evaluation</li>
+                                        <li>Month 6: Paper writing and presentation</li>
+                                    </ul>
+
+                                    <p style="margin-top: 15px;"><strong>🎯 Goal: Publish this work at a conference or workshop!</strong></p>
+                                </div>
+
+                                <div class="week">
+                                    <h5>Parallel Activities (Throughout Semester 7)</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>📝 Academic & Professional Development</span>
+                                            <span class="time-estimate">Ongoing</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="prof1">
+                                                <label for="prof1">Write blog posts about your research journey</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="prof2">
+                                                <label for="prof2">Present at college symposium/conference</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="prof3">
+                                                <label for="prof3">Connect with researchers in your area (Twitter, LinkedIn)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="prof4">
+                                                <label for="prof4">Contribute to open-source AI safety projects</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="prof5">
+                                                <label for="prof5">Attend virtual AI safety workshops/seminars</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="milestone">
+                                <h5>🎯 Semester 7 Milestone</h5>
+                                <p>✅ Major research project 80% complete</p>
+                                <p>✅ System built and tested</p>
+                                <p>✅ Initial results obtained</p>
+                                <p>✅ Conference paper draft ready</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Semester 8 -->
+                    <div class="semester">
+                        <h3 onclick="toggleSemester(this)">
+                            <span>Semester 8: Career Preparation & Opportunities</span>
+                            <span class="toggle-icon">▼</span>
+                        </h3>
+                        <div class="semester-content">
+                            <!-- Month 43-44 -->
+                            <div class="month-block">
+                                <h4><span class="icon">📅</span>Month 43-44: Project Completion & Publication</h4>
+                                
+                                <div class="week">
+                                    <h5>Week 81-84: Finalize Research</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>🎓 Project Completion</span>
+                                            <span class="time-estimate">30 hours</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="final1">
+                                                <label for="final1">Complete final experiments and analysis</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="final2">
+                                                <label for="final2">Write complete research paper (8-10 pages)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="final3">
+                                                <label for="final3">Create project presentation</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="final4">
+                                                <label for="final4">Submit to conference/workshop (AI Safety, NeurIPS, ICML workshops)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="final5">
+                                                <label for="final5">Upload code to GitHub with detailed README</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="final6">
+                                                <label for="final6">Create demo video of your system</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Month 45-46 -->
+                            <div class="month-block">
+                                <h4><span class="icon">📅</span>Month 45-46: Job Applications & Interview Prep</h4>
+                                
+                                <div class="week">
+                                    <h5>Week 85-88: Career Launch</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>💼 Job Hunting</span>
+                                            <span class="time-estimate">Ongoing</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="job1">
+                                                <label for="job1">Update resume highlighting your unique research focus</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="job2">
+                                                <label for="job2">Create portfolio website showcasing all projects</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="job3">
+                                                <label for="job3">Prepare for technical interviews (LeetCode, ML system design)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="job4">
+                                                <label for="job4">Practice behavioral questions (tell your story!)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="job5">
+                                                <label for="job5">Apply to target companies (see list below)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="job6">
+                                                <label for="job6">Network: reach out to researchers and engineers</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="project-box">
+                                        <h4><span class="icon">🎯</span>Target Companies & Roles</h4>
+                                        
+                                        <h5 style="margin-top: 15px; color: white;">AI Safety Organizations:</h5>
+                                        <ul>
+                                            <li><strong>OpenAI</strong> - AI Safety Researcher, Alignment Researcher</li>
+                                            <li><strong>Anthropic</strong> - AI Safety Engineer, Research Engineer</li>
+                                            <li><strong>DeepMind</strong> - Safety Researcher, AI Ethics Researcher</li>
+                                            <li><strong>Redwood Research</strong> - AI Safety Researcher</li>
+                                        </ul>
+
+                                        <h5 style="margin-top: 15px; color: white;">Big Tech (Responsible AI Teams):</h5>
+                                        <ul>
+                                            <li><strong>Google</strong> - Responsible AI Engineer, ML Fairness Engineer</li>
+                                            <li><strong>Microsoft</strong> - AI Ethics Researcher, Responsible AI Engineer</li>
+                                            <li><strong>Meta</strong> - Responsible AI Engineer</li>
+                                            <li><strong>IBM</strong> - AI Fairness Engineer (AI Fairness 360 team)</li>
+                                        </ul>
+
+                                        <h5 style="margin-top: 15px; color: white;">Empathetic AI / Mental Health Tech:</h5>
+                                        <ul>
+                                            <li><strong>Woebot Health</strong> - ML Engineer (Empathetic AI)</li>
+                                            <li><strong>Wysa</strong> - AI Research Engineer</li>
+                                            <li><strong>Replika</strong> - Conversational AI Engineer</li>
+                                            <li><strong>Koko</strong> - ML Engineer</li>
+                                        </ul>
+
+                                        <h5 style="margin-top: 15px; color: white;">AI Ethics Consulting:</h5>
+                                        <ul>
+                                            <li><strong>Credo AI</strong> - AI Governance Engineer</li>
+                                            <li><strong>Arthur AI</strong> - ML Monitoring Engineer</li>
+                                            <li><strong>Fiddler AI</strong> - Explainability Engineer</li>
+                                        </ul>
+
+                                        <h5 style="margin-top: 15px; color: white;">Research Positions:</h5>
+                                        <ul>
+                                            <li><strong>Universities</strong> - Research Assistant (work with professors)</li>
+                                            <li><strong>AI Now Institute</strong> - AI Ethics Researcher</li>
+                                            <li><strong>Partnership on AI</strong> - Research positions</li>
+                                        </ul>
+
+                                        <h5 style="margin-top: 15px; color: white;">Or: Master's/PhD Programs</h5>
+                                        <ul>
+                                            <li>AI Safety: UC Berkeley, Oxford, Cambridge</li>
+                                            <li>Human-AI Interaction: MIT, Stanford, CMU</li>
+                                            <li>Affective Computing: MIT Media Lab</li>
+                                            <li>AI Ethics: Various universities (growing field)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Month 47-48 -->
+                            <div class="month-block">
+                                <h4><span class="icon">📅</span>Month 47-48: Advanced Topics (Optional)</h4>
+                                
+                                <div class="week">
+                                    <h5>Additional Learning (If Time Permits)</h5>
+                                    <div class="topic" onclick="toggleTopic(this)">
+                                        <div class="topic-header">
+                                            <span>🚀 Advanced Topics</span>
+                                            <span class="time-estimate">Variable</span>
+                                        </div>
+                                        <div class="topic-content">
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="adv1">
+                                                <label for="adv1">Constitutional AI (Anthropic's approach to alignment)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="adv2">
+                                                <label for="adv2">Debate and amplification (Paul Christiano's work)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="adv3">
+                                                <label for="adv3">Interpretability research (mechanistic interpretability)</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="adv4">
+                                                <label for="adv4">AI governance and policy</label>
+                                            </div>
+                                            <div class="subtopic">
+                                                <input type="checkbox" id="adv5">
+                                                <label for="adv5">Long-term AI safety (AGI alignment)</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="milestone">
+                                <h5>🎯 GRADUATION! 🎓</h5>
+                                <p>✅ B.Tech CSE (AI) completed</p>
+                                <p>✅ Research paper published/submitted</p>
+                                <p>✅ Portfolio of 50+ projects</p>
+                                <p>✅ Expertise in AI Safety, Alignment, and Empathetic AI</p>
+                                <p>✅ Job offers OR admission to top grad programs</p>
+                                <p>✅ <strong>Ready to build AI that genuinely cares about humanity!</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Study Tips Section -->
+            <div class="year-section">
+                <div class="year-header" onclick="toggleYear(this)">
+                    <h2><span class="icon">💡</span>Study Tips & Success Strategies</h2>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="year-content">
+                    <div class="semester">
+                        <div style="padding: 30px;">
+                            <h3 style="color: #2a5298; margin-bottom: 20px;">How to Follow This Roadmap Successfully</h3>
+
+                            <div class="note-box">
+                                <h4><strong>⏰ Daily Schedule (3 hours/day on weekdays)</strong></h4>
+                                <p><strong>Morning (1 hour before college):</strong> Mathematics/Theory</p>
+                                <p><strong>Evening (2 hours after college):</strong> Programming/Projects</p>
+                                <p><strong>Weekends:</strong> 4-6 hours (catch up, projects, exploration)</p>
+                            </div>
+
+                            <div class="resource-box">
+                                <h4><strong>📚 Learning Principles:</strong></h4>
+                                <ul>
+                                    <li><strong>20/80 Rule:</strong> Focus on 20% of concepts that give 80% understanding</li>
+                                    <li><strong>Learn by Building:</strong> Don't just watch tutorials - build projects immediately</li>
+                                    <li><strong>Teach to Learn:</strong> Explain concepts out loud or write blog posts</li>
+                                    <li><strong>Spaced Repetition:</strong> Review weekly, test yourself regularly</li>
+                                    <li><strong>Connect the Dots:</strong> Always ask "How does this relate to compassionate AI?"</li>
+                                </ul>
+                            </div>
+
+                            <div class="resource-box">
+                                <h4><strong>🛠️ Tools You'll Use:</strong></h4>
+                                <ul>
+                                    <li><strong>Programming:</strong> Python, PyTorch/TensorFlow, Hugging Face</li>
+                                    <li><strong>Data:</strong> NumPy, Pandas (you already know!), Scikit-learn</li>
+                                    <li><strong>Visualization:</strong> Matplotlib, Seaborn (you know!), Plotly</li>
+                                    <li><strong>Development:</strong> Jupyter Notebook, VS Code, Google Colab (free GPU!)</li>
+                                    <li><strong>Version Control:</strong> Git, GitHub</li>
+                                    <li><strong>Fairness/Ethics:</strong> AI Fairness 360, Fairlearn, SHAP, LIME</li>
+                                </ul>
+                            </div>
+
+                            <div class="warning-box" style="background: #d1ecf1; border-left: 4px solid #17a2b8;">
+                                <h4><strong>💪 Overcoming Tier 3 College Challenges:</strong></h4>
+                                <ul>
+                                    <li><strong>Don't compare with IIT students:</strong> You have the same internet, same courses</li>
+                                    <li><strong>Your college work = 20%, self-study = 80%</strong> of your real education</li>
+                                    <li><strong>Use online communities</strong> as your virtual college</li>
+                                    <li><strong>Document everything:</strong> GitHub, blog, LinkedIn - this is your real credential</li>
+                                    <li><strong>Projects > Grades:</strong> Companies care more about what you built</li>
+                                </ul>
+                            </div>
+
+                            <div class="resource-box">
+                                <h4><strong>🎯 Staying Motivated:</strong></h4>
+                                <ul>
+                                    <li>Remember your "why": Building mother's love into AI</li>
+                                    <li>Track progress: Check off items in this roadmap weekly</li>
+                                    <li>Celebrate small wins: Finished a course? Tweet about it!</li>
+                                    <li>Find study buddies online (Discord, Reddit)</li>
+                                    <li>When stuck: Ask on Reddit, StackOverflow, or communities</li>
+                                    <li>Take breaks: Rest is part of learning</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <h2>🌟 Your Journey Starts Today 🌟</h2>
+            
+            <div class="quote-box">
+                "The best time to plant a tree was 20 years ago. The second best time is now."
+                                
+            </div>
+
+            <p>Keep learning, stay kind, and let your AI creations make the world a little more compassionate 💖</p>
+            <p>© 2024–2028 • Designed with 💡 and ❤️ by Varun Sandesh</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript for Dropdown Functionality -->
+    <script>
+        function toggleYear(element) {
+            const content = element.nextElementSibling;
+            const icon = element.querySelector('.toggle-icon');
+            content.classList.toggle('active');
+            element.classList.toggle('active');
+            icon.textContent = content.classList.contains('active') ? '▲' : '▼';
+        }
+
+        function toggleSemester(element) {
+            const content = element.nextElementSibling;
+            const icon = element.querySelector('.toggle-icon');
+            content.classList.toggle('active');
+            element.classList.toggle('active');
+            icon.textContent = content.classList.contains('active') ? '▲' : '▼';
+        }
+
+        function toggleTopic(element) {
+            const content = element.querySelector('.topic-content');
+            if (content) {
+                content.classList.toggle('active');
+            }
+        }
+    </script>
+</body>
+</html>
+
